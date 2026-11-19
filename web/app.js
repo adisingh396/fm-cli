@@ -145,6 +145,18 @@
         for (const e of fresh) addNews(`Transfer window ${e.year}: ${e.text}`);
       }
     } catch {}
+  // The club paper is the source of record, so the wire echoes its lead
+    // rather than inventing a parallel set of headlines.
+    try {
+      const paper = await api(`/api/newspaper?team=${state.managerTeam || 0}`);
+      if (paper && !paper.error && paper.desks && paper.desks.length) {
+        const lead = (paper.desks[0].stories || [])[0];
+        if (lead && lead.headline) {
+          const mood = (paper.mood || '').toLowerCase();
+          addNews(`${paper.masthead}: ${lead.headline}${mood ? ` - ${mood}` : ''}`);
+        }
+      }
+    } catch {}
   }
   setInterval(() => { if (state.news.length) { state.newsIndex = (state.newsIndex + 1) % state.news.length; renderNewsRail(); } }, 4200);
 
