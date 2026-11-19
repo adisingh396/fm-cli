@@ -33,6 +33,7 @@ mod managers;
 mod matchsim;
 mod model;
 mod net;
+mod news;
 mod observe;
 mod players;
 mod season;
@@ -89,6 +90,9 @@ struct GameState {
     /// Domestic knockout cup for the current season.
     #[serde(default)]
     cup: Option<cup::Cup>,
+    /// Structured newspaper: typed stories, editor caps and published editions.
+    #[serde(default)]
+    paper: news::Newsroom,
 }
 
 fn default_day() -> u16 {
@@ -126,6 +130,7 @@ impl GameState {
     fn new(club: Club, league: Vec<Club>, players: Vec<Player>, difficulty: Difficulty) -> Self {
         // Fixtures are (re)generated once the full league is known; see generate_fixtures.
         let fixtures = Vec::new();
+        let paper = news::Newsroom::new(club.id);
         GameState {
             season: 2024,
             week: 1,
@@ -146,6 +151,7 @@ impl GameState {
             loans: Vec::new(),
             day: 1,
             cup: None,
+            paper,
         }
     }
 
@@ -178,7 +184,7 @@ fn clear_screen() {
     io::stdout().flush().unwrap();
 }
 
-fn print_header(title: &str) {
+pub(crate) fn print_header(title: &str) {
     clear_screen();
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║          ⚽  FOOTBALL MANAGER CLI  🏆                       ║");
@@ -199,7 +205,7 @@ fn print_menu(options: &[&str]) {
 /// exit cleanly instead of spinning menu loops forever — an unattended
 /// `fm.exe < script.txt` must terminate, not write "Invalid choice!" to a
 /// redirect until the disk fills.
-fn stdin_line() -> String {
+pub(crate) fn stdin_line() -> String {
     let mut buf = String::new();
     match io::stdin().read_line(&mut buf) {
         Ok(0) | Err(_) => {
@@ -220,7 +226,7 @@ fn read_text(prompt: &str) -> String {
     stdin_line().trim().to_string()
 }
 
-fn press_enter() {
+pub(crate) fn press_enter() {
     println!("\n  Press Enter to continue...");
     let _ = stdin_line();
 }
@@ -767,7 +773,8 @@ fn game_loop(mut state: GameState) {
         println!("  13. Youth Intake");
         println!("  14. End Week");
         println!("  15. Advance Day (world ticks in parallel)");
-        println!("  16. Quit to Menu");
+        println!("  16. Newspaper");
+        println!("  17. Quit to Menu");
 
         print!("\n  Choose: ");
         io::stdout().flush().unwrap();
@@ -789,7 +796,8 @@ fn game_loop(mut state: GameState) {
             13 => youth_screen(&mut state),
             14 => end_week(&mut state),
             15 => advance_day(&mut state),
-            16 => return,
+            16 => news::cli::show(&state),
+            17 => return,
             _ => println!("  Invalid choice!"),
         }
     }
@@ -1284,6 +1292,7 @@ fn simulate_match(state: &mut GameState, fixture: &Fixture) {
     // The rest of the round resolves as a unit (AI vs AI quick sim),
     // so the table, news, and awards all move every matchday.
     simulate_rest_of_round(state, fixture.round, &mut rng);
+    news::publish_week(state);
 
     press_enter();
 }
@@ -2244,6 +2253,13 @@ fn sell_player(state: &mut GameState) {
                 name,
                 format_currency(value)
             ));
+            state.paper.note(
+                news::Story::new(news::Kind::PlayerSold)
+                    .about(pid)
+                    .at(state.club.id)
+                    .fee(value as i64)
+                    .in_season(state.season, state.week),
+            );
             println!(
                 "  Sold! New balance: {}",
                 format_currency(state.club.balance)
@@ -2305,6 +2321,15 @@ fn renew_contract(state: &mut GameState) {
         years,
         wage / 1000
     ));
+    let renewed_id = state.players[i].id;
+    state.paper.note(
+        news::Story::new(news::Kind::ContractRenewal)
+            .about(renewed_id)
+            .at(state.club.id)
+            .with(years as i32, 0)
+            .fee(wage as i64)
+            .in_season(state.season, state.week),
+    );
     println!("  Renewed! Agent fee {}.", format_currency(agent_fee));
     press_enter();
 }
@@ -2480,6 +2505,13 @@ fn negotiate_signing(state: &mut GameState, template: &Player) {
         format_currency(total_fee),
         wage / 1000
     ));
+    state.paper.note(
+        news::Story::new(news::Kind::SigningIn)
+            .about(new_id)
+            .at(state.club.id)
+            .fee(total_fee as i64)
+            .in_season(state.season, state.week),
+    );
     println!(
         "\n  Signed {}! Fee {} + agent fee {}.",
         new_name,
@@ -2653,6 +2685,13 @@ fn loan_out(state: &mut GameState) {
     }
     let name = loan_player_name(state, pid);
     state.loans.push(offer);
+    state.paper.note(
+        news::Story::new(news::Kind::LoanOut)
+            .about(pid)
+            .at(state.club.id)
+            .with(months as i32, 0)
+            .in_season(state.season, state.week),
+    );
     state.add_news(format!(
         "{} loaned out ({} fee, {}% wages, {} mo{}).",
         name,
@@ -2744,6 +2783,13 @@ fn loan_in(state: &mut GameState) {
     // Rewrite the offer to reference the world copy.
     offer.player_id = new_id;
     state.loans.push(offer);
+    state.paper.note(
+        news::Story::new(news::Kind::LoanIn)
+            .about(new_id)
+            .at(state.club.id)
+            .with(months as i32, 0)
+            .in_season(state.season, state.week),
+    );
     state.add_news(format!(
         "{} joined on loan ({} fee, {}% wages, {} mo{}).",
         new_name,
@@ -2912,6 +2958,13 @@ fn buy_option(state: &mut GameState) {
         p.happiness = 82;
     }
     let name = loan_player_name(state, pid);
+    state.paper.note(
+        news::Story::new(news::Kind::BuyOptionExercised)
+            .about(pid)
+            .at(state.club.id)
+            .fee(fee as i64)
+            .in_season(state.season, state.week),
+    );
     state.add_news(format!(
         "Buy option activated: {} signs permanently for {}.",
         name,
@@ -3797,6 +3850,11 @@ fn staff_screen(state: &mut GameState) {
                     wage,
                 });
                 state.add_news("Backroom staff appointment confirmed.".to_string());
+                state.paper.note(
+                    news::Story::new(news::Kind::StaffHired)
+                        .at(state.club.id)
+                        .in_season(state.season, state.week),
+                );
             }
             2 => {
                 print!("  Number to release: ");
@@ -3805,6 +3863,11 @@ fn staff_screen(state: &mut GameState) {
                 if n >= 1 && n <= state.staff.len() {
                     let s = state.staff.remove(n - 1);
                     state.add_news(format!("{} left the backroom staff.", s.name));
+                    state.paper.note(
+                        news::Story::new(news::Kind::StaffLeft)
+                            .at(state.club.id)
+                            .in_season(state.season, state.week),
+                    );
                 }
             }
             _ => return,
@@ -3936,6 +3999,12 @@ fn run_youth_intake(state: &mut GameState) {
         state.players.push(p);
     }
     state.last_intake_season = state.season;
+    state.paper.note(
+        news::Story::new(news::Kind::YouthIntake)
+            .at(state.club.id)
+            .with(count as i32, 0)
+            .in_season(state.season, state.week),
+    );
     state.add_news(format!(
         "Youth intake: {} graduate(s) - {}.",
         count,
@@ -3997,8 +4066,11 @@ fn save_game(state: &GameState) {
 
 fn load_game() -> Option<GameState> {
     match std::fs::read_to_string("savegame.json") {
-        Ok(json) => match serde_json::from_str(&json) {
-            Ok(state) => {
+        Ok(json) => match serde_json::from_str::<GameState>(&json) {
+            Ok(mut state) => {
+                if state.paper.issues.is_empty() && state.paper.masthead == 0 {
+                    state.paper.masthead = news::Newsroom::masthead_for(state.club.id);
+                }
                 println!("  Game loaded!");
                 Some(state)
             }
@@ -4192,6 +4264,7 @@ fn advance_day(state: &mut GameState) {
             ^ state.day as u128,
     );
     tick_world_day(state, &mut rng);
+    news::publish_week(state);
     println!("\n  Advanced to Day {} (Week {}).", state.day, state.week);
     press_enter();
 }
@@ -4288,6 +4361,7 @@ fn end_week(state: &mut GameState) {
         "\n  Advanced to Week {} Season {}!",
         state.week, state.season
     );
+    news::publish_week(state);
     press_enter();
 }
 
@@ -4318,6 +4392,19 @@ fn season_awards(state: &mut GameState) {
             "Season awards: {} ({}) wins the Golden Boot ({} goals).",
             name, club, goals
         ));
+        let boot_id = state
+            .players
+            .iter()
+            .find(|p| p.name == name)
+            .map(|p| p.id)
+            .unwrap_or(0);
+        state.paper.note(
+            news::Story::new(news::Kind::GoldenBoot)
+                .about(boot_id)
+                .at(state.club.id)
+                .with(goals as i32, 0)
+                .in_season(state.season, state.week),
+        );
     }
 }
 
@@ -4497,6 +4584,7 @@ mod tests {
             loans: Vec::new(),
             day: 1,
             cup: None,
+            paper: news::Newsroom::new(1),
         };
         for _ in 0..300 {
             tick_world_day(&mut state, &mut rng);

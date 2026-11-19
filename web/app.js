@@ -733,6 +733,25 @@
     $('app').innerHTML = `<div class="page-head"><div><h1 style="margin:0">Transfer centre</h1><p class="small" style="margin:4px 0 0">Every AI-vs-AI deal from the world's transfer windows: star moves, breakout clauses, wonderkid climbs and loans.</p></div><span class="pill">Week ${w.week ?? 0} · ${entries.length} deals logged</span></div>${body}`;
   }
 
+  async function renderNewspaper() {
+    state.page = 'newspaper';
+    $('app').innerHTML = SPINNER;
+    const teamId = state.managerTeam || 0;
+    let d = null;
+    try { d = await api(`/api/newspaper?team=${teamId}`); } catch { d = null; }
+    if (!d || d.error) {
+      $('app').innerHTML = `<div class="page-head"><div><h1 style="margin:0">Newspaper</h1><p class="small" style="margin:4px 0 0">Pick a club in Manager mode and its paper prints here.</p></div></div><div class="card"><div class="empty">${esc(d?.error || 'No edition available yet.')}</div></div>`;
+      return;
+    }
+    const results = (d.results || []).map((r) => `<span class="pill">${r.home ? 'H' : 'A'} ${r.scored}-${r.conceded} v ${esc(r.opponent)}</span>`).join(' ');
+    const desks = (d.desks || []).map((desk) => `<div class="card paper-desk"><h3>${esc(desk.label)}</h3>${(desk.stories || []).map((s) => `<div class="paper-story"><strong>${esc(s.headline)}</strong>${s.body ? `<p class="small">${esc(s.body)}</p>` : ''}</div>`).join('')}</div>`).join('');
+    const standing = d.position ? ` · ${d.position}. in the table` : '';
+    $('app').innerHTML = `<div class="paper-masthead"><h1>${esc(d.masthead)}</h1><p class="small">${esc(d.team)} · ${esc(d.league)} · Edition ${d.edition} · ${d.season}${standing}</p></div>
+      <div class="paper-mood">${esc(d.mood)}</div>
+      <div class="paper-results">${results || '<span class="small">No results yet this season.</span>'}</div>
+      ${desks || '<div class="card"><div class="empty">Nothing to report yet - play a matchday.</div></div>'}`;
+  }
+
   function renderCalendar() {
     const w = state.overview?.world || {};
     $('app').innerHTML = `<div class="page-head"><div><h1 style="margin:0">Season calendar</h1><p class="small" style="margin:4px 0 0">${fmtDate(state.clockDays)} · ${w.remaining_rounds ?? 0} domestic rounds remain.</p></div><span class="pill">Week ${w.week ?? 0} / ${w.total_rounds ?? 38}</span></div>
@@ -907,6 +926,7 @@
     switch (a) {
       case 'matches': case 'fixtures': case 'calendar': case 'leagues':
       case 'players': case 'manager': case 'search': case 'transfers':
+      case 'newspaper':
         return { page: a };
       case 'league': return { page: 'league', id: Number(b) || 0 };
       case 'ucl': return { page: 'cup', year: b ? Number(b) : undefined };
@@ -942,6 +962,7 @@
       case 'search': renderSearchResults(); break;
       case 'players': renderPlayers(); break;
       case 'transfers': renderTransfers(); break;
+      case 'newspaper': renderNewspaper(); break;
       case 'player': renderPlayer(r.handle); break;
       case 'ballon': renderBallon(r.year); break;
       case 'calendar': renderCalendar(); break;

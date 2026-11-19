@@ -15192,7 +15192,247 @@ pub mod web_api {
         })
     }
 
-    fn overview_json(state: &WebState) -> Value {
+    // ── Newspaper ────────────────────────────────────────────────────────────────
+
+/// Name resolution for news stories: `Story` ids are world indexes as `u32`.
+struct WorldCtx<'a> {
+    world: &'a World,
+    league_idx: usize,
+}
+
+impl crate::news::render::Ctx for WorldCtx<'_> {
+    fn club(&self, id: u32) -> String {
+        self.world
+            .teams
+            .get(id as usize)
+            .map(|t| t.name.clone())
+            .unwrap_or_else(|| "the club".to_string())
+    }
+
+    fn player(&self, id: u32) -> String {
+        self.world
+            .pool
+            .get(id as usize)
+            .map(|p| p.name.clone())
+            .unwrap_or_else(|| "the player".to_string())
+    }
+
+    fn comp(&self, _id: u32) -> String {
+        self.world
+            .league_meta
+            .get(self.league_idx)
+            .map(|m| m.label.clone())
+            .unwrap_or_else(|| "the league".to_string())
+    }
+}
+
+/// One club's edition, compiled on demand from the world's own match record.
+fn newspaper_json(state: &WebState, ti: usize) -> Value {
+    use crate::news::render::Ctx as _;
+    use crate::news::{edit, render, Desk, IssueResult, Kind, Newsroom, Story};
+
+    let w = &state.world;
+    let Some(team) = w.teams.get(ti) else {
+        return json!({"error": "team not found"});
+    };
+
+    let mut recent: Vec<&WebMatchRecord> = state
+        .matches
+        .iter()
+        .filter(|m| m.season == state.year && (m.home == ti || m.away == ti))
+        .collect();
+    recent.sort_by(|a, b| b.week.cmp(&a.week));
+    recent.truncate(4);
+
+    let mut scores: Vec<(u8, u8)> = Vec::new();
+    let mut results = Vec::new();
+    let mut stories = Vec::new();
+    for (i, m) in recent.iter().enumerate() {
+        let home = m.home == ti;
+        let (scored, conceded) = if home {
+            (m.outcome.goals_a, m.outcome.goals_b)
+        } else {
+            (m.outcome.goals_b, m.outcome.goals_a)
+        };
+        let opponent = if home { m.away } else { m.home };
+        scores.push((scored, conceded));
+        results.push(IssueResult {
+            opponent: opponent as u32,
+            scored,
+            conceded,
+            home,
+        });
+        let kind = if scored > conceded {
+            Kind::MatchWon
+        } else if scored == conceded {
+            Kind::MatchDrew
+        } else {
+            Kind::MatchLost
+        };
+        // The results strip carries every match; the paper itself only writes up
+        // the two most recent, so four wins do not become four identical leads.
+        if i < 2 {
+            stories.push(
+                Story::new(kind)
+                    .at(ti as u32)
+                    .against(opponent as u32)
+                    .with(scored as i32, conceded as i32)
+                    .at_home(home)
+                    .in_season(state.year, state.week as u8),
+            );
+        }
+    }
+
+    // Rival drama: the heaviest beating of the club's latest league round.
+    let latest_round = state
+        .matches
+        .iter()
+        .filter(|m| m.season == state.year && m.league_idx == team.league_idx)
+        .map(|m| m.round)
+        .max();
+    if let Some(round) = latest_round {
+        let mut best: Option<(usize, usize, u8, u8, u8)> = None;
+        for m in state.matches.iter().filter(|m| {
+            m.season == state.year && m.league_idx == team.league_idx && m.round == round
+        }) {
+            let (a, b) = (m.outcome.goals_a, m.outcome.goals_b);
+            let margin = a.abs_diff(b);
+            if margin < 4 {
+                continue;
+            }
+            let (win, lose, gf, ga) = if a > b {
+                (m.home, m.away, a, b)
+            } else {
+                (m.away, m.home, b, a)
+            };
+            if best.map(|x| margin > x.4).unwrap_or(true) {
+                best = Some((win, lose, gf, ga, margin));
+            }
+        }
+        if let Some((win, lose, gf, ga, _)) = best {
+            let win_rep = w.teams.get(win).map(|t| t.rep).unwrap_or(50);
+            let lose_rep = w.teams.get(lose).map(|t| t.rep).unwrap_or(50);
+            let kind = if win_rep.saturating_add(8) <= lose_rep {
+                Kind::Upset
+            } else {
+                Kind::Rout
+            };
+            stories.push(
+                Story::new(kind)
+                    .at(win as u32)
+                    .against(lose as u32)
+                    .with(gf as i32, ga as i32)
+                    .priority(Kind::Rout.base_priority() + 6)
+                    .in_season(state.year, state.week as u8),
+            );
+        }
+    }
+
+    // Injuries and bans carried by the squad.
+    for &pi in &team.players {
+        let Some(p) = w.pool.get(pi) else { continue };
+        if p.injury_weeks > 0 {
+            stories.push(
+                Story::new(Kind::Injury)
+                    .at(ti as u32)
+                    .about(pi as u32)
+                    .with(p.injury_weeks as i32, 0)
+                    .in_season(state.year, state.week as u8),
+            );
+        }
+        if p.ban_games > 0 {
+            stories.push(
+                Story::new(Kind::Suspension)
+                    .at(ti as u32)
+                    .about(pi as u32)
+                    .with(p.ban_games as i32, 0)
+                    .in_season(state.year, state.week as u8),
+            );
+        }
+    }
+
+    // Runs, counted from the most recent result backwards.
+    let unbeaten = scores.iter().take_while(|(s, c)| s >= c).count();
+    let winless = scores.iter().take_while(|(s, c)| s <= c).count();
+    if unbeaten >= 5 {
+        stories.push(
+            Story::new(Kind::UnbeatenRun)
+                .at(ti as u32)
+                .with(unbeaten as i32, 0)
+                .in_season(state.year, state.week as u8),
+        );
+    }
+    if winless >= 5 {
+        stories.push(
+            Story::new(Kind::WinlessRun)
+                .at(ti as u32)
+                .with(winless as i32, 0)
+                .in_season(state.year, state.week as u8),
+        );
+    }
+
+    let form: Vec<bool> = scores
+        .iter()
+        .filter(|(s, c)| s != c)
+        .map(|(s, c)| s > c)
+        .collect();
+    let mood = edit::read_mood(&form, 55);
+    let issue = edit::compile(stories, &[], state.week, state.year, state.week as u8, mood, results);
+
+    let cx = WorldCtx {
+        world: w,
+        league_idx: team.league_idx,
+    };
+    let order = [
+        Desk::Pitch,
+        Desk::Market,
+        Desk::Squad,
+        Desk::Dugout,
+        Desk::Fans,
+        Desk::Academy,
+        Desk::Ledger,
+    ];
+    let mut desks = Vec::new();
+    for desk in order {
+        let rendered: Vec<Value> = issue
+            .stories
+            .iter()
+            .filter(|s| Desk::of(s.kind) == desk)
+            .map(|s| {
+                json!({
+                    "headline": render::headline(s, &cx),
+                    "body": render::body(s, &cx),
+                })
+            })
+            .collect();
+        if rendered.is_empty() {
+            continue;
+        }
+        desks.push(json!({"label": desk.label(), "stories": rendered}));
+    }
+
+    let table = league_table(state, team.league_idx);
+    let position = table.iter().position(|&x| x == ti).map(|i| i + 1);
+
+    json!({
+        "team": team.name,
+        "league": state.league_name(team.league_idx),
+        "masthead": Newsroom::new(ti as u32).name(),
+        "edition": state.week,
+        "season": state.year,
+        "position": position,
+        "mood": issue.mood.label(),
+        "results": issue.results.iter().map(|r| json!({
+            "opponent": cx.club(r.opponent),
+            "scored": r.scored,
+            "conceded": r.conceded,
+            "home": r.home,
+        })).collect::<Vec<Value>>(),
+        "desks": desks,
+    })
+}
+
+fn overview_json(state: &WebState) -> Value {
         let w = &state.world;
         let played = state.matches.len();
         let top: Vec<usize> = {
@@ -15982,6 +16222,12 @@ pub mod web_api {
         } else if path == "/api/overview" {
             let s = state.lock().unwrap();
             overview_json(&s)
+        } else if path == "/api/newspaper" {
+            let team = query_value(&query, "team")
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(0);
+            let s = state.lock().unwrap();
+            newspaper_json(&s, team)
         } else if path == "/api/leagues" {
             let s = state.lock().unwrap();
             json!({"leagues": leagues_json(&s)})

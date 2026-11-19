@@ -58,6 +58,11 @@ same-schema dump at `data/players.csv` to upgrade ratings.
 - **Medical Centre** — Injuries, suspensions, condition; rest and physio recovery
 - **Youth Intake** — Annual newgen intake scaled by youth facilities, plus season awards and rollover (aging, contracts, retirements)
 - **News & Events** — Dynamic match reports (with xG) and transfer news
+- **Newspaper** — A real club paper, not a log. Typed stories compiled by an editor
+  with desk balance, dedup and caps: match reports and routs, injuries and bans,
+  unbeaten/winless milestones, board and terrace mood, transfers, loans, youth
+  intake, Golden Boot. Paged editions with a masthead, mood and results strip.
+  Also served to the web app at `/api/newspaper?team=<club>`.
 - **Advance Day** — Daily parallel world lap: every club recovers, youths grow,
   veterans decline, AI clubs sign/release with a digest, deadline-day surge
 - **Observe / Spectate** — Watch any match unfold minute by minute (goals with
