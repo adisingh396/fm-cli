@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28",
+  "verdict": "Accounting passed; balance failed. Generated elite replacement remains weak while 95-98 specialist attributes and chance volume accumulate.",
+  "input": {
+    "name": "growth-frontier-17-42-20y.json",
+    "directory": "%LOCALAPPDATA%/Temp/opencode/fm-validation",
+    "sha256": "4035ff3c92fc372a1029fc5333d0e99ee09217ddc957ac85b42be524d37ebfdb",
+    "seeds": [17, 42],
+    "years": [2026, 2045],
+    "world_seasons": 40,
+    "checked_matches": 284590,
+    "elapsed_seconds": 2500.38
+  },
+  "year10": [
+    {"seed": 17, "passing_95_plus": 22, "passing_99": 0, "dribbling_99": 1, "maximum_generated_ovr": 87},
+    {"seed": 42, "passing_95_plus": 23, "passing_99": 0, "dribbling_99": 1, "maximum_generated_ovr": 85}
+  ],
+  "year20": [
+    {"seed": 17, "active": 14229, "passing_95_plus": 99, "passing_99": 0, "shooting_95_plus": 88, "maximum_ovr": 90, "maximum_generated_ovr": 87, "generated_ovr_90_plus": 0, "potential_90_plus": 77},
+    {"seed": 42, "active": 14353, "passing_95_plus": 111, "passing_99": 0, "shooting_95_plus": 82, "maximum_ovr": 87, "maximum_generated_ovr": 87, "generated_ovr_90_plus": 0, "potential_90_plus": 125}
+  ],
+  "record_review_counts": [
+    {"years": [2026, 2035], "world_seasons": 20, "top5_league_21_plus_assists": 19, "ucl_17_plus_goals": 5, "top5_league_50_plus_goals": 0},
+    {"years": [2036, 2045], "world_seasons": 20, "top5_league_21_plus_assists": 169, "ucl_17_plus_goals": 4, "top5_league_50_plus_goals": 3}
+  ],
+  "largest_top5_league_goal_season": {
+    "seed": 17, "year": 2045, "name": "Archie Liam Hughes", "scope": "League only",
+    "apps": 38, "minutes": 3306, "goals": 59, "assists": 0, "shots": 299,
+    "xg": 48.049688160419464, "team_league_goals": 111
+  },
+  "largest_top5_league_assist_season": {
+    "seed": 42, "year": 2033, "name": "Rayan Cherki", "scope": "League only",
+    "apps": 36, "minutes": 2926, "goals": 22, "assists": 38, "shots": 130,
+    "xg": 15.21293231472373, "key_passes": 143, "team_league_goals": 133
+  },
+  "coverage_notes": [
+    "No generated player reached 90 OVR in any saved season-end snapshot; this does not observe every intra-season instant.",
+    "All 30 award contender and Best XI component totals reconciled per season.",
+    "Cross-league 21-assist flags are review thresholds; records never cap simulation output.",
+    "Old baseline covers 10 years per seed only. First normalization and frontier runs cover 20 years per seed.",
+    "No further simulation adjustment was made during this result review."
+  ]
+}

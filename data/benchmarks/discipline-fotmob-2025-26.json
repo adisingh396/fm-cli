@@ -1,0 +1,43 @@
+{
+  "source": "FotMob verified league_season_deep_stats route, cross-checked against published team fouls tables",
+  "retrieved_at": "2026-11-26",
+  "season": "2025/2026",
+  "scope": "Domestic league only; all 20 teams completed 38 matches. Fouls are published per-team-per-match values rounded to one decimal; yellow cards are season totals, not per-90 values.",
+  "columns": ["team_id", "team", "fouls_per_team_match", "season_yellow_cards"],
+  "leagues": [
+    {
+      "name": "La Liga", "league_id": 87, "provider_season_id": 27233, "matches": 380,
+      "fouls_url": "https://www.fotmob.com/leagues/87/stats/season/27233/teams/fk_foul_lost_team/laliga-teams",
+      "cards_url": "https://www.fotmob.com/leagues/87/stats/season/27233/teams/total_yel_card_team/laliga-teams",
+      "rows": [
+        [8305, "Getafe", 15.2, 103], [9866, "Deportivo Alavés", 14.9, 86],
+        [8302, "Sevilla", 14.8, 105], [8560, "Real Sociedad", 14.2, 88],
+        [8558, "Espanyol", 13.8, 85], [8315, "Athletic Club", 13.7, 73],
+        [8370, "Rayo Vallecano", 13.5, 97], [8371, "Osasuna", 13.5, 91],
+        [10268, "Elche", 13.3, 77], [8670, "Real Oviedo", 12.5, 73],
+        [8581, "Levante", 12.3, 84], [8661, "Mallorca", 12.3, 79],
+        [10267, "Valencia", 12.1, 71], [10205, "Villarreal", 11.9, 77],
+        [9910, "Celta Vigo", 11.7, 71], [9906, "Atlético Madrid", 11.2, 77],
+        [7732, "Girona", 10.7, 76], [8603, "Real Betis", 10.6, 72],
+        [8633, "Real Madrid", 10.0, 68], [8634, "Barcelona", 9.5, 59]
+      ]
+    },
+    {
+      "name": "Premier League", "league_id": 47, "provider_season_id": 27110, "matches": 380,
+      "fouls_url": "https://www.fotmob.com/leagues/47/stats/season/27110/teams/fk_foul_lost_team/premier-league",
+      "cards_url": "https://www.fotmob.com/leagues/47/stats/season/27110/teams/total_yel_card_team/premier-league",
+      "rows": [
+        [8602, "Wolverhampton Wanderers", 13.0, 77], [8586, "Tottenham Hotspur", 12.2, 99],
+        [8678, "AFC Bournemouth", 12.0, 88], [10204, "Brighton & Hove Albion", 11.9, 86],
+        [8455, "Chelsea", 11.1, 90], [8654, "West Ham United", 11.1, 68],
+        [9879, "Fulham", 10.9, 75], [8668, "Everton", 10.8, 72],
+        [8472, "Sunderland", 10.7, 82], [10203, "Nottingham Forest", 10.7, 60],
+        [9826, "Crystal Palace", 10.5, 74], [8463, "Leeds United", 10.5, 62],
+        [8191, "Burnley", 10.4, 64], [9937, "Brentford", 10.3, 69],
+        [10260, "Manchester United", 10.3, 62], [9825, "Arsenal", 10.3, 51],
+        [10261, "Newcastle United", 10.2, 63], [8650, "Liverpool", 10.1, 57],
+        [10252, "Aston Villa", 10.0, 58], [8456, "Manchester City", 9.7, 67]
+      ]
+    }
+  ]
+}

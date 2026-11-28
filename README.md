@@ -166,6 +166,20 @@ same-schema dump at `data/players.csv` to upgrade ratings.
 
 ## Data Model
 
+Simulation correctness checks and the live API audit are documented in
+[`docs/simulation-validation.md`](docs/simulation-validation.md). Run
+`python scripts/simulation-audit.py --weeks 40` against a separate, seeded
+`fm serve` instance to audit league-wide match/player ledgers and print
+competition averages. Omit `--weeks` to inspect an existing world without
+advancing it.
+
+The web dashboard uses real-player profiles but **simulated** results, not a
+FotMob live feed. Its connection indicator shows the running engine's build ID
+(also in `/api/status`). JavaScript updates do not replace an already-running
+Rust engine: stop and rebuild/restart `fm serve` to install engine changes.
+Unlike the CLI savegame, the web world is currently in memory and restarting
+it starts a new world. See the validation notes before replacing an active run.
+
 The starting world is loaded from a single **2026 players database** (an EA FC-style
 dump, men's football only) at `data/players.csv`. Each row's current ratings, position
 and birthdate are the player's starting stats, position and age; club reputation is

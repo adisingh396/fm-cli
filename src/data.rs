@@ -94,6 +94,10 @@ impl Database {
     /// biggest clubs — so no per-club constant is hardcoded.
     fn from_fc27(path: &str) -> Option<Self> {
         let content = fs::read_to_string(path).ok()?;
+        Self::from_fc27_content(&content)
+    }
+
+    fn from_fc27_content(content: &str) -> Option<Self> {
         let content = content.trim_start_matches('\u{feff}');
         let mut lines = content.lines();
         let headers: Vec<&str> = parse_csv_line(lines.next()?);
@@ -219,7 +223,7 @@ impl Database {
                 .unwrap_or("")
                 .trim()
                 .to_string();
-            let mut attrs = Attributes {
+            let attrs = Attributes {
                 pace: avg(&fields, &[c_acc, c_spr]),
                 shooting: avg(&fields, &[c_fin, c_pow, c_ls, c_vol]),
                 passing: avg(&fields, &[c_sp, c_lp, c_vis, c_cro]),
@@ -233,44 +237,17 @@ impl Database {
                 goalkeeping: avg(&fields, &[c_gkd, c_gkh, c_gkk, c_gkp, c_gkr]),
                 first_touch: scaled(&fields, c_con),
             };
-            // FC27-calibration for Japan: the dump's EA ratings understate
-            // the JFA cohort by ~4 points vs. real-world standing (FIFA
-            // top-16 side whose best XI reads 79.0 = Norway-tier, not
-            // top-16 tier). The lift is technical, not physical: passing,
-            // vision, dribbling and composure up, pace/shooting up a touch.
-            // Goalkeepers get reflex/composure only — their attacking
-            // attributes stay near zero either way.
-            let mut seen_ovr: u8 = fields
+            // National rankings are team results, not an attribute conversion
+            // table. All nationalities use the same source-preserving mapping.
+            let seen_ovr: u8 = fields
                 .get(i_ovr)
                 .and_then(|s| s.trim().parse().ok())
                 .unwrap_or(0.0f32)
                 .round()
                 .clamp(0.0, 99.0) as u8;
-            if nation == "Japan" {
-                let lift = |v: &mut u8, d: u8| *v = (*v + d).min(99);
-                match pos {
-                    Position::GK => {
-                        lift(&mut attrs.goalkeeping, 3);
-                        lift(&mut attrs.composure, 3);
-                    }
-                    Position::DEF => {
-                        lift(&mut attrs.passing, 4);
-                        lift(&mut attrs.vision, 3);
-                        lift(&mut attrs.composure, 3);
-                        lift(&mut attrs.first_touch, 3);
-                    }
-                    _ => {
-                        lift(&mut attrs.passing, 4);
-                        lift(&mut attrs.vision, 4);
-                        lift(&mut attrs.dribbling, 4);
-                        lift(&mut attrs.composure, 3);
-                        lift(&mut attrs.first_touch, 3);
-                        lift(&mut attrs.shooting, 2);
-                        lift(&mut attrs.pace, 2);
-                    }
-                }
-                seen_ovr = (seen_ovr + 4).min(99);
-            }
+            // Preserve the imported attribute profile. The source card is
+            // metadata, not a target to force the attributes to match: live
+            // overall is calculated from these attributes and the position.
 
             let foot = if get(&fields, i_preferred_foot)
                 .trim()
@@ -607,25 +584,82 @@ mod tests {
     use super::{clean_name, Database};
 
     #[test]
-    fn japan_cohort_reads_top_sixteen_after_calibration() {
-        // The FC27 dump rates Japan's best XI at ~79 (Norway-tier). After
-        // the technical calibration the eleven strongest Japanese men
-        // must read like the top-16 side they are, or the AFC hierarchy
-        // (Japan > Korea > Saudi > Australia > Iran ...) collapses.
-        let db = Database::load();
-        let mut ovrs: Vec<u8> = db
-            .players()
-            .iter()
-            .filter(|p| p.nation == "Japan")
-            .map(|p| p.overall())
+    fn japan_import_uses_the_same_source_mapping_as_every_nation() {
+        // A team ranking cannot imply an arbitrary 80+ attribute OVR. Test
+        // actual source fidelity, including GK/DEF/MID/FWD, not a desired rank.
+        let source = std::fs::read_to_string("data/players.csv").unwrap();
+        let header = source.lines().next().unwrap();
+        let columns = super::parse_csv_line(header);
+        let nationality = columns.iter().position(|c| *c == "nationality").unwrap();
+        let gender = columns.iter().position(|c| *c == "gender").unwrap();
+        let rows: Vec<_> = source
+            .lines()
+            .skip(1)
+            .filter(|row| {
+                let fields = super::parse_csv_line(row);
+                fields.get(nationality) == Some(&"Japan")
+                    && fields.get(gender) == Some(&"Men's Football")
+            })
             .collect();
-        ovrs.sort_unstable_by(|a, b| b.cmp(a));
-        assert!(ovrs.len() >= 11, "Japan pool way too thin: {}", ovrs.len());
-        let mean11 = ovrs[..11].iter().map(|&v| v as u32).sum::<u32>() as f32 / 11.0;
-        assert!(
-            mean11 >= 80.0,
-            "Japan top-11 mean {mean11:.1} — calibration lifted nothing"
+        let original = format!("{}\n{}", header, rows.join("\n"));
+        let neutral = format!(
+            "{}\n{}",
+            header,
+            rows.iter()
+                .map(|row| {
+                    let mut fields = super::parse_csv_line(row);
+                    fields[nationality] = "Test Nation";
+                    fields
+                        .iter()
+                        .map(|v| format!("\"{}\"", v.replace('"', "\"\"")))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
         );
+        let japanese = Database::from_fc27_content(&original).unwrap();
+        let other = Database::from_fc27_content(&neutral).unwrap();
+        assert!(japanese.players.len() >= 11);
+        assert_eq!(japanese.players.len(), other.players.len());
+        for (a, b) in japanese.players.iter().zip(&other.players) {
+            assert_eq!(a.seen_ovr, b.seen_ovr, "{} source card", a.name);
+            assert_eq!(
+                format!("{:?}", a.attrs),
+                format!("{:?}", b.attrs),
+                "{} attributes",
+                a.name
+            );
+            assert_eq!(a.overall(), b.overall(), "{} live overall", a.name);
+        }
+        for pos in [
+            crate::model::Position::GK,
+            crate::model::Position::DEF,
+            crate::model::Position::MID,
+            crate::model::Position::FWD,
+        ] {
+            assert!(japanese.players.iter().any(|p| p.position == pos));
+        }
+    }
+
+    #[test]
+    fn imported_overalls_are_derived_from_role_attributes() {
+        let db = Database::load();
+        let imported: Vec<_> = db.players().iter().filter(|p| p.seen_ovr > 0).collect();
+        assert!(
+            !imported.is_empty(),
+            "the source player database did not load"
+        );
+        for p in imported {
+            assert_eq!(
+                p.overall(),
+                p.attrs.overall(p.position),
+                "{} {:?}: source card {} must not override attribute OVR",
+                p.name,
+                p.position,
+                p.seen_ovr
+            );
+        }
     }
 
     #[test]

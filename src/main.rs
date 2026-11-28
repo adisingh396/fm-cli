@@ -23,11 +23,13 @@
 
 #![recursion_limit = "384"]
 
+mod award_evidence;
 mod cup;
 mod data;
 mod deals;
 mod dev;
 mod engine;
+mod european_draw;
 mod gen;
 mod managers;
 mod matchsim;

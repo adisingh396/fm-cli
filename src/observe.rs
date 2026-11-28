@@ -263,7 +263,7 @@ fn watch_match(db: &Database, rng: &mut Pcg64Mcg) {
     let (mut sh, mut sa) = (0u8, 0u8);
     for e in &ev {
         match e.kind {
-            EventKind::Goal | EventKind::SetPiece => {
+            EventKind::Goal | EventKind::SetPiece | EventKind::Penalty => {
                 if e.side_a {
                     sh += 1;
                 } else {
@@ -276,6 +276,8 @@ fn watch_match(db: &Database, rng: &mut Pcg64Mcg) {
                     .unwrap_or_default();
                 let dead = if e.kind == EventKind::SetPiece {
                     " (dead ball)"
+                } else if e.kind == EventKind::Penalty {
+                    " (penalty)"
                 } else {
                     ""
                 };
@@ -329,13 +331,14 @@ fn watch_match(db: &Database, rng: &mut Pcg64Mcg) {
                 );
             }
             EventKind::SubOn => {}
-            EventKind::Penalty => {}
         }
     }
-    if ev
-        .iter()
-        .all(|e| e.kind != EventKind::Goal && e.kind != EventKind::SetPiece)
-    {
+    if ev.iter().all(|e| {
+        !matches!(
+            e.kind,
+            EventKind::Goal | EventKind::SetPiece | EventKind::Penalty
+        )
+    }) {
         println!("  A goalless watch — chances came and went.");
     }
     println!("\n  ── FULL TIME ──");
@@ -937,7 +940,10 @@ fn watch_from_season(clubs: &[Club], db: &Database, rng: &mut Pcg64Mcg) {
     let (mut sh, mut sa) = (0u8, 0u8);
     println!("\n  {} vs {}", home.name, away.name);
     for e in &ev {
-        if e.kind == EventKind::Goal || e.kind == EventKind::SetPiece {
+        if matches!(
+            e.kind,
+            EventKind::Goal | EventKind::SetPiece | EventKind::Penalty
+        ) {
             if e.side_a {
                 sh += 1;
             } else {

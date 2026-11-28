@@ -158,6 +158,20 @@ pub fn line_of(pos: Position) -> usize {
 /// midfielder pushed up front resolves to False Nine or Shadow Striker rather
 /// than Poacher, because their attributes suit the creative roles better.
 pub fn best_role_for(a: &Attributes, pos: Position, line: usize) -> (Role, f32) {
+    // Attack-minded midfielders should receive between the lines, not become
+    // holders merely because composure makes the DLP weighted average higher.
+    // Broad MID data includes number tens as well as defensive midfielders.
+    if line == 2
+        && pos == Position::MID
+        && a.shooting.saturating_add(10) >= a.passing
+        && a.dribbling.saturating_add(10) >= a.passing
+        && a.tackling.saturating_add(20) < a.passing
+    {
+        return (
+            Role::AdvancedPlaymaker,
+            role_fit(a, Role::AdvancedPlaymaker, pos),
+        );
+    }
     let mut best = (roles_for_line(line)[0], 0.0f32);
     for &role in roles_for_line(line) {
         let fit = role_fit(a, role, pos);

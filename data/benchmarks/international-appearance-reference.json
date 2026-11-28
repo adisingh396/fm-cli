@@ -1,0 +1,24 @@
+{
+  "retrieved_at": "2026-11-26",
+  "player": {"name": "Kylian Mbappé", "fotmob_id": 701154, "national_team_id": 6723},
+  "sources": [
+    {"url": "https://www.fotmob.com/players/701154/kylian-mbappe", "snapshot": "mbappe-fotmob-profile-20261126.json", "scope": "careerHistory.careerItems.national team.seasonEntries; competition seasons, not calendar years"},
+    {"url": "https://www.fff.fr/equipe-nationale/joueur/8566-mbappe-kylian/fiche.html", "scope": "dated senior France appearances; exclude unused-substitute rows; indexed primary-source table retrieved, direct fetch returned HTTP 403"},
+    {"url": "https://inside.fifa.com/organisation/fifa-council/media-releases/fifa-council-approves-international-match-calendars", "scope": "2025-2030 men's international release calendar; official page fetched directly"},
+    {"url": "https://digitalhub.fifa.com/m/3123d37097318f7f/original/Men-s-International-Match-Calendar-2023-2030_EN.pdf", "scope": "2026-2030: March 2, June 2, September/October 4, November 2 match capacity; finals additional"}
+  ],
+  "calendar_year_examples": [
+    {"year": 2025, "senior_appearances": 8, "competitions": {"World Cup qualifying": 4, "Nations League": 4}, "dates": ["2025-03-20", "2025-03-23", "2025-06-05", "2025-06-08", "2025-09-05", "2025-09-09", "2025-10-10", "2025-11-13"]},
+    {"year": 2024, "senior_appearances": 11, "competitions": {"friendlies": 4, "EURO": 5, "Nations League": 2}, "dates": ["2024-03-23", "2024-03-26", "2024-06-05", "2024-06-09", "2024-06-17", "2024-06-25", "2024-07-01", "2024-07-05", "2024-07-09", "2024-09-06", "2024-09-09"], "excluded_unused_substitute": "2024-06-21"},
+    {"year": 2023, "senior_appearances": 9, "competitions": {"EURO qualifying": 8, "friendlies": 1}}
+  ],
+  "cautions": [
+    "The 2025/2026 FotMob four-appearance qualifying row is not his complete calendar-2025 France total.",
+    "FotMob's Nations League season label spans multiple calendar years. Do not assign the entire row to its first year or add overlapping totals twice.",
+    "FFF match minutes include added time in these rows. Do not compare them directly with the simulation's regulation-minute counters.",
+    "Ten release opportunities are team scheduling capacity, not a guaranteed ten caps. Injury, rotation, retirement, selection and tournaments vary actual appearances.",
+    "The published calendar source ends in 2030. Retaining its capacity for 2031-2035 is a simulation assumption, not a verified future schedule.",
+    "The game still models regular internationals as friendlies, not played qualifiers or Nations League fixtures.",
+    "Google AI Mode research was attempted but its persistent Chrome session failed to launch. Primary FotMob/FIFA data and the indexed FFF table were used instead."
+  ]
+}

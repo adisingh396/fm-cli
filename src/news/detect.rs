@@ -1,6 +1,6 @@
-﻿use crate::model::{Fixture, ClubId, Club}; // Player removed
-use crate::news::model::{IssueResult, Story};
+use crate::model::{Club, ClubId, Fixture}; // Player removed
 use crate::news::model::Kind;
+use crate::news::model::{IssueResult, Story};
 
 pub struct RoundView {
     pub round: u16,
@@ -136,7 +136,11 @@ pub fn build_stories(state: &crate::GameState) -> Vec<Story> {
 
     // 1. Own result
     if let Some(view) = latest_round(&state.fixtures, club_id) {
-        if let Some((h, a, hg, ag)) = view.results.iter().find(|r| r.0 == club_id as u32 || r.1 == club_id as u32) {
+        if let Some((h, a, hg, ag)) = view
+            .results
+            .iter()
+            .find(|r| r.0 == club_id as u32 || r.1 == club_id as u32)
+        {
             let home = *h == club_id as u32;
             let (scored, conceded) = if home { (*hg, *ag) } else { (*ag, *hg) };
             let opponent = if home { *a } else { *h };

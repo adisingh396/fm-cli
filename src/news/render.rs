@@ -22,7 +22,11 @@ pub fn headline(story: &Story, cx: &dyn Ctx) -> String {
     let club = cx.club(story.club);
     let player = cx.player(story.player);
     let other = cx.club(story.other);
-    let opp = if story.other != 0 { other.clone() } else { String::new() };
+    let opp = if story.other != 0 {
+        other.clone()
+    } else {
+        String::new()
+    };
     match story.kind {
         Kind::MatchWon => {
             if story.other != 0 {
@@ -60,7 +64,10 @@ pub fn headline(story: &Story, cx: &dyn Ctx) -> String {
             }
         }
         Kind::HatTrick => {
-            format!("{} hat-trick for {} in {}-{} win", player, club, story.a, story.b)
+            format!(
+                "{} hat-trick for {} in {}-{} win",
+                player, club, story.a, story.b
+            )
         }
         Kind::UnbeatenRun => format!("{} extend unbeaten run to {} games", club, story.a),
         Kind::WinlessRun => format!("{} winless in {} matches", club, story.a),
@@ -79,7 +86,12 @@ pub fn headline(story: &Story, cx: &dyn Ctx) -> String {
         Kind::LoanIn => format!("{} loan in {}", club, player),
         Kind::LoanOut => format!("{} loan out {}", club, player),
         Kind::LoanRecall => format!("{} recall {} from loan", club, player),
-        Kind::BuyOptionExercised => format!("{} make {}'s move permanent for {}", club, player, cx.money(story.money)),
+        Kind::BuyOptionExercised => format!(
+            "{} make {}'s move permanent for {}",
+            club,
+            player,
+            cx.money(story.money)
+        ),
         Kind::WindowOpens => {
             if story.other != 0 {
                 format!("Transfer window opens in {}", cx.comp(story.other))
@@ -95,7 +107,12 @@ pub fn headline(story: &Story, cx: &dyn Ctx) -> String {
             }
         }
         Kind::DeadlineDay => "Deadline day".to_string(),
-        Kind::RecordSigning => format!("{} break transfer record for {} at {}", club, player, cx.money(story.money)),
+        Kind::RecordSigning => format!(
+            "{} break transfer record for {} at {}",
+            club,
+            player,
+            cx.money(story.money)
+        ),
         Kind::Injury => format!(
             "{} injured, out {} week{}",
             player,
@@ -126,7 +143,11 @@ pub fn headline(story: &Story, cx: &dyn Ctx) -> String {
         Kind::ScoutReport => format!("Scout report on {}", player),
         Kind::FinanceMilestone => {
             if story.money != 0 {
-                format!("{} reach a financial milestone of {}", club, cx.money(story.money))
+                format!(
+                    "{} reach a financial milestone of {}",
+                    club,
+                    cx.money(story.money)
+                )
             } else {
                 format!("{} reach a financial milestone", club)
             }

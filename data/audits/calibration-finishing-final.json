@@ -1,0 +1,1136 @@
+{
+  "scope": "Instrumented season-start FWD sample with shooting >=88 and composure >=80; league only",
+  "completed_world_seasons": 12,
+  "checked_match_ledgers": 84380,
+  "cohort": {
+    "goals": 993,
+    "xg": 889.3789196014404,
+    "shots": 5939,
+    "apps": 1246,
+    "minutes": 102290,
+    "assists": 122,
+    "player_seasons": 36,
+    "goals_per_xg": 1.1165094855688682,
+    "season_ratio_min": 0.8174632938541588,
+    "season_ratio_max": 1.6224535063638632,
+    "goals_per_90": 0.873692443054062,
+    "goals_per_appearance": 0.7969502407704655,
+    "shots_per_90": 5.225437481669762,
+    "xg_per_shot": 0.14975230166718984,
+    "minutes_per_appearance": 82.09470304975923
+  },
+  "players": {
+    "Erling Haaland": {
+      "goals": 266,
+      "xg": 246.43725967407227,
+      "shots": 1690,
+      "apps": 422,
+      "minutes": 35311,
+      "assists": 17,
+      "player_seasons": 12,
+      "goals_per_xg": 1.0793822344551331,
+      "season_ratio_min": 0.8416799687973062,
+      "season_ratio_max": 1.6224535063638632,
+      "goals_per_90": 0.6779757016227238,
+      "goals_per_appearance": 0.6303317535545023,
+      "shots_per_90": 4.307439608054147,
+      "xg_per_shot": 0.1458208637124688,
+      "minutes_per_appearance": 83.67535545023696,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 35,
+          "assists": 1,
+          "big_chances": 1,
+          "goals": 24,
+          "key_passes": 9,
+          "minutes": 2858,
+          "penalties": 2,
+          "rating": 7.12965726852417,
+          "shots": 144,
+          "xg": 22.71075439453125,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 86,
+          "goals_over_full_team_season_goals": 0.27906976744186046
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 36,
+          "assists": 2,
+          "big_chances": 0,
+          "goals": 19,
+          "key_passes": 14,
+          "minutes": 2982,
+          "penalties": 0,
+          "rating": 6.973165512084961,
+          "shots": 151,
+          "xg": 18.845191955566406,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 68,
+          "goals_over_full_team_season_goals": 0.27941176470588236
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "apps": 35,
+          "assists": 3,
+          "big_chances": 1,
+          "goals": 17,
+          "key_passes": 15,
+          "minutes": 2914,
+          "penalties": 0,
+          "rating": 6.965884685516357,
+          "shots": 127,
+          "xg": 18.59963607788086,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 70,
+          "goals_over_full_team_season_goals": 0.24285714285714285
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "apps": 32,
+          "assists": 0,
+          "big_chances": 3,
+          "goals": 24,
+          "key_passes": 13,
+          "minutes": 2744,
+          "penalties": 0,
+          "rating": 7.231125354766846,
+          "shots": 155,
+          "xg": 22.633806228637695,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 65,
+          "goals_over_full_team_season_goals": 0.36923076923076925
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "apps": 38,
+          "assists": 0,
+          "big_chances": 1,
+          "goals": 27,
+          "key_passes": 14,
+          "minutes": 3224,
+          "penalties": 1,
+          "rating": 7.137421607971191,
+          "shots": 134,
+          "xg": 22.083534240722656,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 71,
+          "goals_over_full_team_season_goals": 0.38028169014084506
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "apps": 32,
+          "assists": 3,
+          "big_chances": 2,
+          "goals": 17,
+          "key_passes": 19,
+          "minutes": 2674,
+          "penalties": 0,
+          "rating": 7.001999855041504,
+          "shots": 123,
+          "xg": 18.380603790283203,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 82,
+          "goals_over_full_team_season_goals": 0.2073170731707317
+        },
+        {
+          "seed": 509,
+          "year": 2026,
+          "apps": 35,
+          "assists": 0,
+          "big_chances": 1,
+          "goals": 22,
+          "key_passes": 8,
+          "minutes": 2818,
+          "penalties": 2,
+          "rating": 7.022913932800293,
+          "shots": 131,
+          "xg": 18.85915184020996,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 61,
+          "goals_over_full_team_season_goals": 0.36065573770491804
+        },
+        {
+          "seed": 509,
+          "year": 2027,
+          "apps": 37,
+          "assists": 0,
+          "big_chances": 4,
+          "goals": 31,
+          "key_passes": 14,
+          "minutes": 3157,
+          "penalties": 1,
+          "rating": 7.31313419342041,
+          "shots": 143,
+          "xg": 19.10686492919922,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 64,
+          "goals_over_full_team_season_goals": 0.484375
+        },
+        {
+          "seed": 1234,
+          "year": 2026,
+          "apps": 35,
+          "assists": 2,
+          "big_chances": 2,
+          "goals": 23,
+          "key_passes": 26,
+          "minutes": 2875,
+          "penalties": 1,
+          "rating": 7.149770736694336,
+          "shots": 137,
+          "xg": 20.24312400817871,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 63,
+          "goals_over_full_team_season_goals": 0.36507936507936506
+        },
+        {
+          "seed": 1234,
+          "year": 2027,
+          "apps": 35,
+          "assists": 1,
+          "big_chances": 1,
+          "goals": 24,
+          "key_passes": 13,
+          "minutes": 2968,
+          "penalties": 1,
+          "rating": 7.090857982635498,
+          "shots": 151,
+          "xg": 21.85077476501465,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 60,
+          "goals_over_full_team_season_goals": 0.4
+        },
+        {
+          "seed": 2026,
+          "year": 2026,
+          "apps": 34,
+          "assists": 2,
+          "big_chances": 2,
+          "goals": 16,
+          "key_passes": 19,
+          "minutes": 2789,
+          "penalties": 0,
+          "rating": 6.901058197021484,
+          "shots": 123,
+          "xg": 16.98561668395996,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 68,
+          "goals_over_full_team_season_goals": 0.23529411764705882
+        },
+        {
+          "seed": 2026,
+          "year": 2027,
+          "apps": 38,
+          "assists": 3,
+          "big_chances": 5,
+          "goals": 22,
+          "key_passes": 34,
+          "minutes": 3308,
+          "penalties": 0,
+          "rating": 7.127263069152832,
+          "shots": 171,
+          "xg": 26.138200759887695,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 80,
+          "goals_over_full_team_season_goals": 0.275
+        }
+      ]
+    },
+    "Harry Kane": {
+      "goals": 426,
+      "xg": 378.26366233825684,
+      "shots": 2390,
+      "apps": 400,
+      "minutes": 33092,
+      "assists": 53,
+      "player_seasons": 12,
+      "goals_per_xg": 1.1261985816101352,
+      "season_ratio_min": 0.8448712490257588,
+      "season_ratio_max": 1.3116126252588567,
+      "goals_per_90": 1.1585881784117007,
+      "goals_per_appearance": 1.065,
+      "shots_per_90": 6.500060437567992,
+      "xg_per_shot": 0.15826931478588152,
+      "minutes_per_appearance": 82.73,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 33,
+          "assists": 5,
+          "big_chances": 6,
+          "goals": 39,
+          "key_passes": 40,
+          "minutes": 2817,
+          "penalties": 1,
+          "rating": 7.834786891937256,
+          "shots": 203,
+          "xg": 32.06122970581055,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 99,
+          "goals_over_full_team_season_goals": 0.3939393939393939
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 31,
+          "assists": 6,
+          "big_chances": 9,
+          "goals": 43,
+          "key_passes": 38,
+          "minutes": 2470,
+          "penalties": 1,
+          "rating": 8.108774185180664,
+          "shots": 219,
+          "xg": 34.022857666015625,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 104,
+          "goals_over_full_team_season_goals": 0.41346153846153844
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "apps": 34,
+          "assists": 7,
+          "big_chances": 8,
+          "goals": 45,
+          "key_passes": 31,
+          "minutes": 2860,
+          "penalties": 5,
+          "rating": 8.120471000671387,
+          "shots": 241,
+          "xg": 41.1123046875,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 118,
+          "goals_over_full_team_season_goals": 0.3813559322033898
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "apps": 29,
+          "assists": 2,
+          "big_chances": 6,
+          "goals": 38,
+          "key_passes": 23,
+          "minutes": 2533,
+          "penalties": 1,
+          "rating": 7.969447612762451,
+          "shots": 204,
+          "xg": 31.953372955322266,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 100,
+          "goals_over_full_team_season_goals": 0.38
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "apps": 33,
+          "assists": 3,
+          "big_chances": 5,
+          "goals": 29,
+          "key_passes": 42,
+          "minutes": 2534,
+          "penalties": 1,
+          "rating": 7.503453254699707,
+          "shots": 203,
+          "xg": 34.32475662231445,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 99,
+          "goals_over_full_team_season_goals": 0.29292929292929293
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "apps": 34,
+          "assists": 4,
+          "big_chances": 3,
+          "goals": 40,
+          "key_passes": 23,
+          "minutes": 2716,
+          "penalties": 3,
+          "rating": 7.81505823135376,
+          "shots": 205,
+          "xg": 34.43431854248047,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 99,
+          "goals_over_full_team_season_goals": 0.40404040404040403
+        },
+        {
+          "seed": 509,
+          "year": 2026,
+          "apps": 33,
+          "assists": 7,
+          "big_chances": 11,
+          "goals": 38,
+          "key_passes": 42,
+          "minutes": 2874,
+          "penalties": 1,
+          "rating": 7.9588494300842285,
+          "shots": 234,
+          "xg": 37.928733825683594,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 108,
+          "goals_over_full_team_season_goals": 0.35185185185185186
+        },
+        {
+          "seed": 509,
+          "year": 2027,
+          "apps": 33,
+          "assists": 2,
+          "big_chances": 4,
+          "goals": 20,
+          "key_passes": 15,
+          "minutes": 2789,
+          "penalties": 0,
+          "rating": 7.002363204956055,
+          "shots": 138,
+          "xg": 21.049226760864258,
+          "season_start_club": "Juventus",
+          "season_start_league": "Serie A",
+          "observed_league_ids": [
+            2
+          ],
+          "observed_leagues": [
+            "Serie A"
+          ],
+          "observed_club_ids": [
+            41
+          ],
+          "full_team_season_goals": 56,
+          "goals_over_full_team_season_goals": 0.35714285714285715
+        },
+        {
+          "seed": 1234,
+          "year": 2026,
+          "apps": 34,
+          "assists": 6,
+          "big_chances": 11,
+          "goals": 43,
+          "key_passes": 43,
+          "minutes": 2970,
+          "penalties": 1,
+          "rating": 8.058235168457031,
+          "shots": 243,
+          "xg": 35.99812316894531,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 110,
+          "goals_over_full_team_season_goals": 0.39090909090909093
+        },
+        {
+          "seed": 1234,
+          "year": 2027,
+          "apps": 35,
+          "assists": 3,
+          "big_chances": 5,
+          "goals": 22,
+          "key_passes": 15,
+          "minutes": 2945,
+          "penalties": 2,
+          "rating": 7.0911431312561035,
+          "shots": 144,
+          "xg": 18.341495513916016,
+          "season_start_club": "Chelsea",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            2
+          ],
+          "full_team_season_goals": 78,
+          "goals_over_full_team_season_goals": 0.28205128205128205
+        },
+        {
+          "seed": 2026,
+          "year": 2026,
+          "apps": 33,
+          "assists": 5,
+          "big_chances": 9,
+          "goals": 45,
+          "key_passes": 37,
+          "minutes": 2649,
+          "penalties": 2,
+          "rating": 8.086726188659668,
+          "shots": 211,
+          "xg": 34.30891036987305,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 118,
+          "goals_over_full_team_season_goals": 0.3813559322033898
+        },
+        {
+          "seed": 2026,
+          "year": 2027,
+          "apps": 38,
+          "assists": 3,
+          "big_chances": 1,
+          "goals": 24,
+          "key_passes": 13,
+          "minutes": 2935,
+          "penalties": 2,
+          "rating": 7.0708417892456055,
+          "shots": 145,
+          "xg": 22.72833251953125,
+          "season_start_club": "Chelsea",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            2
+          ],
+          "full_team_season_goals": 65,
+          "goals_over_full_team_season_goals": 0.36923076923076925
+        }
+      ]
+    },
+    "Kylian Mbappé": {
+      "goals": 301,
+      "xg": 264.6779975891113,
+      "shots": 1859,
+      "apps": 424,
+      "minutes": 33887,
+      "assists": 52,
+      "player_seasons": 12,
+      "goals_per_xg": 1.1372309097912827,
+      "season_ratio_min": 0.8174632938541588,
+      "season_ratio_max": 1.5094978155050045,
+      "goals_per_90": 0.7994216071059699,
+      "goals_per_appearance": 0.7099056603773585,
+      "shots_per_90": 4.93729158674418,
+      "xg_per_shot": 0.14237654523351873,
+      "minutes_per_appearance": 79.92216981132076,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 37,
+          "assists": 7,
+          "big_chances": 11,
+          "goals": 32,
+          "key_passes": 39,
+          "minutes": 2993,
+          "penalties": 3,
+          "rating": 7.546864986419678,
+          "shots": 190,
+          "xg": 28.353424072265625,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 84,
+          "goals_over_full_team_season_goals": 0.38095238095238093
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 35,
+          "assists": 6,
+          "big_chances": 13,
+          "goals": 28,
+          "key_passes": 44,
+          "minutes": 2938,
+          "penalties": 0,
+          "rating": 7.584056854248047,
+          "shots": 154,
+          "xg": 18.54921531677246,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 84,
+          "goals_over_full_team_season_goals": 0.3333333333333333
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "apps": 36,
+          "assists": 4,
+          "big_chances": 9,
+          "goals": 37,
+          "key_passes": 28,
+          "minutes": 2792,
+          "penalties": 1,
+          "rating": 7.696666240692139,
+          "shots": 179,
+          "xg": 26.083200454711914,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 91,
+          "goals_over_full_team_season_goals": 0.4065934065934066
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "apps": 35,
+          "assists": 7,
+          "big_chances": 9,
+          "goals": 17,
+          "key_passes": 43,
+          "minutes": 2977,
+          "penalties": 0,
+          "rating": 7.259942531585693,
+          "shots": 138,
+          "xg": 17.678319931030273,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 79,
+          "goals_over_full_team_season_goals": 0.21518987341772153
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "apps": 34,
+          "assists": 4,
+          "big_chances": 3,
+          "goals": 21,
+          "key_passes": 35,
+          "minutes": 2564,
+          "penalties": 1,
+          "rating": 7.268528461456299,
+          "shots": 150,
+          "xg": 20.55748176574707,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 71,
+          "goals_over_full_team_season_goals": 0.29577464788732394
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "apps": 36,
+          "assists": 1,
+          "big_chances": 5,
+          "goals": 26,
+          "key_passes": 19,
+          "minutes": 2864,
+          "penalties": 5,
+          "rating": 7.219277381896973,
+          "shots": 165,
+          "xg": 27.177845001220703,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 87,
+          "goals_over_full_team_season_goals": 0.2988505747126437
+        },
+        {
+          "seed": 509,
+          "year": 2026,
+          "apps": 35,
+          "assists": 3,
+          "big_chances": 6,
+          "goals": 27,
+          "key_passes": 23,
+          "minutes": 2643,
+          "penalties": 2,
+          "rating": 7.348684310913086,
+          "shots": 152,
+          "xg": 22.407649993896484,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 90,
+          "goals_over_full_team_season_goals": 0.3
+        },
+        {
+          "seed": 509,
+          "year": 2027,
+          "apps": 32,
+          "assists": 3,
+          "big_chances": 5,
+          "goals": 24,
+          "key_passes": 20,
+          "minutes": 2649,
+          "penalties": 0,
+          "rating": 7.326187610626221,
+          "shots": 140,
+          "xg": 19.776731491088867,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 75,
+          "goals_over_full_team_season_goals": 0.32
+        },
+        {
+          "seed": 1234,
+          "year": 2026,
+          "apps": 37,
+          "assists": 5,
+          "big_chances": 7,
+          "goals": 19,
+          "key_passes": 32,
+          "minutes": 2873,
+          "penalties": 1,
+          "rating": 7.175729274749756,
+          "shots": 161,
+          "xg": 23.242633819580078,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 95,
+          "goals_over_full_team_season_goals": 0.2
+        },
+        {
+          "seed": 1234,
+          "year": 2027,
+          "apps": 33,
+          "assists": 5,
+          "big_chances": 9,
+          "goals": 21,
+          "key_passes": 27,
+          "minutes": 2681,
+          "penalties": 0,
+          "rating": 7.296968936920166,
+          "shots": 131,
+          "xg": 18.968679428100586,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 94,
+          "goals_over_full_team_season_goals": 0.22340425531914893
+        },
+        {
+          "seed": 2026,
+          "year": 2026,
+          "apps": 37,
+          "assists": 6,
+          "big_chances": 7,
+          "goals": 32,
+          "key_passes": 33,
+          "minutes": 2978,
+          "penalties": 1,
+          "rating": 7.565621852874756,
+          "shots": 166,
+          "xg": 23.764366149902344,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 85,
+          "goals_over_full_team_season_goals": 0.3764705882352941
+        },
+        {
+          "seed": 2026,
+          "year": 2027,
+          "apps": 37,
+          "assists": 1,
+          "big_chances": 4,
+          "goals": 17,
+          "key_passes": 26,
+          "minutes": 2935,
+          "penalties": 3,
+          "rating": 6.9294047355651855,
+          "shots": 133,
+          "xg": 18.118450164794922,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 63,
+          "goals_over_full_team_season_goals": 0.2698412698412698
+        }
+      ]
+    }
+  },
+  "leagues": {
+    "Premier League": {
+      "matches": 4560,
+      "goals_per_match": 2.7403508771929825,
+      "team_seasons": 240,
+      "goals_per_team_season": 52.06666666666667,
+      "xg_per_match": 2.6435126120453343,
+      "shots_per_match": 24.970175438596492,
+      "sot_per_match": 7.924122807017544,
+      "corners_per_match": 8.553508771929824,
+      "fouls_per_match": 17.772807017543858,
+      "reference_goals_per_match_rounded_team_rates": 2.75,
+      "reference_goals_per_match_exact_table": 2.75,
+      "reference_goals_per_team_season": 52.25,
+      "relative_goal_rate_error": -0.0035087719298245723,
+      "reference_season": "2025/2026"
+    },
+    "La Liga": {
+      "matches": 4560,
+      "goals_per_match": 2.6695175438596492,
+      "team_seasons": 240,
+      "goals_per_team_season": 50.72083333333333,
+      "xg_per_match": 2.6321525859074635,
+      "shots_per_match": 25.017105263157895,
+      "sot_per_match": 7.836184210526316,
+      "corners_per_match": 8.642105263157895,
+      "fouls_per_match": 19.517543859649123,
+      "reference_goals_per_match_rounded_team_rates": 2.69,
+      "reference_goals_per_match_exact_table": 2.694736842105263,
+      "reference_goals_per_team_season": 51.2,
+      "relative_goal_rate_error": -0.00935872395833326,
+      "reference_season": "2025/2026"
+    },
+    "Serie A": {
+      "matches": 4560,
+      "goals_per_match": 2.4105263157894736,
+      "team_seasons": 240,
+      "goals_per_team_season": 45.8,
+      "xg_per_match": 2.3492048574121376,
+      "shots_per_match": 22.37456140350877,
+      "sot_per_match": 7.073026315789473,
+      "corners_per_match": 7.743859649122807,
+      "fouls_per_match": 17.144298245614035,
+      "reference_goals_per_match_rounded_team_rates": 2.43,
+      "reference_goals_per_match_exact_table": 2.4263157894736844,
+      "reference_goals_per_team_season": 46.1,
+      "relative_goal_rate_error": -0.006507592190889477,
+      "reference_season": "2025/2026"
+    },
+    "Bundesliga": {
+      "matches": 3672,
+      "goals_per_match": 3.327069716775599,
+      "team_seasons": 216,
+      "goals_per_team_season": 56.56018518518518,
+      "xg_per_match": 3.2855588469597508,
+      "shots_per_match": 31.17156862745098,
+      "sot_per_match": 9.745915032679738,
+      "corners_per_match": 10.68082788671024,
+      "fouls_per_match": 23.998910675381264,
+      "reference_goals_per_match_rounded_team_rates": 3.2333333333333334,
+      "reference_goals_per_match_exact_table": 3.235294117647059,
+      "reference_goals_per_team_season": 55.0,
+      "relative_goal_rate_error": 0.028367003367003374,
+      "reference_season": "2025/2026"
+    },
+    "Ligue 1": {
+      "matches": 3672,
+      "goals_per_match": 2.7570806100217866,
+      "team_seasons": 216,
+      "goals_per_team_season": 46.870370370370374,
+      "xg_per_match": 2.766031680283723,
+      "shots_per_match": 26.418572984749456,
+      "sot_per_match": 8.25326797385621,
+      "corners_per_match": 9.205882352941176,
+      "fouls_per_match": 20.528322440087145,
+      "reference_goals_per_match_rounded_team_rates": 2.8333333333333335,
+      "reference_goals_per_match_exact_table": 2.820261437908497,
+      "reference_goals_per_team_season": 47.94444444444444,
+      "relative_goal_rate_error": -0.022402471996910034,
+      "reference_season": "2025/2026"
+    }
+  },
+  "caveat": "Ratios use summed goals / summed xG, not mean season ratios. No season is forced into a band. Rounded provider team rates are a reference, not exact league totals. Observed leagues come from match ledgers; multi-league totals are not split. Team-goal denominator, when available, covers the represented club's full season, not only the player's minutes or tenure."
+}

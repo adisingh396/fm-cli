@@ -70,7 +70,7 @@
     const text = await res.text();
     let json;
     try { json = JSON.parse(text); } catch { json = { raw: text }; }
-    if (!res.ok) throw new Error(json.error || json.raw || `HTTP ${res.status}`);
+    if (!res.ok || json.error) throw new Error(json.error || json.raw || `HTTP ${res.status}`);
     return json;
   }
 
@@ -109,54 +109,29 @@
     list.innerHTML = state.news.slice(0, 5).map((n) => `<div class="news-item"><div class="news-thumb" style="background:hsl(${hue(n.text)} 38% 28%)">${esc(initials(n.text.match(/^[A-Z][a-z]+/)?.[0] || 'FM'))}</div><div><strong>${esc(n.text)}</strong><span>${esc(n.date)} · FM wire</span></div></div>`).join('');
   }
   async function appendNews(w) {
-    const week = w?.week ?? 0;
-    if (week === state.lastNewsWeek) return;
-    state.lastNewsWeek = week;
-    if (week === 0) { addNews(`The ${state.overview?.world?.year ?? 2026} season is ready: leagues loaded and the Champions League drawn. Press Play or Step week.`); return; }
-    const top = state.overview?.top_scorers?.[0];
-    if (top) {
-      const followed = (state.followedPlayers || []).includes(top.handle || top.id);
-      addNews(`${followed ? 'Followed player ' : ''}${top.name} leads the golden race in ${top.league || 'the world'} with ${top.goals} goals.`);
-    }
-    (state.overview?.recent_matches || []).slice(0, 4).forEach((m) => addNews(`${m.home} ${m.home_goals}–${m.away_goals} ${m.away} · ${m.league}`));
+    const marker = `${w?.year}:${w?.week}:${w?.matches_played}`;
+    if (marker === state.lastNewsWeek) return;
+    state.lastNewsWeek = marker;
     try {
-      const recent = (state.overview?.recent_matches || []).filter((m) => (m.home_goals || 0) + (m.away_goals || 0) >= 3).slice(0, 8);
-      for (const m of recent) {
-        try {
-          const d = await api(`/api/match/${m.id}`);
-          const scorers = new Map();
-          for (const e of d.events || []) if (e.type === 'goal') scorers.set(e.player, (scorers.get(e.player) || 0) + 1);
-          for (const [name, goals] of scorers) {
-            if (goals >= 3) addNews(`Hat-trick: ${name} scored ${goals} for ${m.home} vs ${m.away}.`);
-            else if (goals === 2) addNews(`Brace: ${name} scored twice for ${m.home} vs ${m.away}.`);
-          }
-        } catch {}
-      }
-    } catch {}
-    (state.leagues || []).slice(0, 3).forEach((l) => { if (l.leader && l.leader !== '—') addNews(`${l.name}: ${l.leader} lead the table.`); });
-    // World transfer wire: any AI-vs-AI window lines that arrived since the
-    // last tick become headlines (newest first; addNews dedupes by text).
-    try {
-      const data = await api('/api/transfers/log');
-      const entries = data.log || [];
-      if (entries.length && entries[0].text !== state.lastTransferHeadline) {
-        state.lastTransferHeadline = entries[0].text;
-        const fresh = entries.slice(0, 8);
-        for (const e of fresh) addNews(`Transfer window ${e.year}: ${e.text}`);
-      }
-    } catch {}
-  // The club paper is the source of record, so the wire echoes its lead
-    // rather than inventing a parallel set of headlines.
-    try {
-      const paper = await api(`/api/newspaper?team=${state.managerTeam || 0}`);
-      if (paper && !paper.error && paper.desks && paper.desks.length) {
-        const lead = (paper.desks[0].stories || [])[0];
-        if (lead && lead.headline) {
-          const mood = (paper.mood || '').toLowerCase();
-          addNews(`${paper.masthead}: ${lead.headline}${mood ? ` - ${mood}` : ''}`);
-        }
-      }
-    } catch {}
+      const seasons = await api('/api/seasons');
+      const previous = (seasons.seasons || []).filter(s => !s.current).sort((a, b) => b.year - a.year)[0];
+      const archive = w?.week === 0 && previous ? await api(`/api/seasons/${previous.year}`) : null;
+      const year = archive?.year || w?.year;
+      const matchData = await api(`/api/matches?season=${year}`);
+      const matches = matchData.matches || [];
+      const week = Math.max(0, ...matches.map(m => m.week));
+      const weekly = matches.filter(m => m.week === week).sort((a, b) => a.id - b.id);
+      const read = await editorial.readReports(weekly, { cache: reportCache(`${editorialKey(await api('/api/status'), year)}|paper-week:${week}`),
+        fetchPage: offset => api(`/api/editorial/reports?season=${year}&week=${week}&offset=${offset}&limit=64`, { timeout: 20000 }),
+        fetchOne: m => api(`/api/match/${m.id}`, { timeout: 15000 }), concurrency: 2 });
+      if (state.lastNewsWeek !== marker) return;
+      const stories = window.FMEditorial.buildStories({ matches, leagues: state.leagues,
+        tables: archive?.leagues || [], archive, year, week, details: read.reports });
+      // Keep the same editorial policy as the newspaper, with no default club.
+      state.news = [];
+      state.news = window.FMEditorial.selectEdition(stories, 5).map(s => ({ date: `Week ${week} · ${editorial.seasonName(year)}`, text: s.headline }));
+      renderNewsRail();
+    } catch { /* The wire can retry next refresh; do not invent headlines. */ }
   }
   setInterval(() => { if (state.news.length) { state.newsIndex = (state.newsIndex + 1) % state.news.length; renderNewsRail(); } }, 4200);
 
@@ -249,10 +224,10 @@
   }
   function cupTieRow(t) {
     // Aggregate is the headline; the legs live in the detail line.
-    const pens = t.leg2 && t.agg_home === t.agg_away && t.winner ? ' (on penalties)' : '';
+    const resolution = editorial.cupResolution(t);
     const big = t.agg_home != null ? `${t.agg_home} – ${t.agg_away}` : '—';
     const detail = t.leg1
-      ? `${t.leg2 ? `1st leg ${t.leg1.home_goals}–${t.leg1.away_goals} · 2nd leg ${t.leg2.home_goals}–${t.leg2.away_goals}` : `Single leg`}${t.winner ? ` · <strong>${esc(t.winner)}</strong> advance${pens}` : ''}`
+      ? `${t.leg2 ? `1st leg ${t.leg1.home_goals}–${t.leg1.away_goals} · 2nd leg ${t.leg2.home_goals}–${t.leg2.away_goals}` : `Single leg`}${t.winner ? ` · <strong>${esc(t.winner)}</strong> advance` : ''}${resolution ? `<br>${esc(resolution)}` : ''}`
       : '';
     return `<div class="row" style="flex-wrap:wrap;justify-content:space-between">${detail ? `<div class="small" style="flex-basis:100%;text-align:center">${detail}</div>` : ''}<span><button class="linklike" data-team="${t.home_id}">${esc(t.home)}</button></span><strong class="numeric" style="font-size:18px">${big}</strong><span style="text-align:right"><button class="linklike" data-team="${t.away_id}">${esc(t.away)}</button></span></div>`;
   }
@@ -280,7 +255,7 @@
     const opts = (seasons.seasons || []).slice().reverse().map((s) => `<option value="${s.year}" ${Number(s.year) === Number(year) ? 'selected' : ''}>${esc(s.season)}${s.current ? ' (live)' : ''}${s.ucl_winner ? ` · ${esc(s.ucl_winner)}` : ''}</option>`).join('');
     const wlabel = data.week ? `${data.week} weeks played` : 'season archive';
     $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">UEFA · Europe</div><h1 style="margin:8px 0 4px">UEFA Champions League</h1><p class="small" style="margin:0">${wlabel} · season ${year}</p></div><select id="ucl-season">${opts}</select></div>
-    <div class="tabs">${tabs.map(([id, label]) => `<button data-cup-tab="${id}" class="${state.cupTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
+    <details class="card"><summary>Simulation rules and limitations</summary>${['qualification', 'draw_rules', 'tiebreak_rules'].filter(k => data[k]).map(k => `<p class="small">${esc(data[k])}</p>`).join('') || '<p class="small">This older archive did not record the draw or tiebreak rules. A level score alone does not prove a penalty shootout.</p>'}</details><div class="tabs">${tabs.map(([id, label]) => `<button data-cup-tab="${id}" class="${state.cupTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
     $('ucl-season')?.addEventListener('change', (e) => navigate(`/ucl/${Number(e.target.value)}`));
   }
 
@@ -394,6 +369,10 @@
         <div class="card"><h3>Shots per match</h3>${top3(teams, 'shots', (v) => number(v))}</div>
       </div>` : '<div class="empty">No team aggregate data yet.</div>';
     }
+    if (state.leagueTab === 'stats') {
+      const scoring = FMEditorial.leagueScoringSummary(data), ref = scoring.reference;
+      body = `<section class="card scoring-reference"><h3>League scoring · simulation and reference</h3><div class="grid cols-3"><div><span class="small">Current domestic league</span><h2>${scoring.observed == null ? 'Not played yet' : number(scoring.observed, 2)}</h2><p class="small">${scoring.matches} matches · goals per match · cups excluded</p></div><div><span class="small">Saved FotMob ${esc(ref?.reference_season || '')}</span><h2>${ref ? number(ref.reference_goals_per_match, 2) : 'No measured reference'}</h2><p class="small">${ref ? `${ref.reference_matches} final-table matches · goals per match` : 'Neutral opportunity rate; no reference invented.'}</p></div><div><span class="small">Difference from reference</span><h2>${scoring.difference == null ? '—' : `${scoring.difference >= 0 ? '+' : ''}${number(scoring.difference * 100, 1)}%`}</h2><p class="small">A partial season is not a completed-season calibration verdict.</p></div></div>${ref ? `<details><summary>How this reference is used</summary><p>Possession opportunities run at ${number(ref.possession_rate, 3)}× the neutral rate, derived offline from twelve seasons across six seeds. Player attributes, tactics, shots and finishing still decide results; no match or season score is forced.</p><p class="small">Reference file: ${esc(ref.source_file)} · frozen baseline ${number(ref.baseline_goals_per_match, 3)} goals/match from ${ref.baseline_matches} matches.</p></details>` : ''}</section>${body}`;
+    }
     $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(data.confederation || '')} · ${esc(data.league || '')}</div><h1 style="margin:8px 0 4px">${esc(data.league || 'League')}</h1><p class="small" style="margin:0">${data.week || 0} weeks played · ${esc(fmtDate((data.week || 0) * 7))}</p></div><div style="display:flex;gap:8px"><button id="follow-league">Follow</button><button id="sync-calendar" class="secondary">Sync to calendar</button></div></div>
     <div class="tabs">${tabs.map(([id, label]) => `<button data-league-tab="${id}" class="${state.leagueTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
     $('follow-league')?.addEventListener('click', () => toast('League added to your followed list.'));
@@ -437,6 +416,18 @@
     const total = Math.max(0.0001, a + b);
     return `<div class="stat-bar"><div class="nums"><span>${aLabel || number(a)}</span><span>${label}</span><span>${bLabel || number(b)}</span></div><div class="bar-track"><i style="width:${(a / total) * 100}%"></i><i style="width:${(b / total) * 100}%"></i></div></div>`;
   }
+  function matchStatBars(m) {
+    const pair = (label, values) => values ? statBar(label, values[0], values[1]) : '';
+    const passing = m.passes_attempted && m.passes_completed
+      ? statBar('Accurate passes', ...m.passes_completed, ...m.passes_completed.map((n, i) =>
+        `${n} (${Math.round(100 * n / Math.max(1, m.passes_attempted[i]))}%)`)) : '';
+    return statBar('Ball possession', m.possession, 100 - m.possession)
+      + pair('Expected goals (xG)', m.xg) + pair('Total shots', m.shots)
+      + pair('Shots on target', m.on_target) + passing + pair('Corners', m.corners)
+      + pair('Tackles', m.tackles) + pair('Interceptions', m.interceptions)
+      + pair('Keeper saves', m.saves) + pair('Fouls committed', m.fouls)
+      + pair('Yellow cards', m.yellows) + pair('Red cards', m.reds);
+  }
   function eventRows(m) {
     const rows = (m.events || []).map((e) => {
       let icon = '';
@@ -476,7 +467,13 @@
     state.matchId = id;
     state.page = 'match';
     $('app').innerHTML = SPINNER;
-    const m = await api(`/api/match/${id}`);
+    let m;
+    try {
+      m = await api(`/api/match/${id}`);
+    } catch (error) {
+      $('app').innerHTML = `<div class="card"><h2>Match unavailable</h2><p>${esc(error.message)}</p><p class="small">This result may belong to a previous world. Open Matches to choose a current result.</p><button data-page="matches">Open matches</button></div>`;
+      return;
+    }
     state.matchData = m;
     const mm = m.match;
     // Set-piece and penalty goals are goals too. The old filter only counted
@@ -492,12 +489,13 @@
         <div class="card"><h3>Match facts</h3><div class="row-list">
           <div class="row"><span>Date</span><strong>${esc(fmtDate((mm.week || 1) * 7))}</strong></div>
           <div class="row"><span>Round</span><strong>${mm.round}</strong></div>
+          <div class="row"><span>Duration</span><strong>${mm.duration ?? 90} minutes</strong></div>
           <div class="row"><span>Expected goals</span><strong>${number(mm.xg?.[0])} – ${number(mm.xg?.[1])}</strong></div>
           <div class="row"><span>Shots</span><strong>${mm.shots?.join(' – ')}</strong></div>
           <div class="row"><span>Possession</span><strong>${mm.possession}% home</strong></div>
           <div class="row"><span>Corners</span><strong>${mm.corners?.join(' – ')}</strong></div>
         </div></div>
-        <div class="card"><h3>Top stats</h3><div class="stat-bars">${statBar('Ball possession', mm.possession, 100 - mm.possession)}${statBar('Expected goals (xG)', mm.xg?.[0], mm.xg?.[1])}${statBar('Total shots', mm.shots?.[0], mm.shots?.[1])}${statBar('Corners', mm.corners?.[0], mm.corners?.[1])}</div></div>
+        <div class="card"><h3>Top stats</h3><div class="stat-bars">${matchStatBars(mm)}</div></div>
       </div>`;
     } else if (state.matchTab === 'events') body = `<div class="card"><h2>Events</h2><div class="events">${eventRows(m)}</div></div>`;
     else if (state.matchTab === 'lineup') {
@@ -506,8 +504,8 @@
       <div class="grid cols-2" style="margin-top:14px"><div class="card"><h3>${esc(mm.home)} substitutions</h3>${subs(m.home_subs)}</div><div class="card"><h3>${esc(mm.away)} substitutions</h3>${subs(m.away_subs)}</div></div>`;
     }
     else if (state.matchTab === 'stats') {
-      const rows = (stats) => (stats || []).map((s) => `<tr><td><strong>${esc(s.name)}</strong><div class="small">${esc(s.nation)} · ${esc(s.position)}</div></td><td class="numeric">${number(s.rating)}</td><td class="numeric">${s.minutes}</td><td class="numeric">${s.goals}</td><td class="numeric">${s.assists}</td><td class="numeric">${s.shots}</td><td class="numeric">${number(s.xg)}</td><td class="numeric">${s.key_passes}</td><td class="numeric">${esc(s.passes)}</td><td class="numeric">${esc(s.dribbles)}</td><td class="numeric">${s.tackles}</td><td class="numeric">${s.saves}</td></tr>`).join('');
-      body = `<div class="grid cols-2"><div class="card"><h3>${esc(mm.home)} stat lines</h3><div class="table-wrap"><table><thead><tr><th>Player</th><th>Rtg</th><th>Min</th><th>G</th><th>A</th><th>Sh</th><th>xG</th><th>KP</th><th>Passes</th><th>Dribbles</th><th>Tkl</th><th>Saves</th></tr></thead><tbody>${rows(m.home_lineup)}</tbody></table></div></div><div class="card"><h3>${esc(mm.away)} stat lines</h3><div class="table-wrap"><table><thead><tr><th>Player</th><th>Rtg</th><th>Min</th><th>G</th><th>A</th><th>Sh</th><th>xG</th><th>KP</th><th>Passes</th><th>Dribbles</th><th>Tkl</th><th>Saves</th></tr></thead><tbody>${rows(m.away_lineup)}</tbody></table></div></div></div>`;
+      const rows = (stats) => (stats || []).map((s) => `<tr><td><strong>${esc(s.name)}</strong><div class="small">${esc(s.nation)} · ${esc(s.position)}${s.started === false ? ' · substitute' : ''}</div></td><td class="numeric">${number(s.rating)}</td><td class="numeric">${s.minutes}</td><td class="numeric">${s.goals}</td><td class="numeric">${s.assists}</td><td class="numeric">${s.shots}</td><td class="numeric">${number(s.xg)}</td><td class="numeric">${s.key_passes}</td><td class="numeric">${esc(s.passes)}</td><td class="numeric">${esc(s.dribbles)}</td><td class="numeric">${s.tackles}</td><td class="numeric">${s.saves}</td></tr>`).join('');
+      body = `<div class="grid cols-2"><div class="card"><h3>${esc(mm.home)} stat lines</h3><div class="table-wrap"><table><thead><tr><th>Player</th><th>Rtg</th><th>Min</th><th>G</th><th>A</th><th>Sh</th><th>xG</th><th>KP</th><th>Passes</th><th>Dribbles</th><th>Tkl</th><th>Saves</th></tr></thead><tbody>${rows(m.home_stats || m.home_lineup)}</tbody></table></div></div><div class="card"><h3>${esc(mm.away)} stat lines</h3><div class="table-wrap"><table><thead><tr><th>Player</th><th>Rtg</th><th>Min</th><th>G</th><th>A</th><th>Sh</th><th>xG</th><th>KP</th><th>Passes</th><th>Dribbles</th><th>Tkl</th><th>Saves</th></tr></thead><tbody>${rows(m.away_stats || m.away_lineup)}</tbody></table></div></div></div>`;
     } else {
       if (!state.matchLeagueData) { try { state.matchLeagueData = await api(`/api/league/${mm.league_idx}`); } catch { state.matchLeagueData = { table: [] }; } }
       body = leagueTable(state.matchLeagueData.table || []);
@@ -589,7 +587,57 @@
     $('open-ballon')?.addEventListener('click', () => navigate('/awards/ballon'));
   }
 
+  const editorial = window.FMEditorial;
+  let editorialRequest = 0;
+  let awardEditionCache = null;
+  let newspaperEditionCache = null;
+  const newspaperFilters = { region: '', league: '', category: '', club: '', player: '', query: '', week: null };
+  if (location.pathname === '/newspaper') {
+    const query = new URLSearchParams(location.search);
+    for (const key of ['region', 'league', 'category', 'club', 'player', 'query']) newspaperFilters[key] = query.get(key) || '';
+    if (query.has('season') && Number.isFinite(Number(query.get('season')))) newspaperFilters.year = Number(query.get('season'));
+    if (query.has('week') && Number.isFinite(Number(query.get('week')))) newspaperFilters.week = Number(query.get('week'));
+  }
+  const reportCaches = new Map();
+  function reportCache(key) {
+    if (!reportCaches.has(key)) { if (reportCaches.size >= 3) reportCaches.delete(reportCaches.keys().next().value); reportCaches.set(key, new Map()); }
+    return reportCaches.get(key);
+  }
+  function loadEditorialReports(matches, key, request, page, progress, week = null) {
+    return editorial.readReports(matches.slice().sort((a, b) => a.id - b.id), { cache: reportCache(key),
+      active: () => request === editorialRequest && state.page === page,
+      fetchPage: offset => api(`/api/editorial/reports?season=${matches[0]?.season}&offset=${offset}&limit=64${week == null ? '' : `&week=${week}`}`, { timeout: 20000 }),
+      fetchOne: m => api(`/api/match/${m.id}`, { timeout: 15000 }), progress });
+  }
+  async function pooled(items, work, concurrency = 10) {
+    const results = new Array(items.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+      while (next < items.length) {
+        const i = next++;
+        results[i] = await work(items[i], i);
+      }
+    }));
+    return results;
+  }
+  function editorialKey(runtime, year) {
+    return `${API}|${runtime.seed}|${runtime.started}|${runtime.engine_build}|${year}|${runtime.total_matches}|${runtime.week}`;
+  }
+  function awardSummary(p) {
+    return `<div class="table-wrap nominee-summary"><table><thead><tr><th>Apps</th><th>Goals</th><th>Assists</th><th>Assessment points</th></tr></thead><tbody><tr>${[p.apps, p.goals, p.assists, p.points].map(v => `<td class="numeric">${number(v)}</td>`).join('')}</tr></tbody></table></div>`;
+  }
+  function awardScorecard(p, ranking) {
+    const audit = editorial.pointsAudit(p), comparison = editorial.awardComparison(p, ranking);
+    if (!audit.available) return '<p class="small">This server did not archive a scoring breakdown for this selection. No calculation has been invented.</p>';
+    if (audit.total === null) return '<p class="small">The archived scoring breakdown contains missing or invalid values. A component total and comparison cannot be verified.</p>';
+    const roleNote = !p.role_evidence ? '' : p.position === 'GK'
+      ? 'Goalkeeper prevention is a conditional simulation-model estimate, not measured post-shot xG. Save workload alone earns no quality bonus.'
+      : p.position === 'DEF' ? 'Defensive interventions, observed contest success and distribution are scored without a league-title prerequisite. Aerial evidence covers set pieces only; clearances overlap aerial wins.'
+      : p.position === 'MID' ? 'Midfield progression, contested passing and retention can support the case without goals or assists. Progression means a successful simulated phase transition, not measured distance.' : '';
+    return `<details class="award-calculation"><summary>Points and calculation</summary><p class="small">Simulation assessment points, not a count of real journalist votes. Every positive or negative component is included. Display values are rounded; reconciliation uses full precision.</p>${roleNote ? `<p class="small">${esc(roleNote)}</p>` : ''}<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Calculation / evidence</th><th>Points</th></tr></thead><tbody>${audit.parts.map(x => `<tr><th scope="row">${esc(x.label)}</th><td>${esc(x.detail)}</td><td class="numeric">${number(x.points)}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="2">Sum of components</th><td class="numeric">${number(audit.total)}</td></tr><tr><th colspan="2">Published total · ${audit.reconciled ? 'reconciled' : 'MISMATCH'}</th><td class="numeric">${number(p.points)}</td></tr></tfoot></table></div>${comparison ? `<h4>${comparison.margin >= 0 ? 'Why ahead of' : 'Why behind'} ${esc(comparison.rival)}</h4><p>Largest factor differences below; full factor table above.</p><table><caption>Overall assessment margin: ${number(Math.abs(comparison.margin))} points ${comparison.margin >= 0 ? 'ahead' : 'behind'}</caption><thead><tr><th>Factor</th><th>${esc(p.name)}</th><th>${esc(comparison.rival)}</th><th>Difference</th></tr></thead><tbody>${comparison.differences.slice(0, 8).map(x => `<tr><th>${esc(x.label)}</th><td>${number(x.own)}</td><td>${number(x.rival)}</td><td>${x.difference >= 0 ? '+' : ''}${number(x.difference)}</td></tr>`).join('')}</tbody></table>` : ''}</details>`;
+  }
   async function renderBallon(year) {
+    const request = ++editorialRequest;
     state.page = 'ballon';
     $('app').innerHTML = SPINNER;
     const seasons = await api('/api/seasons');
@@ -597,12 +645,55 @@
     const y = year || completed[0];
     const data = y ? await api(`/api/awards/ballon?season=${y}`) : { ranking: [], best_xi: [] };
     const options = completed.map((x) => `<option value="${x}" ${x === y ? 'selected' : ''}>${x}-${String((x + 1) % 100).padStart(2, '0')}</option>`).join('');
-    const ranking = (data.ranking || []).map((p) => `<tr><td class="numeric"><strong>${p.rank}</strong></td><td><button class="linklike" data-player="wp:${p.id}"><strong>${esc(p.name)}</strong></button><div class="small">${esc(p.nation)} · ${esc(p.club)} · ${esc(p.position)}</div></td><td class="numeric"><strong>${number(p.points)}</strong></td><td class="numeric">${p.apps}</td><td class="numeric">${p.goals}</td><td class="numeric">${p.assists}</td><td class="small">${(p.breakdown || []).filter((x) => Number(x.points) !== 0).map((x) => `${esc(x.label)} ${number(x.points)}`).join(' · ')}</td></tr>`).join('');
-    const xi = (data.best_xi || []).map((p) => `<div class="row"><span><button class="linklike" data-player="wp:${p.id}">${esc(p.name)}</button><div class="small">${esc(p.position)} · ${esc(p.club)} · ${esc(p.nation)}</div></span><span class="badge">${number(p.points)} pts</span></div>`).join('');
-    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">Global awards</div><h1 style="margin:8px 0 4px">Ballon d'Or ${y || '—'}</h1><p class="small" style="margin:0">Full journalist ballot and Team of the Season.</p></div><select id="ballon-year">${options}</select></div>
-    <div class="grid cols-2"><div class="card"><h3>World Best XI</h3><div class="row-list">${xi || '<div class="empty">No completed season yet.</div>'}</div></div><div class="card"><h3>Winner</h3>${data.ranking?.[0] ? `<h2>${esc(data.ranking[0].name)}</h2><p>${number(data.ranking[0].points)} points · ${data.ranking[0].goals} goals · ${data.ranking[0].assists} assists</p>` : '<div class="empty">No ballot yet.</div>'}</div></div>
-    <div class="card" style="margin-top:14px"><h3>Top 30</h3><div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>Pts</th><th>Apps</th><th>G</th><th>A</th><th>Breakdown</th></tr></thead><tbody>${ranking || '<tr><td colspan="7">No ranking yet.</td></tr>'}</tbody></table></div></div>`;
+    if (request !== editorialRequest || state.page !== 'ballon') return;
+    const ranking = (data.ranking || []).slice(0, 30).map((p) => `<article class="nominee-season ${p.rank <= 3 ? 'nominee-podium' : ''}" data-nominee="${p.id}"><header><span class="nominee-rank">${p.rank}</span><div><h3><button class="linklike" data-player="wp:${p.id}">${esc(p.name)}</button></h3><span class="small">${esc(p.club)} · ${esc(p.nation)} · ${esc(p.position)}</span></div></header>${awardSummary(p)}${awardScorecard(p, data.ranking)}<details ${p.rank <= 3 ? 'open' : ''}><summary>Read the season in full</summary><div class="nominee-prose" id="nominee-review-${p.id}"><p class="small">Reading this season's match reports…</p></div></details></article>`).join('');
+    const xi = (data.best_xi || []).map((p) => `<article class="best-xi-player" data-xi="${p.id}"><h3><button class="linklike" data-player="wp:${p.id}">${esc(p.name)}</button></h3><p class="small">${esc(p.position)} · ${esc(p.club)} · ${esc(p.nation)}</p>${p.selection ? `<table><tbody><tr><th>Position rank / available places</th><td>${p.selection.position_rank} / ${p.selection.slots}</td></tr><tr><th>Eligible at this position</th><td>${p.selection.eligible_at_position}</td></tr><tr><th>Assessment points</th><td>${number(p.points)}</td></tr>${p.selection.first_excluded ? `<tr><th>First excluded</th><td>${esc(p.selection.first_excluded.name)}</td></tr><tr><th>Assessment margin</th><td>${number(p.points - p.selection.first_excluded.points)}</td></tr>` : ''}</tbody></table>` : '<p>Selected from the position group using this archive’s Ballon model score. The older server did not retain the positional cutoff.</p>'}<details><summary>Why selected · role, season and calculation</summary>${awardScorecard(p.breakdown ? p : data.ranking.find(x => x.id === p.id) || p, data.ranking)}<div class="nominee-prose" id="xi-review-${p.id}">Reading the selected season…</div></details></article>`).join('');
+    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">Global awards</div><h1 style="margin:8px 0 4px">Ballon d'Or ${y || '—'}</h1><p class="small" style="margin:0">The top 30, their seasons and the World Best XI.</p></div><select id="ballon-year">${options}</select></div>
+    <div class="card"><h3>Winner</h3>${data.ranking?.[0] ? `<h2>${esc(data.ranking[0].name)}</h2>${awardSummary(data.ranking[0])}` : '<div class="empty">No ballot yet.</div>'}<p class="small">This is the published ballot from the server serving this world. Old completed archives are not silently rescored by the browser.</p></div><section class="card" style="margin-top:14px"><details class="award-best-xi"><summary>World Best XI · 4-3-3 · why each player is here</summary><p class="small">One goalkeeper, four defenders, three midfielders and three forwards. Selection uses the highest model score within each position, not a separate hidden vote. This is a broad positional XI, not a full-back/centre-back tactical selection.</p><div class="xi-grid">${xi || '<div class="empty">No completed season yet.</div>'}</div></details></section>
+    <section class="card nominee-edition" style="margin-top:14px"><h2>The top 30: their seasons</h2><p class="small" id="award-review-status" role="status">Club and country · ${esc(y ? editorial.seasonName(y) : 'No completed season')} · Match-report analysis</p><div class="nominee-list">${ranking || '<div class="empty">No ranking yet.</div>'}</div></section>`;
     $('ballon-year')?.addEventListener('change', (e) => navigate(`/awards/ballon/${Number(e.target.value)}`));
+    if (!data.ranking?.length) return;
+    try {
+      const runtime = await api('/api/status'), key = editorialKey(runtime, y);
+      if (awardEditionCache?.key !== key) {
+        const [archive, matchData] = await Promise.all([api(`/api/seasons/${y}`), api(`/api/matches?season=${y}`)]);
+        const candidates = [...new Map([...data.ranking.slice(0, 30), ...(data.best_xi || [])].map(p => [p.id, p])).values()];
+        const read = await loadEditorialReports(matchData.matches || [], key, request, 'ballon', p => {
+          if (request === editorialRequest && state.page === 'ballon') $('award-review-status').textContent = `Reading match reports: ${p.done} / ${p.total}${p.failed ? ` · ${p.failed} failed requests` : ''}`;
+        });
+        if (read.missing.length) throw new Error(`${read.missing.length} reports unavailable. ${read.reports.length} successful reports are saved; Retry resumes the missing reports.`);
+        const ids = new Set(candidates.map(p => p.id));
+        const details = read.reports.map(d => ({ ...d, home_stats: d.home_stats.filter(s => ids.has(s.id)), away_stats: d.away_stats.filter(s => ids.has(s.id)) }));
+        let checked = 0;
+        const histories = await pooled(candidates, async p => {
+          const profile = await api(`/api/player/wp:${p.id}`);
+          if (request === editorialRequest && state.page === 'ballon') $('award-review-status').textContent = `${details.length} reports read · Reconciling player histories: ${++checked} / ${candidates.length}`;
+          return [p.id, (profile.season_history || []).find(s => Number(s.year) === Number(y))];
+        }, 3);
+        const after = await api('/api/status');
+        if (editorialKey(after, y) !== key) throw new Error('The world advanced while reading. Reopen this edition to refresh it.');
+        awardEditionCache = { key, archive, candidates, records: editorial.aggregateNominees(candidates, details, y), histories: new Map(histories), count: details.length };
+      }
+      if (request !== editorialRequest || state.page !== 'ballon') return;
+      const edition = awardEditionCache;
+      for (const p of edition.candidates) {
+        const profile = editorial.seasonProfile(p, edition.records.get(p.id), edition.archive, edition.histories.get(p.id));
+        const prose = profile.paragraphs.map(text => `<p>${esc(text)}</p>`).join('');
+        const honours = profile.teamHonours.length || profile.individualHonours.length
+          ? `<div class="award-honours">${profile.teamHonours.length ? `<h4>Team honours</h4><p>${profile.teamHonours.map(esc).join(' · ')}</p>` : ''}${profile.individualHonours.length ? `<h4>Individual recognition</h4><p>${profile.individualHonours.map(esc).join(' · ')}</p>` : ''}</div>` : '';
+        const moments = profile.moments.length ? `<section class="award-moments"><h4>Matches that shaped the season</h4>${profile.moments.map(m => `<article><div class="small">${esc(m.competition)} · ${esc(m.stage)}</div><h5><a href="${esc(m.href)}">${esc(m.headline)}</a></h5><p>${esc(m.text)}</p><a class="small" href="${esc(m.href)}">Read the match report ↗</a></article>`).join('')}</section>` : '';
+        const stats = profile.verified ? `<section class="award-statistics"><h4>Season record</h4><div class="table-wrap"><table><caption>${esc(editorial.seasonName(y))} · Club and country</caption><thead><tr><th>Competition</th><th>Apps</th><th>Minutes</th><th>G</th><th>A</th><th>xG</th><th>Rating</th></tr></thead><tbody>${profile.competitions.map(s => `<tr><th scope="row">${esc(s.name)}</th>${['apps', 'minutes', 'goals', 'assists', 'xg', 'rating'].map(k => `<td class="numeric">${esc(s[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><details class="award-full-stats"><summary>Full statistical record</summary><table><tbody>${profile.stats.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td class="numeric">${esc(value)}</td></tr>`).join('')}</tbody></table></details></section>` : '';
+        const domain = profile.domain ? `<section class="award-domain"><h4>What the recorded performance shows</h4>${profile.domain.facets.map(f => `<h5>${esc(f.label)}</h5><table><tbody>${f.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`).join('')}${profile.domain.evidenceMatch ? `<a href="${esc(profile.domain.evidenceMatch)}">Read the role-specific example ↗</a>` : ''}</section>` : '';
+        for (const id of [`nominee-review-${p.id}`, `xi-review-${p.id}`]) if ($(id)) $(id).innerHTML = `<div class="award-season-story">${prose}</div>${domain}${honours}${moments}${stats}`;
+      }
+      $('award-review-status').textContent = `${editorial.seasonName(y)} · All ${edition.count.toLocaleString()} retained match reports checked · Club and country`;
+    } catch (e) {
+      if (request !== editorialRequest || state.page !== 'ballon') return;
+      $('award-review-status').textContent = `Detailed season analysis unavailable: ${e.message}`;
+      document.querySelectorAll('.nominee-prose').forEach(el => { el.textContent = 'Detailed analysis is paused. Successful reports are retained; use Retry below to resume. No statistics from another season have been used.'; });
+      $('award-review-status').insertAdjacentHTML('afterend', '<button id="award-retry">Retry missing reports</button>');
+      $('award-retry').addEventListener('click', () => renderBallon(y));
+    }
   }
   async function loadPlayers() {
     state.playerQuery = $('player-q')?.value || '';
@@ -638,9 +729,29 @@
     const live = p.live || p;
     const profile = p.profile || {};
     const career = live.career || {};
-    const careerApps = career.apps || live.apps || 0;
-    const careerGoals = career.goals || live.goals || 0;
-    const careerAssists = career.assists || live.assists || 0;
+    // Older running API binaries returned a zero-filled `career` object with
+    // no scope marker. Do not let those zeros mask live season totals or imply
+    // a real career total; the current API marks computed career data by scope.
+    const careerHistoryAvailable = typeof career.scope === 'string' && career.scope.length > 0;
+    const careerApps = careerHistoryAvailable ? (career.apps ?? 0) : null;
+    const careerGoals = careerHistoryAvailable ? (career.goals ?? 0) : null;
+    const careerAssists = careerHistoryAvailable ? (career.assists ?? 0) : null;
+    const seasonHistory = Array.isArray(live.season_history) ? live.season_history : [];
+    const seasonHistoryComps = ['league', 'ucl', 'europa', 'international', 'world_cup'];
+    const careerSeasonAggregate = seasonHistory.reduce((sum, season) => {
+      const total = season.total || {};
+      sum.total.apps += Number(total.apps || 0);
+      sum.total.goals += Number(total.goals || 0);
+      sum.total.assists += Number(total.assists || 0);
+      for (const comp of seasonHistoryComps) {
+        const stats = season.competitions?.[comp] || {};
+        sum[comp].apps += Number(stats.apps || 0);
+        sum[comp].goals += Number(stats.goals || 0);
+        sum[comp].assists += Number(stats.assists || 0);
+      }
+      return sum;
+    }, { total: { apps: 0, goals: 0, assists: 0 }, ...Object.fromEntries(seasonHistoryComps.map(comp => [comp, { apps: 0, goals: 0, assists: 0 }])) });
+    const careerSeasonCell = stats => stats.apps ? `${stats.apps} apps · ${stats.goals}G · ${stats.assists}A` : '—';
     const h = live.honours || {};
     const trophies = [];
     if (h.season_trophies?.league) trophies.push(`League title${h.league ? ` (${h.league})` : ''}`);
@@ -664,19 +775,36 @@
     const allApps = live.overall_apps ?? (Number(live.apps || 0) + Number(live.ucl_apps || 0) + Number(live.el_apps || 0) + Number(live.intl_apps || 0));
     const allGoals = live.overall_goals ?? (Number(live.goals || 0) + Number(live.ucl_goals || 0) + Number(live.el_goals || 0) + Number(live.intl_goals || 0));
     const allAssists = live.overall_assists ?? (Number(live.assists || 0) + Number(live.ucl_assists || 0) + Number(live.el_assists || 0) + Number(live.intl_assists || 0));
+    const careerHero = careerHistoryAvailable
+      ? `<strong>${fmt(careerApps)} apps</strong><span class="small">${fmt(careerGoals)} goals · ${fmt(careerAssists)} assists</span>`
+      : '<strong>Unavailable</strong><span class="small">Career totals are missing from this server response</span>';
+    const careerCard = careerHistoryAvailable
+      ? `<div class="card"><h3>Career</h3><div class="row-list"><div class="row"><span>Apps</span><strong>${fmt(careerApps)}</strong></div><div class="row"><span>Goals</span><strong>${fmt(careerGoals)}</strong></div><div class="row"><span>Assists</span><strong>${fmt(careerAssists)}</strong></div><div class="row"><span>Key passes</span><strong>${fmt(live.career?.kp ?? 0)}</strong></div><div class="row"><span>Ballon d'Ors</span><strong>${live.career?.ballons ?? 0}</strong></div><div class="row"><span>Club path</span><strong style="max-width:65%;text-align:right">${esc((live.career?.path || []).join(' → ') || 'No move yet')}</strong></div></div></div>`
+      : '<div class="card"><h3>Career</h3><p class="small">Career totals are unavailable from this server version. Current-season simulated stats remain available above.</p></div>';
     let playerMatches = [];
     if (p.world_id != null) {
       try { playerMatches = (await api(`/api/player/wp:${p.world_id}/matches`)).matches || []; } catch {}
     }
-    const recent8 = playerMatches.slice(-8);
+    // The API retains the full career ledger. A retired player can therefore
+    // still have recent-looking matches from his final season; those must not
+    // be presented as current availability after the world has rolled on.
+    const currentYear = state.overview?.world?.year;
+    const currentSeasonMatches = currentYear == null
+      ? playerMatches
+      : playerMatches.filter((m) => Number(m.season) === Number(currentYear));
+    const recent8 = currentSeasonMatches.slice(-8);
     const recentApps = recent8.length;
-    const availability = recentApps >= 6 ? 'Regular starter / used heavily' : recentApps >= 3 ? 'Rotation option' : 'Limited recent involvement';
+    const retired = live.retired === true;
+    const availability = retired
+      ? `Retired from club football${live.club_retire_age ? ` at age ${live.club_retire_age}` : ''}`
+      : recentApps >= 6 ? 'Regular starter / used heavily' : recentApps >= 3 ? 'Rotation option' : 'Limited recent involvement';
     const ban = Number(live.ban_games || 0);
     const banLine = ban > 0 ? `<div class="row"><span>Suspension</span><strong style="color:var(--red)">Banned — misses the next ${ban} match${ban > 1 ? 'es' : ''}</strong></div>` : '';
     const loanLine = live.on_loan ? `<div class="row"><span>Loan status</span><strong style="color:var(--red)">Out on loan${live.loaned_to ? ` at ${esc(live.loaned_to)}` : ''} — returns after the season</strong></div>` : '';
     const injuryWeeks = Number(live.injury_weeks || 0);
     const injuryLine = injuryWeeks > 0 ? `<div class="row"><span>Injury</span><strong style="color:var(--red)">Sidelined — out for ~${injuryWeeks} more week${injuryWeeks > 1 ? 's' : ''}</strong></div>` : '';
-    const playerStatus = `<div class="card"><h3>Status & recent matches</h3><div class="row-list">${banLine}${loanLine}${injuryLine}<div class="row"><span>Availability</span><strong>${availability}</strong></div><div class="row"><span>Last 8 match records</span><strong>${recentApps}</strong></div><div class="row"><span>Current week</span><strong>${state.overview?.world?.week ?? 0}</strong></div></div>${recent8.length ? recent8.map((m) => `<div class="row"><span>${esc(m.home)} ${m.home_goals}–${m.away_goals} ${esc(m.away)}</span><span class="small">${m.player_stats?.minutes ?? ''}' · ${m.player_stats?.goals ?? 0}G · ${m.player_stats?.assists ?? 0}A · ${number(m.player_stats?.rating ?? 0)}</span></div>`).join('') : '<div class="empty">No recent match records yet.</div>'}</div>`;
+    const retirementLine = retired ? `<div class="row"><span>Club retirement</span><strong style="color:var(--red)">Retired${live.club_retire_age ? ` at age ${live.club_retire_age}` : ''}. Career records remain available below.</strong></div>` : '';
+    const playerStatus = `<div class="card"><h3>Status & recent matches</h3><div class="row-list">${retirementLine}${banLine}${loanLine}${injuryLine}<div class="row"><span>Availability</span><strong>${availability}</strong></div><div class="row"><span>Latest current-season records (up to 8)</span><strong>${recentApps}</strong></div><div class="row"><span>Current week</span><strong>${state.overview?.world?.week ?? 0}</strong></div></div>${recent8.length ? recent8.map((m) => `<div class="row"><span>${esc(m.home)} ${m.home_goals}–${m.away_goals} ${esc(m.away)}</span><span class="small">${m.player_stats?.minutes ?? ''}' · ${m.player_stats?.goals ?? 0}G · ${m.player_stats?.assists ?? 0}A · ${number(m.player_stats?.rating ?? 0)}</span></div>`).join('') : `<div class="empty">${retired ? 'No current-season match records: player retired.' : 'No current-season match records yet.'}</div>`}</div>`;
     const source = p.profile ? `<div class="card"><h3>Source database dossier</h3><div class="row-list">
       <div class="row"><span>Database ID</span><strong>${profile.database_id ?? p.database_id ?? '—'}</strong></div>
       <div class="row"><span>Source club / league</span><strong style="text-align:right">${esc(profile.source_club || 'Unattached')}<br><span class="small">${esc(profile.source_league || 'No league listed')}</span></strong></div>
@@ -687,12 +815,15 @@
       <div class="row"><span>Personality</span><strong>${esc(profile.personality || '—')}</strong></div>
       <div class="row"><span>Height / traits</span><strong style="text-align:right">${profile.height_cm ? `${profile.height_cm} cm` : 'Unknown'}<br><span class="small">${esc(Array.isArray(profile.traits) ? profile.traits.join(', ') : 'None listed')}</span></strong></div>
     </div></div>` : '<div class="card"><h3>Source database dossier</h3><p>No original CSV dossier — this profile was generated inside the simulation world.</p></div>';
+    const attributeOverall = live.attribute_ovr ?? live.ovr;
+    const formLevel = live.current_ovr != null && Number(live.current_ovr) !== Number(attributeOverall)
+      ? ` <span class="badge" title="Temporary level including sustained form and morale; does not rewrite attributes">Form level ${live.current_ovr}</span>` : '';
     $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(live.nation)} · ${esc(live.club)} · ${p.in_active_world === false ? 'Source-only' : 'Live world'}</div></div><button id="follow-player" class="secondary">Follow</button></div>
-    <div class="card player-hero"><div class="player-head"><div class="avatar">${esc(initials(live.name))}</div><div><h2>${esc(live.name)}</h2><div class="small">${esc(live.club)} · ${esc(live.league || '')}</div><div style="margin-top:8px"><span class="badge green">OVR ${live.ovr}</span> <span class="badge">POT ${live.pot}</span> <span class="badge">${esc(live.position)}</span>${live.on_loan ? ` <span class="badge" style="background:var(--red);color:#fff">ON LOAN${live.loaned_to ? ` · ${esc(live.loaned_to)}` : ''}</span>` : ''}</div></div></div>
+     <div class="card player-hero"><div class="player-head"><div class="avatar">${esc(initials(live.name))}</div><div><h2>${esc(live.name)}</h2><div class="small">${esc(live.club)} · ${esc(live.league || '')}</div><div style="margin-top:8px"><span class="badge green" title="Overall calculated from position-weighted attributes">OVR ${attributeOverall}</span>${formLevel} <span class="badge">POT ${live.pot}</span> <span class="badge">${esc(live.position)}</span>${live.on_loan ? ` <span class="badge" style="background:var(--red);color:#fff">ON LOAN${live.loaned_to ? ` · ${esc(live.loaned_to)}` : ''}</span>` : ''}</div></div></div>
       <div class="hero-stats">
         <div class="stat"><span class="kpi-label">Age</span><strong>${live.age}</strong><span class="small">${esc(live.position)} · ${esc(live.nation)}</span></div>
-        <div class="stat"><span class="kpi-label">Season · all competitions</span><strong>${allApps} apps · ${allGoals} G</strong><span class="small">${allAssists} assists · rating ${number(live.rating)}</span></div>
-        <div class="stat"><span class="kpi-label">Career</span><strong>${fmt(careerApps)} apps</strong><span class="small">${fmt(careerGoals)} goals · ${fmt(careerAssists)} assists</span></div>
+         <div class="stat"><span class="kpi-label">Simulated season · club + country</span><strong>${allApps} apps · ${allGoals} G</strong><span class="small">${allAssists} assists · rating ${number(live.rating)}</span></div>
+         <div class="stat"><span class="kpi-label">${careerHistoryAvailable ? 'Simulated career' : 'Career history'}</span>${careerHero}</div>
       </div></div>
     <div class="grid cols-2" style="margin-top:14px">
       <div class="card"><h3>Position</h3>${positionMarker(live.position)}<div class="row-list"><div class="row"><span>Primary</span><strong>${esc(live.position)}</strong></div><div class="row"><span>Age</span><strong>${live.age}</strong></div><div class="row"><span>Club</span><strong>${esc(live.club)}</strong></div></div></div>
@@ -711,12 +842,12 @@
       <div class="card"><h3>Attributes</h3>${Object.entries(live.attrs || {}).map(([k, v]) => `<div class="attr-row"><span style="text-transform:capitalize">${esc(k.replaceAll('_',' '))}</span><span class="attr-bar"><i style="width:${Math.min(100, Number(v) * 1.01)}%"></i></span><strong>${v}</strong></div>`).join('')}</div>
     </div>
     ${playerStatus}
-    <div class="card" style="margin-top:14px"><h3>Season-by-season career · all competitions</h3><div class="table-wrap"><table><thead><tr><th>Season</th><th>Club</th><th>Total</th><th>League</th><th>UCL</th><th>Europa</th><th>International</th></tr></thead><tbody>${(live.season_history || []).map((s) => { const c = s.competitions || {}; const cell = (x) => x ? `${x.apps} apps · ${x.goals}G · ${x.assists}A` : '—'; return `<tr><td><strong>${esc(s.season)}</strong></td><td>${esc(s.club || '—')}</td><td>${s.total.apps} apps · ${s.total.goals}G · ${s.total.assists}A</td><td>${cell(c.league)}</td><td>${cell(c.ucl)}</td><td>${cell(c.europa)}</td><td>${cell(c.international)}</td></tr>`; }).join('') || '<tr><td colspan="7">No completed match history yet.</td></tr>'}</tbody></table></div></div>
+      <div class="card" style="margin-top:14px"><h3>Season-by-season career · all competitions</h3><div class="table-wrap"><table><thead><tr><th>Season</th><th>Club</th><th>Total</th><th>League</th><th>UCL</th><th>Europa</th><th>International</th><th>World Cup</th></tr></thead><tbody>${seasonHistory.map((s) => { const c = s.competitions || {}; const cell = (x) => x ? `${x.apps} apps · ${x.goals}G · ${x.assists}A` : '—'; return `<tr><td><strong>${esc(s.season)}</strong></td><td>${esc(s.club || '—')}${s.loan ? ' <span class="badge">Loan</span>' : ''}</td><td>${s.total.apps} apps · ${s.total.goals}G · ${s.total.assists}A</td><td>${cell(c.league)}</td><td>${cell(c.ucl)}</td><td>${cell(c.europa)}</td><td>${cell(c.international)}</td><td>${cell(c.world_cup)}</td></tr>`; }).join('') || '<tr><td colspan="8">No completed match history yet.</td></tr>'}<tr class="career-total"><th scope="row">Career total</th><td>All retained seasons</td><td><strong>${careerSeasonCell(careerSeasonAggregate.total)}</strong></td><td>${careerSeasonCell(careerSeasonAggregate.league)}</td><td>${careerSeasonCell(careerSeasonAggregate.ucl)}</td><td>${careerSeasonCell(careerSeasonAggregate.europa)}</td><td>${careerSeasonCell(careerSeasonAggregate.international)}</td><td>${careerSeasonCell(careerSeasonAggregate.world_cup)}</td></tr></tbody></table></div></div>
     <div class="grid cols-2" style="margin-top:14px">
       <div class="card"><h3>Competitions</h3><div class="row-list"><div class="row"><span><strong>All competitions</strong></span><strong>${allApps} apps · ${allGoals} G · ${allAssists} A</strong></div><div class="row"><span>Domestic league</span><strong>${live.apps} apps · ${live.goals} G · ${live.assists} A</strong></div><div class="row"><span>International</span><strong>${live.intl_apps ?? 0} apps · ${live.intl_goals ?? 0} G · ${live.intl_assists ?? 0} A</strong></div><div class="row"><span>Champions League</span><strong>${live.ucl_apps ?? 0} apps · ${live.ucl_goals ?? 0} G · ${live.ucl_assists ?? 0} A</strong></div><div class="row"><span>Europa League</span><strong>${live.el_apps ?? 0} apps · ${live.el_goals ?? 0} G · ${live.el_assists ?? 0} A</strong></div></div></div>
       ${honoursCard}
       <div class="card"><h3>Award history</h3><div class="row-list">${(h.award_history || []).slice().reverse().map((a) => `<div class="row"><span>${a.year} · ${esc(a.award)}${a.competition ? ` · ${esc(a.competition)}` : ''}</span><strong>${a.rank ? `#${a.rank} · ${number(a.points)} pts` : a.goals ? `${a.goals} G` : 'Won'}</strong></div>`).join('') || '<div class="empty">No archived individual awards yet.</div>'}</div></div>
-      <div class="card"><h3>Career</h3><div class="row-list"><div class="row"><span>Apps</span><strong>${fmt(careerApps)}</strong></div><div class="row"><span>Goals</span><strong>${fmt(careerGoals)}</strong></div><div class="row"><span>Assists</span><strong>${fmt(careerAssists)}</strong></div><div class="row"><span>Key passes</span><strong>${fmt(live.career?.kp ?? 0)}</strong></div><div class="row"><span>Ballon d'Ors</span><strong>${live.career?.ballons ?? 0}</strong></div><div class="row"><span>Club path</span><strong style="max-width:65%;text-align:right">${esc((live.career?.path || []).join(' → ') || 'No move yet')}</strong></div></div></div>
+       ${careerCard}
       ${source}
     </div>`;
     $('follow-player')?.addEventListener('click', () => toast('Player added to your followed list.'));
@@ -725,6 +856,31 @@
   async function renderTransfers() {
     state.page = 'transfers';
     $('app').innerHTML = SPINNER;
+    const data = await api('/api/transfers/log');
+    if (Array.isArray(data.events)) {
+      const insightData = await api('/api/transfers/insights').catch(() => ({ signals: [] }));
+      if (state.page !== 'transfers') return;
+      const events = data.events, years = [...new Set(events.map(t => t.year))].sort((a, b) => b - a);
+      const opts = values => [...new Set(values)].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      $('app').innerHTML = `<div class="page-head"><div><h1>Transfer ledger & inside track</h1><p>Every recorded transaction, not just the biggest headlines. Follow a player through permanent moves, loans and returns.</p></div><span class="pill">${events.length} transactions</span></div><section class="card"><div class="toolbar"><label>Season<select id="deal-year"><option value="">All seasons</option>${years.map(y => `<option>${y}</option>`).join('')}</select></label><label>Move<select id="deal-kind"><option value="">All types</option>${opts(events.map(t => t.kind))}</select></label><label>Team<select id="deal-team"><option value="">All teams</option>${opts(events.flatMap(t => [t.from, t.to]))}</select></label><label>Search player<input id="deal-search" type="search" placeholder="Player name"></label></div><p id="deal-count" role="status"></p><div id="deal-totals" class="small"></div><div class="table-wrap"><table><thead><tr><th>When</th><th>Player</th><th>From → To</th><th>Type</th><th>Fee</th><th>Agent</th><th>Recorded reason</th></tr></thead><tbody id="deal-rows"></tbody></table></div><p class="small">${esc(data.fee_basis)}. A loan return is not another purchase. Unknown fees are shown as unavailable, not zero. Transactions are ordered by their ledger ID within the simulated week; no exact date is invented.</p></section><section class="card" style="margin-top:14px"><h2>Inside track · live simulation signals</h2><p>${esc(insightData.disclaimer || 'No live signal feed is available from this server.')}</p><div class="toolbar"><input id="inside-search" type="search" placeholder="Filter player or club"></div><p id="inside-count"></p><div id="inside-rows"></div></section>`;
+      const draw = () => {
+        const q = $('deal-search').value.toLowerCase(), team = $('deal-team').value, year = $('deal-year').value, kind = $('deal-kind').value;
+        const filtered = events.filter(t => (!year || t.year === Number(year)) && (!kind || t.kind === kind) && (!team || [t.from, t.to].includes(team)) && (!q || t.player.toLowerCase().includes(q)));
+        $('deal-count').textContent = `${filtered.length} matching transactions`;
+        const totals = FMEditorial.transferSummary(filtered), c = totals.counts;
+        $('deal-totals').textContent = `${totals.moves} moves excluding returns: ${c.paid} paid permanent · ${c.free} free permanent · ${c.loan} loans · ${c.exchange} exchange legs · ${c.unknown} unknown fee. ${c.loan_return} loan returns shown separately. Recorded fees: ${number(totals.fees)}m · Agent fees: ${number(totals.agents)}m · Recorded signing bonuses: ${number(totals.signingBonuses)}m${totals.missingBonuses ? ` (${totals.missingBonuses} bonus records unavailable)` : ''} · ${totals.missingFees} transactions without a separate recorded fee. Totals cover all filtered rows, including those beyond the 250-row display limit. Monetary totals use 2026 simulation money; signing bonuses are separate from club fees.`;
+        $('deal-rows').innerHTML = filtered.slice(0, 250).map(t => `<tr><td>${t.year} · ${t.week ? `W${t.week}` : 'Summer'}<br><small>#${t.id}</small></td><td><button class="linklike" data-player="wp:${t.player_id}">${esc(t.player)}</button></td><td>${esc(t.from)} → ${esc(t.to)}</td><td>${esc(t.kind.replaceAll('_', ' '))}</td><td>${t.fee_m == null ? 'Unavailable' : `${number(t.fee_m)}m`}</td><td>${t.agent_fee_m == null ? 'Unavailable' : `${number(t.agent_fee_m)}m`}</td><td>${esc(t.reason)}<div class="small">Signing bonus: ${t.signing_bonus_m == null ? 'not retained' : `${number(t.signing_bonus_m)}m`}</div></td></tr>`).join('') || '<tr><td colspan="7">No recorded transactions match.</td></tr>';
+        if (filtered.length > 250) $('deal-count').textContent += ' · newest 250 shown; narrow the filters for older entries';
+      };
+      for (const key of ['year', 'kind', 'team']) $(`deal-${key}`).addEventListener('change', draw);
+      $('deal-search').addEventListener('input', draw);
+      const drawInside = () => {
+        const q = $('inside-search').value.toLowerCase(), signals = (insightData.signals || []).filter(t => `${t.player} ${t.club}`.toLowerCase().includes(q));
+        $('inside-count').textContent = `${signals.length} current signals · first 40 shown · filter to find a player`;
+        $('inside-rows').innerHTML = signals.slice(0, 40).map(t => `<article class="inside-signal"><h3><button class="linklike" data-player="wp:${t.player_id}">${esc(t.player)}</button> · ${esc(t.club)}</h3><p>${esc(t.evidence)}</p><p class="small">${esc(t.status)} · ${esc(t.source)} · ${t.year}, week ${t.week}. No destination inferred.</p></article>`).join('') || '<p>No current recorded signals.</p>';
+      };
+      $('inside-search').addEventListener('input', drawInside); draw(); drawInside(); return;
+    }
     let entries = [];
     try {
       const data = await api('/api/transfers/log');
@@ -746,22 +902,109 @@
   }
 
   async function renderNewspaper() {
+    const request = ++editorialRequest;
     state.page = 'newspaper';
-    $('app').innerHTML = SPINNER;
-    const teamId = state.managerTeam || 0;
-    let d = null;
-    try { d = await api(`/api/newspaper?team=${teamId}`); } catch { d = null; }
-    if (!d || d.error) {
-      $('app').innerHTML = `<div class="page-head"><div><h1 style="margin:0">Newspaper</h1><p class="small" style="margin:4px 0 0">Pick a club in Manager mode and its paper prints here.</p></div></div><div class="card"><div class="empty">${esc(d?.error || 'No edition available yet.')}</div></div>`;
-      return;
+    $('app').innerHTML = '<div class="card"><h1>The Football Chronicle</h1><p id="paper-loading" role="status">Opening the weekly edition…</p></div>';
+    try {
+      const [runtime, seasonsData] = await Promise.all([api('/api/status'), api('/api/seasons')]);
+      const years = (seasonsData.seasons || []).map(s => Number(s.year)).sort((a, b) => b - a);
+      // After rollover show the season that actually has news, not empty tables.
+      const y = newspaperFilters.year || (runtime.week === 0 && years.some(v => v < runtime.year) ? Math.max(...years.filter(v => v < runtime.year)) : runtime.year);
+      const baseKey = editorialKey(runtime, y);
+      const matchData = await api(`/api/matches?season=${y}`);
+      const matches = (matchData.matches || []).filter(m => Number(m.season) === Number(y));
+      const weeks = [...new Set([0, ...matches.map(m => m.week)])].sort((a, b) => a - b);
+      const week = newspaperFilters.week != null && weeks.includes(newspaperFilters.week) ? newspaperFilters.week : weeks.at(-1);
+      newspaperFilters.week = week;
+      const key = `${baseKey}|paper-week:${week}`;
+      if (newspaperEditionCache?.key !== key) {
+        const [leagueData, transfers, archive, insightData] = await Promise.all([
+          api('/api/leagues'), api('/api/transfers/log'),
+          Number(y) < runtime.year ? api(`/api/seasons/${y}`) : Promise.resolve(null),
+          Number(y) === runtime.year && week === runtime.week ? api('/api/transfers/insights').catch(() => ({ signals: [] })) : Promise.resolve({ signals: [] })
+        ]);
+        // A live weekly table is reconstructed from this season's match ledger
+        // inside buildStories. Fetching the full detail endpoint for every one
+        // of 80+ leagues here duplicates large tables/scorer payloads and can
+        // overwhelm the browser while the match reports are loading.
+        const tables = archive?.leagues || (leagueData.leagues || []).map(l => ({ league_idx: l.id, name: l.name, table: [] }));
+        const read = await loadEditorialReports(matches.filter(m => m.week === week), key, request, 'newspaper', p => {
+          if (request === editorialRequest && state.page === 'newspaper') $('paper-loading').textContent = `Week ${week}: reading ${p.done} / ${p.total} match reports${p.failed ? ` · ${p.failed} failed requests` : ''}…`;
+        }, week);
+        const after = await api('/api/status');
+        if (editorialKey(after, y) !== baseKey) throw new Error('The world advanced while reading. Refresh this edition.');
+        newspaperEditionCache = { key, year: y, years, week, weeks, sample: read.reports.length, missing: read.missing.length,
+          stories: editorial.buildStories({ matches, leagues: leagueData.leagues, tables, archive, transfers: transfers.log, transferEvents: transfers.events, insights: insightData.signals, year: y, week, details: read.reports }) };
+      }
+      if (request !== editorialRequest || state.page !== 'newspaper') return;
+      drawNewspaper(newspaperEditionCache);
+    } catch (e) {
+      if (request === editorialRequest && state.page === 'newspaper') $('app').innerHTML = `<div class="card"><h1>Edition unavailable</h1><p>${esc(e.message)}</p><button id="paper-retry">Retry</button></div>`;
+      $('paper-retry')?.addEventListener('click', renderNewspaper);
     }
-    const results = (d.results || []).map((r) => `<span class="pill">${r.home ? 'H' : 'A'} ${r.scored}-${r.conceded} v ${esc(r.opponent)}</span>`).join(' ');
-    const desks = (d.desks || []).map((desk) => `<div class="card paper-desk"><h3>${esc(desk.label)}</h3>${(desk.stories || []).map((s) => `<div class="paper-story"><strong>${esc(s.headline)}</strong>${s.body ? `<p class="small">${esc(s.body)}</p>` : ''}</div>`).join('')}</div>`).join('');
-    const standing = d.position ? ` · ${d.position}. in the table` : '';
-    $('app').innerHTML = `<div class="paper-masthead"><h1>${esc(d.masthead)}</h1><p class="small">${esc(d.team)} · ${esc(d.league)} · Edition ${d.edition} · ${d.season}${standing}</p></div>
-      <div class="paper-mood">${esc(d.mood)}</div>
-      <div class="paper-results">${results || '<span class="small">No results yet this season.</span>'}</div>
-      ${desks || '<div class="card"><div class="empty">Nothing to report yet - play a matchday.</div></div>'}`;
+  }
+  function drawNewspaper(edition) {
+    const stories = edition.stories;
+    const options = (values, selected, label) => `<option value="">${label}</option>` + [...new Set(values)].sort().map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    const sections = ['', 'Knockouts', 'Players', 'Late drama', 'Form', 'Title races', 'Trophies', 'Upsets', 'Injuries', 'Transfers', 'Inside track', 'Awards'];
+    const wi = edition.weeks.indexOf(edition.week);
+    $('app').innerHTML = `<section class="newspaper-edition"><div class="paper-edition-line"><span>THE WEEK IN FOOTBALL</span><span>${editorial.seasonName(edition.year)} · ${edition.week ? `Week ${edition.week}` : 'Summer window'}</span><span>SIMULATED WORLD · WEEKLY EDITION</span></div><div class="paper-masthead"><h1>The Football Chronicle</h1><p>European football & the world game</p></div>
+      <div class="paper-week-nav"><button id="paper-prev" ${wi <= 0 ? 'disabled' : ''}>← Previous issue</button><label>Season<select id="paper-year">${edition.years.map(y => `<option value="${y}" ${y === Number(edition.year) ? 'selected' : ''}>${editorial.seasonName(y)}</option>`).join('')}</select></label><label>Weekly issue<select id="paper-week">${edition.weeks.map(w => `<option value="${w}" ${w === edition.week ? 'selected' : ''}>${w ? `Week ${w}` : 'Summer window'}</option>`).join('')}</select></label><button id="paper-next" ${wi >= edition.weeks.length - 1 ? 'disabled' : ''}>Next issue →</button></div>
+      <nav class="paper-sections" aria-label="Newspaper sections">${sections.map(c => `<button data-paper-section="${esc(c)}" aria-pressed="${newspaperFilters.category === c}">${esc(c || 'Front page')}</button>`).join('')}</nav>
+      <div class="paper-filters"><label>Coverage<select id="paper-region"><option value="">All regions</option>${[['europe', 'Europe'], ['outside', 'Outside Europe'], ['global', 'International football']].map(([value, label]) => `<option value="${value}" ${newspaperFilters.region === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+      <label>Competition<select id="paper-league"></select></label>
+      <label>Team / nation<select id="paper-club"></select></label>
+      <label>Player<select id="paper-player"></select></label>
+      <label>Search<input id="paper-query" type="search" value="${esc(newspaperFilters.query)}" placeholder="Player, club or headline"></label>
+      <button id="paper-clear" class="secondary">Reset filters</button><button id="paper-refresh" class="secondary">${edition.missing ? 'Retry missing reports' : 'Refresh issue'}</button></div>
+      <div id="paper-active-filters"></div><p id="paper-count" role="status"></p><div id="paper-stories" class="paper-columns"></div>
+      <footer class="paper-editor-note">This issue draws on ${edition.sample} match reports from week ${edition.week}.${edition.missing ? ` ${edition.missing} reports unavailable; coverage is incomplete. Retry resumes the missing reports.` : ' All retained reports for this week checked.'} Earlier results supply context, not recycled headlines. A small editorial selection, with space for major news outside Europe. No invented quotes or photographs.</footer></section><dialog id="paper-reader" class="paper-reader"></dialog>`;
+    const draw = () => {
+      const query = new URLSearchParams(location.search);
+      query.set('season', edition.year); query.set('week', edition.week);
+      for (const key of ['region', 'league', 'category', 'club', 'player', 'query']) {
+        if (newspaperFilters[key]) query.set(key, newspaperFilters[key]); else query.delete(key);
+      }
+      history.replaceState(null, '', `${location.pathname}?${query}`);
+    for (const field of ['league', 'club', 'player']) {
+        const available = editorial.filterStories(stories, { ...newspaperFilters, [field]: '' });
+        const values = available.flatMap(s => field === 'league' ? [s.league] : field === 'club' ? s.clubs : s.players || []);
+        $(`paper-${field}`).innerHTML = options(values, newspaperFilters[field], `All ${field === 'league' ? 'competitions' : field === 'club' ? 'teams' : 'players'}`);
+        if (newspaperFilters[field] && !values.includes(newspaperFilters[field])) $(`paper-${field}`).insertAdjacentHTML('beforeend', `<option selected value="${esc(newspaperFilters[field])}">${esc(newspaperFilters[field])} (no matches)</option>`);
+      }
+      const filtered = editorial.filterStories(stories, newspaperFilters), selected = editorial.selectEdition(filtered, 10);
+      const active = ['category', 'region', 'league', 'club', 'player', 'query'].filter(k => newspaperFilters[k]);
+      $('paper-active-filters').innerHTML = active.map(k => `<button data-paper-clear="${k}" aria-label="Remove ${k} filter">${esc(newspaperFilters[k])} ×</button>`).join('');
+      document.querySelectorAll('[data-paper-section]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.paperSection === newspaperFilters.category)));
+      $('paper-count').textContent = `Week ${edition.week} · ${selected.length} selected stories${active.length ? ' in this section' : ''} · ${filtered.length} candidates reviewed`;
+      $('paper-stories').innerHTML = selected.map((s, i) => `<article class="paper-article ${i === 0 ? 'paper-lead' : i < 3 ? 'paper-secondary' : 'paper-brief'}" data-story-region="${s.region}"><div class="paper-byline">${esc(s.angle || s.category)} · ${esc(s.league)}</div><h2><button data-paper-story="${esc(s.id)}">${esc(s.headline)}</button></h2>${s.standfirst ? `<p class="paper-standfirst">${esc(s.standfirst)}</p>` : ''}${i === 0 && s.subject ? `<div class="paper-subject">${crest(s.team || s.clubs[0], 48)}<span><strong>${esc(s.subject)}</strong><small>${esc(s.team || s.clubs.join(' · '))}</small></span><span class="paper-issue-stamp">WEEK<br><b>${edition.week}</b></span></div>` : ''}<p>${esc((s.paragraphs || [s.body])[0])}</p>${i === 0 && s.paragraphs?.[1] ? `<p>${esc(s.paragraphs[1])}</p>` : ''}<button class="paper-read" data-paper-story="${esc(s.id)}">Read the story →</button></article>`).join('') || '<div class="empty">No major story in this weekly issue matches these filters. Remove a filter or choose another week.</div>';
+    };
+    for (const key of ['region', 'league', 'club', 'player']) $(`paper-${key}`).addEventListener('change', e => {
+      newspaperFilters[key] = e.target.value;
+      if (key === 'region') Object.assign(newspaperFilters, { league: '', club: '', player: '' });
+      if (key === 'league') Object.assign(newspaperFilters, { club: '', player: '' });
+      if (key === 'club') newspaperFilters.player = '';
+      draw();
+    });
+    $('paper-query').addEventListener('input', e => { newspaperFilters.query = e.target.value; draw(); });
+    $('paper-year').addEventListener('change', e => { Object.assign(newspaperFilters, { year: Number(e.target.value), week: null, region: '', league: '', category: '', club: '', player: '', query: '' }); renderNewspaper(); });
+    const changeWeek = w => { Object.assign(newspaperFilters, { week: w, region: '', league: '', category: '', club: '', player: '', query: '' }); renderNewspaper(); };
+    $('paper-week').addEventListener('change', e => changeWeek(Number(e.target.value)));
+    $('paper-prev').addEventListener('click', () => changeWeek(edition.weeks[wi - 1]));
+    $('paper-next').addEventListener('click', () => changeWeek(edition.weeks[wi + 1]));
+    $('paper-clear').addEventListener('click', () => { Object.assign(newspaperFilters, { region: '', league: '', category: '', club: '', player: '', query: '' }); drawNewspaper(edition); });
+    $('paper-refresh').addEventListener('click', () => { newspaperEditionCache = null; renderNewspaper(); });
+    document.querySelector('.newspaper-edition').addEventListener('click', event => {
+      const section = event.target.closest('[data-paper-section]'), clear = event.target.closest('[data-paper-clear]');
+      if (section) { newspaperFilters.category = section.dataset.paperSection; draw(); }
+      if (clear) { newspaperFilters[clear.dataset.paperClear] = ''; if (clear.dataset.paperClear === 'query') $('paper-query').value = ''; draw(); }
+      const link = event.target.closest('[data-paper-story]');
+      if (!link) return;
+      const s = stories.find(s => s.id === link.dataset.paperStory), reader = $('paper-reader');
+      reader.innerHTML = `<form method="dialog"><button aria-label="Close article">Close ×</button></form><div class="paper-byline">Week ${edition.week} · ${esc(s.category)} · ${esc(s.league)}</div><h2>${esc(s.headline)}</h2>${s.standfirst ? `<p class="paper-standfirst">${esc(s.standfirst)}</p>` : ''}<div class="paper-article-body">${(s.paragraphs || [s.body]).map(p => `<p>${esc(p)}</p>`).join('')}</div>${s.facts?.length ? `<table><caption>The match file</caption><tbody>${s.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>` : ''}<p class="paper-source"><a href="${esc(s.href)}">${esc(s.source)} ↗</a>${s.subjectId != null ? ` · <button data-player="wp:${s.subjectId}">Player profile</button>` : ''}</p>`;
+      reader.showModal();
+    });
+    draw();
   }
 
   function renderCalendar() {
@@ -985,7 +1228,9 @@
   window.addEventListener('popstate', renderRoute);
 
   async function refreshAll() {
-    const [overview, leagues, fixtures] = await Promise.all([api('/api/overview'), api('/api/leagues'), api('/api/fixtures')]);
+    const [overview, leagues, fixtures, runtime] = await Promise.all([
+      api('/api/overview'), api('/api/leagues'), api('/api/fixtures'), api('/api/status')
+    ]);
     state.overview = overview;
     state.leagues = leagues.leagues || [];
     state.fixtures = fixtures;
@@ -994,7 +1239,9 @@
     state.homeMatches = [];
     state.homeMatchesWeek = -1;
     updateClock();
-    setStatus(`Connected · API ${API}`, true);
+    const build = runtime.engine_build ? `Engine ${runtime.engine_build}` : 'Legacy engine (build ID unavailable)';
+    setStatus(`Simulated results · ${build} · API ${API}`, Boolean(runtime.engine_build));
+    $('api-status')?.setAttribute('title', `Player profiles come from the source database. Match results are simulated, not a FotMob live feed. World seed: ${runtime.seed ?? 'unknown'}`);
     appendNews(w);
     renderRails();
     // Season review dropdown: completed seasons from the archive + the live one.

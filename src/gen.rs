@@ -1177,7 +1177,7 @@ impl Gen {
     /// the FC/FM data so generated and real players sit side by side.
     fn attr(&mut self, center: i32, spread: i32) -> u8 {
         let v = center + self.rng.gen_range(-spread..=spread);
-        ((v as f32 * GEN_SCALE).round() as i32).clamp(1, 99) as u8
+        Self::generated_attribute(v as f32 * GEN_SCALE)
     }
 
     /// Draw a value uniformly in [lo, hi], lifted to the 0-100 scale.
@@ -1185,7 +1185,19 @@ impl Gen {
         let lo = lo.max(1);
         let hi = hi.max(lo);
         let v = self.rng.gen_range(lo..=hi);
-        ((v as f32 * GEN_SCALE).round() as i32).clamp(1, 99) as u8
+        Self::generated_attribute(v as f32 * GEN_SCALE)
+    }
+
+    /// Do not turn the entire overflow of a wide random roll into perfect 99s.
+    /// The upper tail costs progressively more raw talent; the last points
+    /// remain available through exceptional development, not routine spawning.
+    fn generated_attribute(raw: f32) -> u8 {
+        let value = if raw > 90.0 {
+            90.0 + 7.0 * (1.0 - (-(raw - 90.0) / 7.0).exp())
+        } else {
+            raw
+        };
+        value.round().clamp(1.0, 98.0) as u8
     }
 
     /// Generate one player whose ability centres on `strength` (roughly the club's tier).
@@ -1405,6 +1417,30 @@ impl Gen {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn generated_upper_tail_does_not_clip_to_perfect_attributes() {
+        for value in 1..=90 {
+            assert_eq!(
+                Gen::generated_attribute(value as f32),
+                value,
+                "ordinary attributes should not pay the exceptional-tail cost"
+            );
+        }
+        let mut g = super::Gen::new(419);
+        let mut high = 0;
+        let mut perfect = 0;
+        for _ in 0..10_000 {
+            let v = g.base(20, 40);
+            high += usize::from(v >= 90);
+            perfect += usize::from(v == 99);
+        }
+        assert_eq!(perfect, 0);
+        assert!(
+            high > 0 && high < 8_000,
+            "elite attributes exist without a clipped pile-up"
+        );
+    }
+
     use super::*;
 
     #[test]

@@ -45,14 +45,21 @@ fn compile_respects_caps() {
 
 #[test]
 fn dedup_window_blocks_repeat_nonrecurring() {
-    let story = Story::new(Kind::SigningIn).at(1).about(7).fee(1_000_000).with(0, 0);
+    let story = Story::new(Kind::SigningIn)
+        .at(1)
+        .about(7)
+        .fee(1_000_000)
+        .with(0, 0);
     let mut recent_issue = Issue::default();
     recent_issue.stories.push(story.clone());
     let recent = vec![recent_issue];
     // non-recurring SigningIn repeated -> dropped
     let pending = vec![story.clone()];
     let issue = compile(pending, &recent, 2, 1, 2, Mood::Steady, vec![]);
-    assert!(issue.stories.is_empty(), "repeated signing should be deduped");
+    assert!(
+        issue.stories.is_empty(),
+        "repeated signing should be deduped"
+    );
 
     // recurring story repeated -> allowed
     let rec = Story::new(Kind::MatchWon).at(1).about(9).with(2, 0);
@@ -114,11 +121,26 @@ fn desk_ordering() {
 
 #[test]
 fn read_mood_thresholds() {
-    assert_eq!(read_mood(&[true, true, true, true, true, true], 50), Mood::Triumph);
-    assert_eq!(read_mood(&[true, true, true, false, false, false], 50), Mood::Upbeat);
-    assert_eq!(read_mood(&[false, false, false, false, false, false], 30), Mood::Crisis);
-    assert_eq!(read_mood(&[true, false, false, false, false, false], 50), Mood::Uneasy);
-    assert_eq!(read_mood(&[true, true, false, false, false, false], 50), Mood::Steady);
+    assert_eq!(
+        read_mood(&[true, true, true, true, true, true], 50),
+        Mood::Triumph
+    );
+    assert_eq!(
+        read_mood(&[true, true, true, false, false, false], 50),
+        Mood::Upbeat
+    );
+    assert_eq!(
+        read_mood(&[false, false, false, false, false, false], 30),
+        Mood::Crisis
+    );
+    assert_eq!(
+        read_mood(&[true, false, false, false, false, false], 50),
+        Mood::Uneasy
+    );
+    assert_eq!(
+        read_mood(&[true, true, false, false, false, false], 50),
+        Mood::Steady
+    );
 }
 
 #[test]
@@ -129,7 +151,9 @@ fn serde_roundtrip_newsroom() {
     issue.season = 3;
     issue.week = 12;
     issue.mood = Mood::Upbeat;
-    issue.stories.push(Story::new(Kind::MatchWon).at(42).with(2, 1));
+    issue
+        .stories
+        .push(Story::new(Kind::MatchWon).at(42).with(2, 1));
     issue.results.push(IssueResult {
         opponent: 99,
         scored: 2,
@@ -201,11 +225,20 @@ fn render_smoke_all_kinds() {
         Kind::FinanceMilestone,
     ];
     for k in all {
-        let mut s = Story::new(k).at(1).about(2).against(3).with(2, 1).fee(1_000_000);
+        let mut s = Story::new(k)
+            .at(1)
+            .about(2)
+            .against(3)
+            .with(2, 1)
+            .fee(1_000_000);
         s.other = 3;
         let h = headline(&s, &cx);
         assert!(!h.is_empty(), "headline empty for {:?}", k);
-        assert!(!h.contains('{') && !h.contains('}'), "headline has braces for {:?}", k);
+        assert!(
+            !h.contains('{') && !h.contains('}'),
+            "headline has braces for {:?}",
+            k
+        );
         let _ = body(&s, &cx);
     }
 }
@@ -235,11 +268,7 @@ mod detect_tests {
 
     #[test]
     fn latest_round_ignores_unplayed_and_earlier_rounds() {
-        let fixtures = vec![
-            fx(1, 1, 2, 2, 0),
-            pending(2, 1, 3),
-            fx(3, 4, 5, 1, 1),
-        ];
+        let fixtures = vec![fx(1, 1, 2, 2, 0), pending(2, 1, 3), fx(3, 4, 5, 1, 1)];
         let view = latest_round(&fixtures, 1).expect("club 1 has a played fixture");
         assert_eq!(view.round, 1);
         assert_eq!(view.results.len(), 1);

@@ -71,30 +71,61 @@ impl Kind {
             Kind::Upset | Kind::Rout | Kind::HatTrick => 66,
             Kind::MatchWon | Kind::MatchDrew | Kind::MatchLost => 60,
             Kind::UnbeatenRun | Kind::WinlessRun | Kind::CleanSheetRun => 58,
-            Kind::BoardConfidenceUp | Kind::BoardConfidenceDown | Kind::BoardExpectation | Kind::StaffHired | Kind::StaffLeft => 54,
-            Kind::ContractRenewal | Kind::PlayerReleased | Kind::LoanIn | Kind::LoanOut | Kind::LoanRecall | Kind::BuyOptionExercised | Kind::WindowOpens | Kind::WindowShuts | Kind::DeadlineDay => 50,
-            Kind::YouthIntake | Kind::ScoutAssignment | Kind::ScoutReport | Kind::FanMoodUp | Kind::FanMoodDown | Kind::FinanceMilestone => 40,
+            Kind::BoardConfidenceUp
+            | Kind::BoardConfidenceDown
+            | Kind::BoardExpectation
+            | Kind::StaffHired
+            | Kind::StaffLeft => 54,
+            Kind::ContractRenewal
+            | Kind::PlayerReleased
+            | Kind::LoanIn
+            | Kind::LoanOut
+            | Kind::LoanRecall
+            | Kind::BuyOptionExercised
+            | Kind::WindowOpens
+            | Kind::WindowShuts
+            | Kind::DeadlineDay => 50,
+            Kind::YouthIntake
+            | Kind::ScoutAssignment
+            | Kind::ScoutReport
+            | Kind::FanMoodUp
+            | Kind::FanMoodDown
+            | Kind::FinanceMilestone => 40,
             Kind::TrainingGain | Kind::PositionRetrain | Kind::InjuryReturn => 36,
         }
     }
     pub fn recurring(&self) -> bool {
         matches!(
             self,
-            Kind::MatchWon | Kind::MatchDrew | Kind::MatchLost | Kind::BoardConfidenceUp
-                | Kind::BoardConfidenceDown | Kind::FanMoodUp | Kind::FanMoodDown
+            Kind::MatchWon
+                | Kind::MatchDrew
+                | Kind::MatchLost
+                | Kind::BoardConfidenceUp
+                | Kind::BoardConfidenceDown
+                | Kind::FanMoodUp
+                | Kind::FanMoodDown
                 | Kind::FinanceMilestone
         )
     }
     pub fn quotes_fee(&self) -> bool {
         matches!(
             self,
-            Kind::SigningIn | Kind::PlayerSold | Kind::RecordSigning | Kind::ContractRenewal | Kind::BuyOptionExercised
+            Kind::SigningIn
+                | Kind::PlayerSold
+                | Kind::RecordSigning
+                | Kind::ContractRenewal
+                | Kind::BuyOptionExercised
         )
     }
     pub fn quotes_rating(&self) -> bool {
         matches!(
             self,
-            Kind::BallonDOr | Kind::GoldenBoot | Kind::MatchWon | Kind::MatchDrew | Kind::MatchLost | Kind::CupFinal
+            Kind::BallonDOr
+                | Kind::GoldenBoot
+                | Kind::MatchWon
+                | Kind::MatchDrew
+                | Kind::MatchLost
+                | Kind::CupFinal
         )
     }
 }
@@ -124,17 +155,47 @@ impl Desk {
     }
     pub fn of(kind: Kind) -> Desk {
         match kind {
-            Kind::MatchWon | Kind::MatchDrew | Kind::MatchLost | Kind::Upset | Kind::Rout
-            | Kind::HatTrick | Kind::UnbeatenRun | Kind::WinlessRun | Kind::CleanSheetRun
-            | Kind::LeagueTitle | Kind::CupWin | Kind::CupFinal | Kind::Promotion
-            | Kind::Relegation | Kind::GoldenBoot | Kind::BallonDOr => Desk::Pitch,
-            Kind::SigningIn | Kind::PlayerSold | Kind::ContractRenewal | Kind::PlayerReleased
-            | Kind::LoanIn | Kind::LoanOut | Kind::LoanRecall | Kind::BuyOptionExercised
-            | Kind::WindowOpens | Kind::WindowShuts | Kind::DeadlineDay | Kind::RecordSigning => Desk::Market,
-            Kind::Injury | Kind::InjuryReturn | Kind::Suspension | Kind::RedCard
-            | Kind::TrainingGain | Kind::PositionRetrain => Desk::Squad,
-            Kind::ManagerSack | Kind::ManagerAppointed | Kind::BoardConfidenceUp
-            | Kind::BoardConfidenceDown | Kind::BoardExpectation | Kind::StaffHired | Kind::StaffLeft => Desk::Dugout,
+            Kind::MatchWon
+            | Kind::MatchDrew
+            | Kind::MatchLost
+            | Kind::Upset
+            | Kind::Rout
+            | Kind::HatTrick
+            | Kind::UnbeatenRun
+            | Kind::WinlessRun
+            | Kind::CleanSheetRun
+            | Kind::LeagueTitle
+            | Kind::CupWin
+            | Kind::CupFinal
+            | Kind::Promotion
+            | Kind::Relegation
+            | Kind::GoldenBoot
+            | Kind::BallonDOr => Desk::Pitch,
+            Kind::SigningIn
+            | Kind::PlayerSold
+            | Kind::ContractRenewal
+            | Kind::PlayerReleased
+            | Kind::LoanIn
+            | Kind::LoanOut
+            | Kind::LoanRecall
+            | Kind::BuyOptionExercised
+            | Kind::WindowOpens
+            | Kind::WindowShuts
+            | Kind::DeadlineDay
+            | Kind::RecordSigning => Desk::Market,
+            Kind::Injury
+            | Kind::InjuryReturn
+            | Kind::Suspension
+            | Kind::RedCard
+            | Kind::TrainingGain
+            | Kind::PositionRetrain => Desk::Squad,
+            Kind::ManagerSack
+            | Kind::ManagerAppointed
+            | Kind::BoardConfidenceUp
+            | Kind::BoardConfidenceDown
+            | Kind::BoardExpectation
+            | Kind::StaffHired
+            | Kind::StaffLeft => Desk::Dugout,
             Kind::FanMoodUp | Kind::FanMoodDown => Desk::Fans,
             Kind::YouthIntake | Kind::ScoutAssignment | Kind::ScoutReport => Desk::Academy,
             Kind::FinanceMilestone => Desk::Ledger,
@@ -400,4 +461,11 @@ impl Newsroom {
     }
 }
 
-pub const MASTHEADS: [&str; 6] = ["The Terrace", "Matchday Herald", "The Touchline", "Club & Country", "The Final Whistle", "Saturday Post"];
+pub const MASTHEADS: [&str; 6] = [
+    "The Terrace",
+    "Matchday Herald",
+    "The Touchline",
+    "Club & Country",
+    "The Final Whistle",
+    "Saturday Post",
+];
