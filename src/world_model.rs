@@ -102,7 +102,9 @@ pub fn normalize_league(csv_league: &str) -> Option<&'static str> {
         "Premier League" => Some("Premier League"),
         "ROSHN Saudi League" => Some("Saudi Pro League"),
         "SSE Airtricity Men's Premier Division" => Some("League of Ireland Premier Division"),
-        "SUPERLIGA" => Some("Danish Superliga"),
+        // This dump's SUPERLIGA contains FCSB/CFR/Craiova, not Danish clubs.
+        "SUPERLIGA" => Some("Romanian Liga I"),
+        "Romanian Liga I" => Some("Romanian Liga I"),
         "Scottish Premiership" => Some("Scottish Premiership"),
         "Serie A Enilive" => Some("Serie A"),
         "Serie BKT" => Some("Serie B"),

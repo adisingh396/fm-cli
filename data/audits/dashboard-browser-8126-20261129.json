@@ -1,0 +1,44 @@
+{
+  "checked_at_local_date": "2026-11-29",
+  "scope": "Read-only browser review of the existing preview, not the newly compiled UCL field build",
+  "base_url": "http://127.0.0.1:8126",
+  "engine_build": "014060d394e540fa",
+  "seed": 1795888630024,
+  "world_before_and_after": {"year": 2027, "week": 2, "matches_played": 7715},
+  "simulation_controls_used": false,
+  "console_errors_all_three_pages": 0,
+  "pages": {
+    "/awards/ballon": {
+      "nominees": 30,
+      "best_xi_players": 11,
+      "distinct_season_stories": 30,
+      "retained_match_reports_checked": 7061,
+      "calculation_tables_present": true,
+      "document_horizontal_overflow": false
+    },
+    "/transfers": {
+      "recorded_transactions": 3621,
+      "filter_controls_present": true,
+      "display_limit_explained": "Newest 250 shown; totals include all filtered rows",
+      "document_horizontal_overflow": false
+    },
+    "/newspaper?season=2027&week=2": {
+      "selected_stories": 10,
+      "candidates_reviewed": 696,
+      "weekly_navigation_and_section_tabs_present": true,
+      "document_horizontal_overflow": false
+    }
+  },
+  "evidence_directory": "%LOCALAPPDATA%/Temp/opencode/fm-validation",
+  "evidence_files": [
+    "browser-8126-ballon.yml", "browser-8126-ballon.png",
+    "browser-8126-transfers.yml", "browser-8126-transfers.png",
+    "browser-8126-newspaper.yml", "browser-8126-newspaper.png",
+    "browser-8126-console-errors.txt", "browser-8126-mutation-requests.txt"
+  ],
+  "limits": [
+    "The existing preview still uses its original mode and embedded engine; it was not replaced or advanced.",
+    "This verifies page rendering and retained-data presentation, not transfer realism or award calibration.",
+    "The new UCL warning and entry audit are renderer-tested separately, not browser-tested on this older preview."
+  ]
+}

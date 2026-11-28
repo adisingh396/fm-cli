@@ -1,5 +1,61 @@
 # Shared simulation fixes and validation
 
+## UCL field and rollover follow-up (2026-11-29)
+
+See `docs/ucl-realism-validation.md` for the source-roster, access-model and
+pot-constrained draw changes. A full normal holdout exposed a failed UCL
+rollover at seed `8675309`. Its minimized regression proved an impossible pot
+distribution: six association entrants and four in one pot violate `M+K <= 9`.
+The repaired future-seeding capacity rule preserves qualified clubs and legal
+draw constraints. All fourteen final world-seasons now pass: ten normal and
+four separate prodigy, reconstructing 97,475 and 38,988 match ledgers.
+
+The normal UCL goal rate changed from 3.8534 to 3.3222 against the saved
+2025/26 FotMob reference's 3.4656. Mean leading-scorer goals changed from 17.0
+to 15.5, with 12-19 still observed; no scorer cap or shared scoring-coefficient
+change was used. Combined elite league finishing is 811/708.7038 = 1.14434
+goals/xG across thirty preselected player-seasons. Each Big Five league's
+goal rate is within 3.56% of its own saved table target; Bundesliga is highest
+at +3.56%, Serie A lowest at -2.57%. This does not establish complete realism:
+two rated reference squads are missing, future access/seeding is approximate,
+and extra time/shootouts and the legacy 32-club batch path remain outstanding.
+
+The final regular suite passes **208 Rust tests (five ignored), 62 Node tests
+and 54 Python tests**. Earlier build results below remain historical evidence,
+not acceptance results for the changed field/draw. The binary/report hashes,
+exact seed/year coverage, original failed cohort and reproducible audit
+commands are recorded in `docs/ucl-realism-validation.md` and
+`data/audits/ucl-capacity-final-runs.json`.
+
+### Role-award checks on the corrected UCL population
+
+`data/audits/ucl-capacity-final-awards.json` rechecks the entire top 30 and
+World Best XI, including every factor's derivation and total, in all fourteen
+new world-seasons. These are simulation assessment points, not real voter
+totals. No award coefficients or positional quotas changed in this follow-up.
+The ten normal shortlists average **GK 2.2 / DEF 4.5 / MID 15.0 / FWD 8.3**.
+Main and holdout are retained separately; the four prodigy seasons average
+2.25 / 3.75 / 15.25 / 8.75 and are not pooled into normal results.
+
+The normal shortlists include 22 GK, 42 DEF and 2 MID player-seasons with at
+most five goals and at most five assists across all competitions. Examples
+are Courtois second with no goals or assists (seed 42, 2027), Kounde fifth
+with two goals/four assists (seed 8675309, 2026), and Nmecha sixth with five
+of each (seed 42, 2026). The audit retains their full defensive/technical
+records, participation, honours and score components; these are observations,
+not prescribed winners or historical recreations. The midfield share remains
+high, and two low-goal/assist MID cases are not broad validation of every
+playmaker archetype. Keeper prevention remains a labelled simulation estimate,
+not sourced post-shot xG. Own-team monopolies of the top five occurred in
+five of ten earlier seasons and none of these ten; three from one club still
+occur in six seasons and four in one. No club-diversity rule was introduced.
+
+Read-only browser checks of the older preview on port 8126 loaded thirty
+distinct player stories, eleven Best XI explanations, the transfer ledger and
+weekly newspaper with no console errors or horizontal page overflow. Its save
+stayed at 2027 week 2 and 7,715 matches. This is presentation evidence only,
+not browser validation of the new UCL engine or transfer-policy calibration.
+
 ## Final role/draw validation (2026-11-28)
 
 The final build `014060d394e540fa` completed six main, four independent holdout

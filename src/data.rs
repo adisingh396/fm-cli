@@ -113,6 +113,7 @@ impl Database {
         let i_league = col("league")?;
         let i_nat = col("nationality");
         let i_gender = col("gender");
+        let i_edition = col("edition");
         let i_birth = col("birthdate");
         let i_preferred_foot = col("preferred_foot");
         let i_skill_moves = col("skill_moves");
@@ -185,6 +186,12 @@ impl Database {
         for line in lines {
             let fields: Vec<String> = parse_csv_line(line).iter().map(|s| s.to_string()).collect();
             if fields.len() < headers.len() / 2 {
+                continue;
+            }
+            // Appended procedural rows are simulation material, not rated real
+            // players. The world has an explicit generated-player pipeline;
+            // importing these again hid missing squads behind false source IDs.
+            if get(&fields, i_edition).eq_ignore_ascii_case("simregen") {
                 continue;
             }
             // Men's football only — the dump also lists women's players.
@@ -582,6 +589,18 @@ fn fc_position(pos_str: &str) -> Position {
 #[cfg(test)]
 mod tests {
     use super::{clean_name, Database};
+
+    #[test]
+    fn generated_csv_rows_are_not_imported_as_real_source_players() {
+        let content = "common_name,overall_rating,position,club,league,gender,edition\nReal Player,70,CM,Real Club,Eredivisie,Men's Football,fc27\nGenerated Player,90,ST,Generated Club,Slovak Superliga,Men's Football,simregen\n";
+        let db = Database::from_fc27_content(content).unwrap();
+        assert_eq!(
+            db.players.len(),
+            1,
+            "simregen is not sourced player evidence"
+        );
+        assert_eq!(db.players[0].name, "Real Player");
+    }
 
     #[test]
     fn japan_import_uses_the_same_source_mapping_as_every_nation() {

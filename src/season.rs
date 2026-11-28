@@ -390,6 +390,9 @@ impl WP {
 /// Club World Cup's two-clubs-per-country qualification cap, the equivalent
 /// of FIFA's confederation rankings note).
 struct Team {
+    /// A genuine club loaded with rated database players, rather than a
+    /// procedural national-pool stand-in. Remains true as its squad develops.
+    source_roster: bool,
     name: String,
     nation: String,
     league_idx: usize,
@@ -2811,11 +2814,10 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
         clubs.truncate(20);
         league_clubs[li] = clubs.iter().map(|c| c.id).collect();
     }
-    // Real European outsiders (Track 5 / world expansion): the top 8 clubs by
-    // reputation from the other UEFA tier-1 leagues in the database — Porto,
-    // Benfica, Ajax, Celtic, Brugge, Galatasaray… — loaded with their real
-    // squads instead of procedural farmers. They play no domestic league in
-    // the sandbox (league_idx 5) but contest the UCL, Europa and the market.
+    // Retain every playable real European top-flight club. Full source leagues
+    // receive their own domestic calendar below; partial source leagues stay in
+    // the non-domestic group 5. Never discard a sourced squad to make room for
+    // a generated league champion, or give group 5 automatic European entry.
     let mut oc: Vec<&Club> = db
         .clubs()
         .iter()
@@ -2830,18 +2832,14 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
         })
         .collect();
     oc.sort_by(|a, b| b.reputation.cmp(&a.reputation));
-    let outsider_clubs: Vec<ClubId> = oc.iter().take(8).map(|c| c.id).collect();
+    let mut outsider_clubs: Vec<ClubId> = oc.iter().map(|c| c.id).collect();
 
-    // Non-UEFA world (Track 5 / world expansion): every other tier-1 men's
-    // league in the database, grouped by the catalogue — AFC (ISL, Saudi,
-    // K League, CSL…), CONMEBOL (Argentina, Brazil, Colombia) and CONCACAF
-    // (MLS, Mexico). Each becomes a *simulated* domestic league (tables,
-    // champions, domestic cup, and a confederation cup), not just a one-off
-    // club injection. Up to 20 strongest clubs per league.
+    // Every other sufficiently covered top flight gets a real domestic league,
+    // including UEFA leagues previously thrown away by the eight-outsider cap.
     let mut extra_groups: Vec<(Vec<ClubId>, crate::world_model::Confederation, String)> =
         Vec::new();
     for l in crate::world_model::catalogue() {
-        if l.confed == crate::world_model::Confederation::UEFA || l.tier != 1 {
+        if l.tier != 1 || BIG5.iter().any(|b| l.name.eq_ignore_ascii_case(b)) {
             continue;
         }
         let mut clubs: Vec<&Club> = db
@@ -2852,6 +2850,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
         clubs.sort_by(|a, b| b.reputation.cmp(&a.reputation));
         clubs.truncate(20);
         if clubs.len() >= 8 {
+            outsider_clubs.retain(|id| !clubs.iter().any(|club| club.id == *id));
             extra_groups.push((
                 clubs.iter().map(|c| c.id).collect(),
                 l.confed,
@@ -4134,6 +4133,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
             let academy = ((c.reputation as i32) / 24 + rng.gen_range(0..=1)).clamp(1, 5) as u8;
             let revenue_last = revenue(wealth) as i64;
             teams.push(Team {
+                source_roster: true,
                 name: c.name.clone(),
                 nation: crate::world_model::lookup(&c.league)
                     .map(|l| l.nation.clone())
@@ -4185,6 +4185,14 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
             pool.iter().map(|w| w.name.clone()).collect();
         for (k, (label, nation, tier, rep_lo, rep_hi, clubs)) in regen_leagues.iter().enumerate() {
             let li = BIG5.len() + 1 + extra_count + k;
+            // Existing rated coverage wins over an alternate spelling of a
+            // generated league. Do not simulate a second Romania/Bulgaria etc.
+            if teams
+                .iter()
+                .any(|team| team.source_roster && team.league_idx != 5 && team.nation == *nation)
+            {
+                continue;
+            }
             for (ci, cname) in clubs.iter().enumerate() {
                 let tid = teams.len();
                 let mut pidx = Vec::new();
@@ -4339,6 +4347,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
                 let revenue_last = revenue(wealth) as i64;
                 league_teams[li].push(tid);
                 teams.push(Team {
+                    source_roster: false,
                     name: (*cname).to_string(),
                     nation: (*nation).to_string(),
                     league_idx: li,
@@ -4382,7 +4391,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
     // (e.g. a dataset-free run), build the classic eight procedural ones so
     // the UCL field still has its farmers. When real outsider squads loaded
     // above (league_idx 5), this block is skipped entirely.
-    if outsider_clubs.is_empty() {
+    if !teams.iter().any(|team| team.source_roster) {
         let fillers = [
             ("FC Porto", 66u8),
             ("SL Benfica", 65),
@@ -4531,6 +4540,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
             let academy = ((frep as i32) / 24 + rng.gen_range(0..=1)).clamp(1, 5) as u8;
             let revenue_last = revenue(wealth) as i64;
             teams.push(Team {
+                source_roster: false,
                 name: fname.to_string(),
                 nation: majority_nation(&pidx, &pool), // procedural fallback outsiders
                 league_idx: 5,
@@ -4702,6 +4712,48 @@ fn seed_minds(w: &mut World, rng: &mut Pcg64Mcg) {
 }
 
 // ── One season ─────────────────────────────────────────────────────────
+
+fn european_candidates(
+    world: &World,
+    previous_tables: Option<&[Vec<usize>]>,
+) -> Vec<crate::european_field::Candidate> {
+    let mut associations: std::collections::BTreeMap<&str, Vec<usize>> =
+        std::collections::BTreeMap::new();
+    for (team, club) in world.teams.iter().enumerate() {
+        if club.source_roster
+            && world
+                .league_meta
+                .get(club.league_idx)
+                .and_then(|m| m.confed)
+                == Some(crate::world_model::Confederation::UEFA)
+        {
+            associations.entry(&club.nation).or_default().push(team);
+        }
+    }
+    let mut candidates = Vec::new();
+    for (association, mut ids) in associations {
+        ids.sort_by(|&a, &b| world.teams[b].rep.cmp(&world.teams[a].rep).then(a.cmp(&b)));
+        for (estimate, &team) in ids.iter().enumerate() {
+            let club = &world.teams[team];
+            let table_place = if club.league_idx == 5 {
+                None
+            } else {
+                previous_tables
+                    .and_then(|tables| tables.get(club.league_idx))
+                    .and_then(|table| table.iter().position(|&t| t == team))
+            };
+            candidates.push(crate::european_field::Candidate {
+                team,
+                name: club.name.clone(),
+                association: association.to_owned(),
+                place: table_place.unwrap_or(estimate) + 1,
+                quality: club.strength,
+                completed_table: table_place.is_some(),
+            });
+        }
+    }
+    candidates
+}
 
 fn reset_season(w: &mut World) {
     for t in &mut w.teams {
@@ -13838,8 +13890,9 @@ pub mod web_api {
     /// champion therefore plays 17 matches (via the play-off) or 15
     /// (straight from the top 8).
     struct UclCup {
-        /// The 36 clubs, strongest first.
+        /// The 36 clubs in four contiguous seeding pots of nine.
         field: Vec<usize>,
+        selection: crate::european_field::Field,
         /// [matchday] fixture pairs (home, away) for the whole league phase.
         phase_pairs: Vec<Vec<(usize, usize)>>,
         /// Zero-based weeks for the 8 league-phase matchdays.
@@ -13945,79 +13998,28 @@ pub mod web_api {
         rounds
     }
 
-    /// Model qualification: four finishers per full Big Five league, the eight
-    /// imported outsider clubs (whose qualifiers aren't simulated), then the
-    /// highest-reputation champions of smaller UEFA leagues to fill 36.
-    /// Fifth/sixth Big Five finishers are a fallback if champions are missing.
-    /// At initialization only,
-    /// reputation seeds domestic order because no previous tables exist.
-    /// This is NOT UEFA's full access list or coefficient-pot procedure.
-    fn build_ucl(
+    /// Reference-season field with explicit roster gaps, then domestic-merit
+    /// qualification. Generated national-pool clubs cannot occupy direct slots.
+    fn build_ucl(world: &World, rng: &mut Pcg64Mcg) -> Option<UclCup> {
+        build_ucl_qualified(world, rng, None, &[], &[])
+    }
+
+    fn build_ucl_qualified(
         world: &World,
         rng: &mut Pcg64Mcg,
         previous_tables: Option<&[Vec<usize>]>,
+        holders: &[usize],
+        performance_spots: &[String],
     ) -> Option<UclCup> {
-        use crate::world_model::Confederation;
-        let mut teams = Vec::new();
-        let mut remaining = Vec::new();
-        for (li, ids) in world.league_teams.iter().enumerate() {
-            if world.league_meta.get(li).and_then(|m| m.confed) != Some(Confederation::UEFA) {
-                continue;
-            }
-            if li == 5 {
-                teams.extend(ids.iter().copied());
-                continue;
-            }
-            let mut order = previous_tables
-                .and_then(|tables| tables.get(li))
-                .cloned()
-                .unwrap_or_else(|| {
-                    let mut order = ids.clone();
-                    order.sort_by_key(|&t| (std::cmp::Reverse(world.teams[t].rep), t));
-                    order
-                });
-            order.retain(|t| ids.contains(t));
-            if li < 5 {
-                teams.extend(order.iter().take(4).copied());
-                remaining.extend(
-                    order
-                        .iter()
-                        .enumerate()
-                        .skip(4)
-                        .take(2)
-                        .map(|(place, &team)| (1, place, team)),
-                );
-            } else if let Some(&champion) = order.first() {
-                remaining.push((0, 0, champion));
-            }
-        }
-        remaining.sort_by_key(|&(priority, place, team)| {
-            (
-                priority,
-                place,
-                std::cmp::Reverse(world.teams[team].rep),
-                team,
-            )
-        });
-        for (_, _, team) in remaining {
-            if teams.len() >= UCL_FIELD {
-                break;
-            }
-            if !teams.contains(&team) {
-                teams.push(team);
-            }
-        }
-        teams.sort_by(|&a, &b| {
-            world.teams[b]
-                .rep
-                .partial_cmp(&world.teams[a].rep)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        teams.dedup();
-        if teams.len() < UCL_FIELD {
-            return None;
-        }
-        teams.truncate(UCL_FIELD);
+        let candidates = european_candidates(world, previous_tables);
+        let selection = crate::european_field::select(
+            &candidates,
+            previous_tables.is_none(),
+            holders,
+            performance_spots,
+            rng,
+        )?;
+        let teams: Vec<_> = selection.entries.iter().map(|entry| entry.team).collect();
         let associations: Vec<_> = teams
             .iter()
             .map(|&t| world.teams[t].nation.as_str())
@@ -14040,6 +14042,7 @@ pub mod web_api {
         ];
         Some(UclCup {
             field: teams,
+            selection,
             phase_pairs,
             phase_weeks: vec![4, 7, 10, 13, 16, 19, 22, 25],
             standings: Vec::new(),
@@ -14193,7 +14196,7 @@ pub mod web_api {
                     rounds: make_schedule(teams),
                 })
                 .collect::<Vec<_>>();
-            let ucl = build_ucl(&world, &mut rng, None);
+            let ucl = build_ucl(&world, &mut rng);
             let database_index = db
                 .players()
                 .iter()
@@ -14579,6 +14582,13 @@ pub mod web_api {
                 .iter()
                 .map(|teams| rank(teams, &self.world.teams))
                 .collect();
+            let holders: Vec<_> = self
+                .ucl
+                .as_ref()
+                .and_then(|cup| cup.knockout.last())
+                .map(|round| round.winners.clone())
+                .unwrap_or_default();
+            let performance_spots = self.ucl_performance_spots();
             for table in &tables {
                 if let Some(&champion) = table.first() {
                     self.world.teams[champion].manager.trophies += 1;
@@ -14609,7 +14619,76 @@ pub mod web_api {
                     rounds: make_schedule(teams),
                 })
                 .collect();
-            self.ucl = build_ucl(&self.world, &mut self.rng, Some(&tables));
+            self.ucl = build_ucl_qualified(
+                &self.world,
+                &mut self.rng,
+                Some(&tables),
+                &holders,
+                &performance_spots,
+            );
+        }
+
+        /// Entry-policy estimate only: observed UCL match points per entrant.
+        /// Europa/Conference results and UEFA coefficient bonuses do not exist
+        /// in this web simulation, so this must never be called an official EPS.
+        fn ucl_performance_spots(&self) -> Vec<String> {
+            let mut totals = std::collections::BTreeMap::<String, (u32, u32)>::new();
+            if let Some(cup) = &self.ucl {
+                for &team in &cup.field {
+                    let association =
+                        crate::european_field::association_name(&self.world.teams[team].nation)
+                            .to_owned();
+                    totals.entry(association).or_default().1 += 1;
+                }
+            }
+            for record in self
+                .matches
+                .iter()
+                .filter(|record| record.season == self.year && matches!(record.comp, Comp::Ucl))
+            {
+                let (hg, ag) = (record.outcome.goals_a, record.outcome.goals_b);
+                for (team, points) in [
+                    (
+                        record.home,
+                        if hg > ag {
+                            2
+                        } else if hg == ag {
+                            1
+                        } else {
+                            0
+                        },
+                    ),
+                    (
+                        record.away,
+                        if ag > hg {
+                            2
+                        } else if hg == ag {
+                            1
+                        } else {
+                            0
+                        },
+                    ),
+                ] {
+                    let association =
+                        crate::european_field::association_name(&self.world.teams[team].nation)
+                            .to_owned();
+                    if let Some(total) = totals.get_mut(&association) {
+                        total.0 += points;
+                    }
+                }
+            }
+            let mut ranked: Vec<_> = totals.into_iter().collect();
+            ranked.sort_by(|a, b| {
+                let left = a.1 .0 as u64 * b.1 .1 as u64;
+                let right = b.1 .0 as u64 * a.1 .1 as u64;
+                right.cmp(&left).then(a.0.cmp(&b.0))
+            });
+            ranked
+                .into_iter()
+                .filter(|(_, (points, _))| *points > 0)
+                .take(2)
+                .map(|(association, _)| association)
+                .collect()
         }
 
         /// Snapshot a completed season: every league's champion, final table
@@ -17263,9 +17342,19 @@ pub mod web_api {
                 } else {
                     "Eliminated"
                 };
+                let entry = cup
+                    .selection
+                    .entries
+                    .iter()
+                    .find(|entry| entry.team == team)
+                    .expect("every participant has an entry route");
                 json!({
                     "id": team,
                     "name": w.teams[team].name,
+                    "association": crate::european_field::association_name(&w.teams[team].nation),
+                    "pot": entry.pot,
+                    "qualification_route": entry.route,
+                    "seed_basis": entry.seed_basis,
                     "position": pos + 1,
                     "played": p,
                     "won": won,
@@ -17352,8 +17441,22 @@ pub mod web_api {
             "confederation": "UEFA",
             "week": state.week,
             "format": "36-club league phase (8 matchdays) · top 8 direct to the Round of 16 · 9th-24th two-legged play-off · two-legged knockouts · single-leg final",
-            "qualification": "Simplified model: top four finishers from each Big Five league, imported European outsider clubs, then the highest-reputation smaller-UEFA-league champions to fill 36 (fifth/sixth Big Five finishers only if champions are missing). First-season order uses reputation, not a real qualification snapshot. Full UEFA access-list qualification is not simulated.",
-            "draw_rules": "Eight distinct opponents; no same-association pairing; at most two opponents from another association; four home and four away. UEFA coefficient pots and per-pot balance are not simulated.",
+            "qualification": if cup.selection.reference_season.is_some() {
+                "Dated FotMob 2026/27 entrant identities with UEFA's published seeding pots. Missing rated squads require explicitly marked provisional real-roster substitutes; this is NOT an exact 36-club replay while those gaps remain."
+            } else {
+                "Domestic finishes determine direct entrants under a starting association-access model. The UCL holder also qualifies. Two performance places use simulated UCL match points per entrant, not official all-competition UEFA coefficients. Remaining places use explicitly labelled qualifying-probability and title-holder rebalancing estimates; qualifying matches and complete UEFA access lists are not simulated. Partial-source associations have no domestic table and use a disclosed reputation estimate."
+            },
+            "field_status": if cup.selection.missing_rated_squads.is_empty() { "simulated_qualification" } else { "provisional_roster_coverage" },
+            "reference_season": cup.selection.reference_season,
+            "missing_rated_squads": cup.selection.missing_rated_squads,
+            "field_entries": cup.selection.entries.iter().map(|entry| json!({
+                "id": entry.team, "name": w.teams[entry.team].name,
+                "association": crate::european_field::association_name(&w.teams[entry.team].nation),
+                "pot": entry.pot, "qualification_route": entry.route, "seed_basis": entry.seed_basis,
+            })).collect::<Vec<_>>(),
+            "source": crate::european_field::reference()["source"],
+            "pot_source": crate::european_field::reference()["pot_source"],
+            "draw_rules": "Eight distinct opponents; no same-association pairing; at most two opponents from another association; four home and four away. Two opponents from each of four pots of nine, one home and one away. First-season pots come from UEFA except explicitly marked coverage replacements; later pots use simulated squad quality, not UEFA club coefficients. Matchday home/away sequence restrictions are not simulated.",
             "tiebreak_rules": "Level ties use a strength-weighted model tiebreak. Extra time and penalty kicks are not simulated; this is not an away-goals rule.",
             "groups": groups,
             "knockout": knockout,
@@ -18320,6 +18423,45 @@ pub mod web_api {
         use super::*;
 
         #[test]
+        fn ucl_source_field_reuses_every_available_real_squad() {
+            let state = WebState::new(17);
+            let source: Value =
+                serde_json::from_str(include_str!("../data/benchmarks/ucl-2026-27-field.json"))
+                    .unwrap();
+            let mut missing = Vec::new();
+            for club in source["clubs"].as_array().unwrap() {
+                if club["coverage"] != "rated_database_squad" {
+                    continue;
+                }
+                let name = club["database_name"].as_str().unwrap();
+                if !state.world.teams.iter().any(|team| {
+                    team.name == name
+                        && team
+                            .players
+                            .iter()
+                            .all(|&pi| state.world.pool[pi].db_id.is_some())
+                }) {
+                    missing.push(name);
+                }
+            }
+            assert!(
+                missing.is_empty(),
+                "Available real UCL squads discarded: {missing:?}"
+            );
+            let cup = state.ucl.as_ref().expect("36-club field");
+            for &team in &cup.field {
+                assert!(
+                    state.world.teams[team]
+                        .players
+                        .iter()
+                        .all(|&pi| state.world.pool[pi].db_id.is_some()),
+                    "Procedural squad admitted directly to UCL: {}",
+                    state.world.teams[team].name
+                );
+            }
+        }
+
+        #[test]
         fn ucl_draw_protects_associations_and_balances_venues() {
             let state = WebState::new(17);
             let cup = state.ucl.as_ref().expect("36-club European field");
@@ -18352,6 +18494,28 @@ pub mod web_api {
                     8
                 );
                 assert_eq!(home_games[&team], 4);
+                for pot in 1..=4 {
+                    let members: Vec<_> = cup
+                        .selection
+                        .entries
+                        .iter()
+                        .filter(|entry| entry.pot == pot)
+                        .map(|entry| entry.team)
+                        .collect();
+                    assert_eq!(members.len(), 9);
+                    assert_eq!(
+                        list.iter().filter(|other| members.contains(other)).count(),
+                        2,
+                        "must face two opponents from pot {pot}"
+                    );
+                    let home = cup
+                        .phase_pairs
+                        .iter()
+                        .flatten()
+                        .filter(|&&(h, a)| h == team && members.contains(&a))
+                        .count();
+                    assert_eq!(home, 1, "must host one opponent from pot {pot}");
+                }
                 let mut counts = std::collections::HashMap::new();
                 for &other in list {
                     *counts.entry(&state.world.teams[other].nation).or_insert(0) += 1;
@@ -18372,21 +18536,32 @@ pub mod web_api {
                 .iter()
                 .map(|ids| ids.iter().rev().copied().collect())
                 .collect();
-            let cup = build_ucl(&state.world, &mut Pcg64Mcg::new(42), Some(&tables))
-                .expect("qualified field");
-            for table in tables.iter().take(5) {
+            let cup = build_ucl_qualified(
+                &state.world,
+                &mut Pcg64Mcg::new(42),
+                Some(&tables),
+                &[],
+                &["England".into(), "Spain".into()],
+            )
+            .expect("qualified field");
+            for (li, table) in tables.iter().take(5).enumerate() {
+                let direct = if li == 4 { 3 } else { 4 };
                 assert!(
-                    table.iter().take(4).all(|team| cup.field.contains(team)),
-                    "previous top-four finisher omitted"
+                    table
+                        .iter()
+                        .take(direct)
+                        .all(|team| cup.field.contains(team)),
+                    "previous direct-entry finisher omitted"
                 );
                 assert!(
                     table.iter().skip(6).all(|team| !cup.field.contains(team)),
                     "reputation displaced domestic qualification"
                 );
             }
-            assert!(state.world.league_teams[5]
+            assert!(cup
+                .field
                 .iter()
-                .all(|team| cup.field.contains(team)));
+                .all(|&team| state.world.teams[team].source_roster));
             assert_eq!(cup.field.len(), 36);
         }
 
@@ -18714,6 +18889,10 @@ pub mod web_api {
                 let mut state = WebState::new(seed);
                 for _ in 0..years {
                     let year = state.year;
+                    assert!(
+                        state.ucl.is_some(),
+                        "UCL entry/draw failed: seed {seed}, year {year}"
+                    );
                     let population_start = population_rating_audit(&state.world);
                     let season_profiles: HashMap<usize, Value> = state
                         .world
@@ -18741,6 +18920,49 @@ pub mod web_api {
                         assert!(step < 99, "season stalled for seed {seed}, year {year}");
                     }
                     let archive = state.archives.last().unwrap();
+                    let ucl_detail = &archive["ucl"]["detail"];
+                    assert_eq!(ucl_detail["field_entries"].as_array().unwrap().len(), 36);
+                    assert_eq!(
+                        ucl_detail["table"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .map(|r| r["played"].as_u64().unwrap())
+                            .sum::<u64>(),
+                        288
+                    );
+                    let ucl_matches: Vec<_> = state
+                        .matches
+                        .iter()
+                        .filter(|m| m.season == year && m.comp == Comp::Ucl)
+                        .collect();
+                    assert_eq!(ucl_matches.len(), 189, "complete 36-club UCL format");
+                    let phase: Vec<_> = ucl_matches
+                        .iter()
+                        .filter(|m| m.stage.starts_with("League Phase"))
+                        .collect();
+                    assert_eq!(phase.len(), 144);
+                    assert!(phase
+                        .iter()
+                        .all(|m| crate::european_field::association_name(
+                            &state.world.teams[m.home].nation
+                        ) != crate::european_field::association_name(
+                            &state.world.teams[m.away].nation
+                        )));
+                    let holder = archive["ucl"]["final"]["winner"]["id"].as_u64().unwrap() as usize;
+                    let next = state.ucl.as_ref().expect("next-season UCL field and draw");
+                    assert!(
+                        next.field.contains(&holder),
+                        "title holder omitted at rollover"
+                    );
+                    assert!(
+                        next.selection.reference_season.is_none(),
+                        "reference field frozen across seasons"
+                    );
+                    assert!(next
+                        .field
+                        .iter()
+                        .all(|&team| state.world.teams[team].source_roster));
                     let leagues = archive["leagues"].as_array().unwrap();
                     for league in leagues {
                         let table = league["table"].as_array().unwrap();
@@ -18963,7 +19185,20 @@ pub mod web_api {
                     let market = json!({"year":state.year,"scope":"incoming window after the completed season; one transaction per ledger event",
                         "events":state.world.transfer_events.iter().filter(|e|e.year == state.year).collect::<Vec<_>>(),
                         "clubs":state.world.teams.iter().enumerate().map(|(id,t)|json!({"id":id,"name":t.name,"league_idx":t.league_idx,"net_spend_m":t.net_spend,"budget_m":t.budget})).collect::<Vec<_>>()});
-                    reports.push(json!({"seed":seed,"year":year,"elite":elite,"archive":archive,"micro":micro,"tournaments":tournaments,"market":market,
+                    let ucl_goals: u32 = ucl_matches
+                        .iter()
+                        .map(|m| m.outcome.goals_a as u32 + m.outcome.goals_b as u32)
+                        .sum();
+                    let ucl_xg: f32 = ucl_matches
+                        .iter()
+                        .map(|m| m.outcome.xg_a + m.outcome.xg_b)
+                        .sum();
+                    let ucl_audit = json!({"matches":ucl_matches.len(),"phase_matches":phase.len(),"same_association_phase_matches":0,
+                        "goals":ucl_goals,"xg":ucl_xg,"goals_per_match":ucl_goals as f64 / ucl_matches.len() as f64,
+                        "six_plus_goal_matches":ucl_matches.iter().filter(|m|m.outcome.goals_a as u16 + m.outcome.goals_b as u16 >= 6).count(),
+                        "four_plus_goal_margin_matches":ucl_matches.iter().filter(|m|m.outcome.goals_a.abs_diff(m.outcome.goals_b) >= 4).count(),
+                        "next_field":next.selection.entries.iter().map(|e|json!({"id":e.team,"name":state.world.teams[e.team].name,"pot":e.pot,"route":e.route})).collect::<Vec<_>>()});
+                    reports.push(json!({"seed":seed,"year":year,"elite":elite,"archive":archive,"micro":micro,"tournaments":tournaments,"market":market,"ucl_audit":ucl_audit,
                         "population_start":population_start,"population_next":population_rating_audit(&state.world)}));
                     if let Ok(path) = std::env::var("FM_VALIDATION_OUTPUT") {
                         std::fs::write(path, serde_json::to_vec_pretty(&reports).unwrap()).unwrap();
@@ -19642,6 +19877,7 @@ mod tests {
         revenue_last: i64,
     ) -> Team {
         Team {
+            source_roster: true,
             name: name.to_string(),
             nation: "Testland".to_string(),
             league_idx,

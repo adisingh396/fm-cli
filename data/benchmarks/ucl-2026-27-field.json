@@ -1,0 +1,571 @@
+{
+  "schema": "ucl-source-field-v1",
+  "season": "2026/2027",
+  "retrieved_at": "2026-11-29",
+  "source": "https://www.fotmob.com/api/data/leagues?id=42&season=2026%2F2027&ccode3=INT",
+  "pot_source": "https://www.uefa.com/uefachampionsleague/news/02a8-21717d0c6cb5-03a9a5ff1552-1000--champions-league-league-phase-draw-pots-confirmed/",
+  "scope": "League-phase identities only; not qualifiers, match results or game attributes",
+  "rated_squad_coverage": 34,
+  "clubs": [
+    {
+      "fotmob_id": 6019,
+      "name": "Slovan Bratislava",
+      "database_name": "Slovan Bratislava",
+      "source_profile_count": 0,
+      "synthetic_profile_count": 18,
+      "coverage": "missing_rated_squad",
+      "source_pot": 4,
+      "squad_source": "https://www.fotmob.com/api/data/teams?id=6019&ccode3=INT",
+      "squad_route_status": "available",
+      "observed_squad": [
+        {
+          "id": 1072191,
+          "name": "Aleksandar Popović",
+          "dateOfBirth": "1999-09-27",
+          "cname": "Serbia",
+          "positionIdsDesc": "GK"
+        },
+        {
+          "id": 2481970,
+          "name": "Daniel Gramblička",
+          "dateOfBirth": "2008-12-22",
+          "cname": "Slovakia",
+          "positionIdsDesc": "GK"
+        },
+        {
+          "id": 657935,
+          "name": "Matús Macík",
+          "dateOfBirth": "1993-05-19",
+          "cname": "Slovakia",
+          "positionIdsDesc": "GK"
+        },
+        {
+          "id": 862024,
+          "name": "Dominik Takác",
+          "dateOfBirth": "1999-01-12",
+          "cname": "Slovakia",
+          "positionIdsDesc": "GK"
+        },
+        {
+          "id": 949877,
+          "name": "Samuel Kozlovský",
+          "dateOfBirth": "1999-11-19",
+          "cname": "Slovakia",
+          "positionIdsDesc": "LB,LM"
+        },
+        {
+          "id": 264221,
+          "name": "Kevin Wimmer",
+          "dateOfBirth": "1992-11-15",
+          "cname": "Austria",
+          "positionIdsDesc": "CB"
+        },
+        {
+          "id": 315814,
+          "name": "Kenan Bajrič",
+          "dateOfBirth": "1994-12-20",
+          "cname": "Slovenia",
+          "positionIdsDesc": "CB,CDM"
+        },
+        {
+          "id": 922722,
+          "name": "Svetozar Marković",
+          "dateOfBirth": "2000-03-24",
+          "cname": "Serbia",
+          "positionIdsDesc": "CB"
+        },
+        {
+          "id": 1820841,
+          "name": "Matús Tomásko",
+          "dateOfBirth": "2009-11-30",
+          "cname": "Slovakia",
+          "positionIdsDesc": "LW"
+        },
+        {
+          "id": 888966,
+          "name": "César Blackman",
+          "dateOfBirth": "1998-04-02",
+          "cname": "Panama",
+          "positionIdsDesc": "RB,RWB,RM,LWB"
+        },
+        {
+          "id": 1513367,
+          "name": "Sahmkou Camara",
+          "dateOfBirth": "2003-06-10",
+          "cname": "Guinea",
+          "positionIdsDesc": "CB"
+        },
+        {
+          "id": 1045565,
+          "name": "Sandro Cruz",
+          "dateOfBirth": "2001-05-12",
+          "cname": "Angola",
+          "positionIdsDesc": "LB,LM,LWB"
+        },
+        {
+          "id": 951951,
+          "name": "Peter Pokorný",
+          "dateOfBirth": "2001-08-08",
+          "cname": "Slovakia",
+          "positionIdsDesc": "CDM,CM"
+        },
+        {
+          "id": 1239580,
+          "name": "Rahim Ibrahim",
+          "dateOfBirth": "2001-06-10",
+          "cname": "Ghana",
+          "positionIdsDesc": "CAM,CDM,CM"
+        },
+        {
+          "id": 2093218,
+          "name": "Leo Hofstädter",
+          "dateOfBirth": "2009-10-09",
+          "cname": "Slovakia",
+          "positionIdsDesc": "CAM"
+        },
+        {
+          "id": 1201843,
+          "name": "Artur Gajdoš",
+          "dateOfBirth": "2004-01-20",
+          "cname": "Slovakia",
+          "positionIdsDesc": "CAM,CM"
+        },
+        {
+          "id": 629539,
+          "name": "Jurij Medveděv",
+          "dateOfBirth": "1996-06-18",
+          "cname": "Czechia",
+          "positionIdsDesc": "CDM,CB,RB"
+        },
+        {
+          "id": 949092,
+          "name": "Alen Mustafić",
+          "dateOfBirth": "1999-07-05",
+          "cname": "Bosnia and Herzegovina",
+          "positionIdsDesc": "CAM,CM,RB,CDM,ST"
+        },
+        {
+          "id": 1064715,
+          "name": "Sharani Zuberu",
+          "dateOfBirth": "2000-01-07",
+          "cname": "Togo",
+          "positionIdsDesc": "RM"
+        },
+        {
+          "id": 727101,
+          "name": "Cristian Martínez",
+          "dateOfBirth": "1997-02-06",
+          "cname": "Panama",
+          "positionIdsDesc": "CDM,CAM,CM,RM"
+        },
+        {
+          "id": 630472,
+          "name": "Danylo Ignatenko",
+          "dateOfBirth": "1997-03-13",
+          "cname": "Ukraine",
+          "positionIdsDesc": "CDM,CM"
+        },
+        {
+          "id": 1023982,
+          "name": "Daiki Matsuoka",
+          "dateOfBirth": "2001-06-01",
+          "cname": "Japan",
+          "positionIdsDesc": "CDM,RB,CAM"
+        },
+        {
+          "id": 1178468,
+          "name": "Mykola Kukharevych",
+          "dateOfBirth": "2001-07-01",
+          "cname": "Ukraine",
+          "positionIdsDesc": "ST"
+        },
+        {
+          "id": 1449716,
+          "name": "Nino Marcelli",
+          "dateOfBirth": "2005-05-29",
+          "cname": "Slovakia",
+          "positionIdsDesc": "LW,ST,RW"
+        },
+        {
+          "id": 552700,
+          "name": "Tigran Barseghyan",
+          "dateOfBirth": "1993-09-22",
+          "cname": "Armenia",
+          "positionIdsDesc": "RW,LW"
+        },
+        {
+          "id": 1338948,
+          "name": "Roman Čerepkai",
+          "dateOfBirth": "2002-04-06",
+          "cname": "Slovakia",
+          "positionIdsDesc": "ST,LW"
+        },
+        {
+          "id": 1614857,
+          "name": "Alasana Yirajang",
+          "dateOfBirth": "2004-11-12",
+          "cname": "The Gambia",
+          "positionIdsDesc": "LW,ST"
+        },
+        {
+          "id": 1959190,
+          "name": "Manasse Kianga",
+          "dateOfBirth": "2002-03-18",
+          "cname": "England",
+          "positionIdsDesc": "RW"
+        },
+        {
+          "id": 1206542,
+          "name": "Suleiman Camara",
+          "dateOfBirth": "2001-12-07",
+          "cname": "The Gambia",
+          "positionIdsDesc": "LW,LM,RW"
+        },
+        {
+          "id": 1557209,
+          "name": "Alexej Maroš",
+          "dateOfBirth": "2005-01-03",
+          "cname": "Slovakia",
+          "positionIdsDesc": "RW,LW"
+        },
+        {
+          "id": 1174724,
+          "name": "Adam Griger",
+          "dateOfBirth": "2004-03-16",
+          "cname": "Slovakia",
+          "positionIdsDesc": "ST"
+        },
+        {
+          "id": 338136,
+          "name": "Andraž Šporar",
+          "dateOfBirth": "1994-02-27",
+          "cname": "Slovenia",
+          "positionIdsDesc": "ST"
+        }
+      ]
+    },
+    {
+      "fotmob_id": 7787,
+      "name": "Slavia Prague",
+      "database_name": "Slavia Praha",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 8342,
+      "name": "Club Brugge",
+      "database_name": "Club Brugge",
+      "source_profile_count": 30,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 8402,
+      "name": "Bodø/Glimt",
+      "database_name": "FK Bodø/Glimt",
+      "source_profile_count": 25,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 8456,
+      "name": "Manchester City",
+      "database_name": "Manchester City",
+      "source_profile_count": 30,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 8478,
+      "name": "Viking",
+      "database_name": "Viking FK",
+      "source_profile_count": 30,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 8563,
+      "name": "AEK Athens",
+      "database_name": "AEK Athens",
+      "source_profile_count": 26,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 8588,
+      "name": "Lens",
+      "database_name": "RC Lens",
+      "source_profile_count": 27,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 8603,
+      "name": "Real Betis",
+      "database_name": "Real Betis",
+      "source_profile_count": 27,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 8633,
+      "name": "Real Madrid",
+      "database_name": "Real Madrid",
+      "source_profile_count": 32,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 8634,
+      "name": "Barcelona",
+      "database_name": "FC Barcelona",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 8636,
+      "name": "Inter",
+      "database_name": "Lombardia FC",
+      "source_profile_count": 27,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 8637,
+      "name": "Galatasaray",
+      "database_name": "Galatasaray",
+      "source_profile_count": 26,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 8639,
+      "name": "Lille",
+      "database_name": "LOSC Lille",
+      "source_profile_count": 27,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 8640,
+      "name": "PSV Eindhoven",
+      "database_name": "PSV",
+      "source_profile_count": 30,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 8650,
+      "name": "Liverpool",
+      "database_name": "Liverpool",
+      "source_profile_count": 32,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 8686,
+      "name": "Roma",
+      "database_name": "AS Roma",
+      "source_profile_count": 26,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 8695,
+      "name": "Fenerbahçe",
+      "database_name": "Fenerbahçe",
+      "source_profile_count": 33,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 9728,
+      "name": "Shakhtar Donetsk",
+      "database_name": "Shakhtar Donetsk",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 9768,
+      "name": "Sporting CP",
+      "database_name": "Sporting CP",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 9773,
+      "name": "FC Porto",
+      "database_name": "FC Porto",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 9789,
+      "name": "Borussia Dortmund",
+      "database_name": "Borussia Dortmund",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 9823,
+      "name": "Bayern München",
+      "database_name": "FC Bayern München",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 9825,
+      "name": "Arsenal",
+      "database_name": "Arsenal",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 9847,
+      "name": "Paris Saint-Germain",
+      "database_name": "Paris SG",
+      "source_profile_count": 29,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 9875,
+      "name": "Napoli",
+      "database_name": "SSC Napoli",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 9906,
+      "name": "Atlético Madrid",
+      "database_name": "Atlético de Madrid",
+      "source_profile_count": 31,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 1
+    },
+    {
+      "fotmob_id": 9977,
+      "name": "LASK",
+      "database_name": "LASK",
+      "source_profile_count": 23,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 10171,
+      "name": "Como",
+      "database_name": "Como",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 10205,
+      "name": "Villarreal",
+      "database_name": "Villarreal CF",
+      "source_profile_count": 24,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 10235,
+      "name": "Feyenoord",
+      "database_name": "Feyenoord",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 10252,
+      "name": "Aston Villa",
+      "database_name": "Aston Villa",
+      "source_profile_count": 33,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 10260,
+      "name": "Manchester United",
+      "database_name": "Man Utd",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 2
+    },
+    {
+      "fotmob_id": 10269,
+      "name": "VfB Stuttgart",
+      "database_name": "VfB Stuttgart",
+      "source_profile_count": 34,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 4
+    },
+    {
+      "fotmob_id": 178475,
+      "name": "RB Leipzig",
+      "database_name": "RB Leipzig",
+      "source_profile_count": 32,
+      "synthetic_profile_count": 0,
+      "coverage": "rated_database_squad",
+      "source_pot": 3
+    },
+    {
+      "fotmob_id": 951893,
+      "name": "Sabah FK",
+      "database_name": "Sabah",
+      "source_profile_count": 0,
+      "synthetic_profile_count": 18,
+      "coverage": "missing_rated_squad",
+      "source_pot": 4,
+      "squad_source": "https://www.fotmob.com/api/data/teams?id=951893&ccode3=INT",
+      "squad_route_status": "missing",
+      "observed_squad": []
+    }
+  ],
+  "limitations": [
+    "Database attributes remain the existing FC-style snapshot, not FotMob attributes.",
+    "Sourced roster identities without rated profiles are not fabricated into playable players.",
+    "Missing squad routes remain missing; synthetic database rows do not close a coverage gap."
+  ]
+}
