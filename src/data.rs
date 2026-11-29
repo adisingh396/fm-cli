@@ -22,6 +22,8 @@ pub struct Database {
     players: Vec<Player>,
     clubs: Vec<Club>,
     club_index: HashMap<String, usize>,
+    source_positions: HashMap<PlayerId, String>,
+    estimated_names: std::collections::HashSet<String>,
 }
 
 /// The world runs on a FIFA-style 0-100 attribute scale (elite ~88-95, 99 a
@@ -40,9 +42,11 @@ impl Database {
             .get_or_init(|| {
                 // Single source of truth: the 2026 players database (EA FC-style
                 // dump). Its stats, position, age (from birthdate) and a derived
-                // potential cap are the starting world; nothing else is merged.
+                // potential cap are the starting world. A separate, explicitly
+                // labelled FotMob-identity supplement closes two roster gaps.
                 match Self::from_fc27("data/players.csv") {
-                    Some(db) => {
+                    Some(mut db) => {
+                        db.merge_verified_squads();
                         eprintln!(
                             "  Loaded {} players / {} clubs from the 2026 players database.",
                             db.players.len(),
@@ -59,6 +63,87 @@ impl Database {
                 }
             })
             .clone()
+    }
+
+    /// FotMob supplies the real identities; attribute estimates are a separate,
+    /// user-approved model file. Preserve existing rated profiles on a unique
+    /// full-name/country/age match, rather than cloning or overwriting them.
+    fn merge_verified_squads(&mut self) {
+        let supplemental =
+            Self::from_fc27_content(include_str!("../data/fotmob-squad-estimates.csv"))
+                .expect("validated FotMob engine-estimate CSV");
+        for club in supplemental.clubs {
+            let target = if let Some(i) = self.clubs.iter().position(|c| c.name == club.name) {
+                i
+            } else {
+                let mut c = club.clone();
+                c.id = self.clubs.iter().map(|c| c.id).max().unwrap_or(0) + 1;
+                c.squad.clear();
+                self.clubs.push(c);
+                self.clubs.len() - 1
+            };
+            for source_id in club.squad {
+                let mut incoming = supplemental
+                    .players
+                    .iter()
+                    .find(|p| p.id == source_id)
+                    .unwrap()
+                    .clone();
+                let listed_position = supplemental.source_positions.get(&source_id).cloned();
+                let matches: Vec<_> = self
+                    .players
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, p)| {
+                        p.name == incoming.name
+                            && p.name.chars().count() >= 8
+                            && p.nation == incoming.nation
+                            && p.age.abs_diff(incoming.age) <= 1
+                    })
+                    .map(|(i, _)| i)
+                    .collect();
+                let id = if matches.len() == 1 {
+                    let id = self.players[matches[0]].id;
+                    for c in &mut self.clubs {
+                        c.squad.retain(|p| *p != id);
+                    }
+                    id
+                } else {
+                    incoming.id = self.players.iter().map(|p| p.id).max().unwrap_or(0) + 1;
+                    let id = incoming.id;
+                    self.estimated_names.insert(incoming.name.clone());
+                    self.players.push(incoming);
+                    if let Some(position) = listed_position {
+                        self.source_positions.insert(id, position);
+                    }
+                    id
+                };
+                self.clubs[target].squad.push(id);
+            }
+        }
+        self.clubs.sort_by(|a, b| a.name.cmp(&b.name));
+        self.club_index = self
+            .clubs
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.name.clone(), i))
+            .collect();
+    }
+
+    pub fn fotmob_profile(name: &str) -> Option<&'static serde_json::Value> {
+        if !DB_CACHE.get()?.estimated_names.contains(name) {
+            return None;
+        }
+        static DATA: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            serde_json::from_str(include_str!(
+                "../data/benchmarks/fotmob-squad-estimates.json"
+            ))
+            .unwrap()
+        })["players"]
+            .as_array()?
+            .iter()
+            .find(|p| p["name"].as_str() == Some(name))
     }
 
     /// Normalise an FC-dump league label to the Big-5 names the sim builds its
@@ -179,6 +264,7 @@ impl Database {
         };
 
         let mut players: Vec<Player> = Vec::new();
+        let mut source_positions = HashMap::new();
         // Club squads accumulate by lowercased name → (display name, league,
         // player indices). Reputation is derived afterwards from squad quality.
         let mut squads: HashMap<String, (String, String, Vec<usize>)> = HashMap::new();
@@ -223,6 +309,7 @@ impl Database {
             // as forwards through fc_position.
             let _ = i_alt;
             let pos = fc_position(&get(&fields, Some(i_pos)));
+            let listed_position = get(&fields, Some(i_pos)).trim().to_uppercase();
             let age = Self::age_from_birthdate(&get(&fields, i_birth));
             let nation = get(&fields, i_nat)
                 .split(',')
@@ -327,6 +414,7 @@ impl Database {
 
             let idx = players.len();
             let club_name = get(&fields, Some(i_club));
+            source_positions.insert(player.id, listed_position);
             players.push(player);
 
             if club_name.trim().len() < 2 || club_name.chars().all(|c| c.is_ascii_digit()) {
@@ -397,6 +485,8 @@ impl Database {
             players,
             clubs,
             club_index,
+            source_positions,
+            estimated_names: Default::default(),
         })
     }
 
@@ -483,11 +573,17 @@ impl Database {
             players,
             clubs,
             club_index,
+            source_positions: HashMap::new(),
+            estimated_names: Default::default(),
         }
     }
 
     pub fn players(&self) -> &[Player] {
         &self.players
+    }
+
+    pub fn source_position(&self, id: PlayerId) -> Option<&str> {
+        self.source_positions.get(&id).map(String::as_str)
     }
 
     pub fn clubs(&self) -> &[Club] {
@@ -589,6 +685,22 @@ fn fc_position(pos_str: &str) -> Position {
 #[cfg(test)]
 mod tests {
     use super::{clean_name, Database};
+
+    #[test]
+    fn completion_reference_clubs_have_real_identity_squads() {
+        let db = Database::load();
+        for name in ["Slovan Bratislava", "Sabah"] {
+            let club = db
+                .clubs
+                .iter()
+                .find(|c| c.name == name)
+                .expect("verified reference club missing");
+            assert!(
+                club.squad.len() >= 18,
+                "reference squad remains incomplete: {name}"
+            );
+        }
+    }
 
     #[test]
     fn generated_csv_rows_are_not_imported_as_real_source_players() {

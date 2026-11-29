@@ -37,6 +37,7 @@ const BASE_YEAR: u16 = 2026;
 /// Deliberately strong: the merged datasets compress ability (elite ~27,
 /// mid ~22), so only a steep exponent restores real separation.
 const STRENGTH_EXP: f32 = 1.7;
+const UCL_TEAM_RUN_CREDIT_SCALE: f32 = 0.4;
 
 /// Nations treated as European for the Euros (best-effort by label; anything
 /// not listed simply won't appear in the Euros, only the World Cup).
@@ -745,6 +746,8 @@ struct World {
     /// (competition label — "UCL"/"AFC"/"CONCACAF"/"CONMEBOL", winning team).
     /// The CWC hands out its 4-year-cycle slots to these winners.
     continent_hist: Vec<(String, usize)>,
+    /// Prior completed UCL's observed association performance, not official EPS.
+    european_performance_spots: Vec<String>,
     /// Released players without a club; train alone and can be signed freely.
     free_agents: Vec<usize>,
     /// Long-lived national programmes: each federation's coach, tactical
@@ -1676,6 +1679,9 @@ fn apply_match(o: &matchsim::MatchOutcome, comp: Comp, pool: &mut [WP], p: &Para
             }
         }
         // Detailed lines aggregate across every competition.
+        if comp == Comp::League {
+            pool[i].performance.league.absorb(s);
+        }
         if comp == Comp::Intl {
             pool[i].performance.international.absorb(s);
         } else {
@@ -1772,6 +1778,21 @@ fn play_detailed(
     p: &Params,
     rng: &mut Pcg64Mcg,
 ) -> Option<matchsim::MatchOutcome> {
+    play_detailed_with_rules(home, away, comp, venue, agg, false, teams, pool, p, rng)
+}
+
+fn play_detailed_with_rules(
+    home: usize,
+    away: usize,
+    comp: Comp,
+    venue: Venue,
+    agg: (u8, u8),
+    settling: bool,
+    teams: &mut [Team],
+    pool: &mut [WP],
+    p: &Params,
+    rng: &mut Pcg64Mcg,
+) -> Option<matchsim::MatchOutcome> {
     let hsel = available(teams, home, pool);
     let asel = available(teams, away, pool);
     let hmd = matchday_squad(
@@ -1853,7 +1874,11 @@ fn play_detailed(
     } else {
         1.0
     };
-    let o = matchsim::simulate_in_environment(&side_h, &side_a, venue, agg, rate, rng);
+    let o = if settling {
+        matchsim::simulate_knockout(&side_h, &side_a, venue, agg, rate, rng)
+    } else {
+        matchsim::simulate_in_environment(&side_h, &side_a, venue, agg, rate, rng)
+    };
     // Serve existing bans before applying this fixture's new cards. Doing it
     // afterwards immediately erased a one-match ban earned in this game.
     for &pi in teams[home].players.iter().chain(teams[away].players.iter()) {
@@ -2118,12 +2143,13 @@ fn knockout_tie(
             );
         }
     }
-    let second = play_detailed(
+    let second = play_detailed_with_rules(
         b,
         a,
         comp,
         Venue::HomeA,
         (g1b as u8, g1a as u8),
+        true,
         teams,
         pool,
         p,
@@ -2152,11 +2178,14 @@ fn knockout_tie(
     } else if tb > ta {
         b
     } else {
-        let pa = teams[a].strength / (teams[a].strength + teams[b].strength);
-        if rng.gen::<f32>() < pa {
-            a
-        } else {
+        let kicks = second
+            .as_ref()
+            .and_then(|o| o.shootout.as_ref())
+            .expect("level aggregate needs recorded kicks");
+        if kicks.score_a > kicks.score_b {
             b
+        } else {
+            a
         }
     }
 }
@@ -4681,6 +4710,7 @@ fn build_world(db: &Database, params: Params, rng: &mut Pcg64Mcg) -> World {
         transfer_week: 0,
         nemesis: Vec::new(),
         continent_hist: Vec::new(),
+        european_performance_spots: Vec::new(),
         host_queue: vec![vec![
             "United States".to_string(),
             "Canada".to_string(),
@@ -5206,6 +5236,30 @@ fn friendly_windows(w: &mut World, rng: &mut Pcg64Mcg, rounds: &[u32], mut sink:
 }
 
 fn run_one_season(mut w: &mut World, year: u16, rng: &mut Pcg64Mcg) -> SeasonOutcome {
+    // Freeze access from the PREVIOUS season before resetting its tables.
+    // The reference season uses the verified field, not this year's finishers.
+    let previous_tables: Option<Vec<Vec<usize>>> = (year > BASE_YEAR).then(|| {
+        w.league_teams
+            .iter()
+            .map(|ids| rank(ids, &w.teams))
+            .collect()
+    });
+    let holders: Vec<_> = w
+        .continent_hist
+        .iter()
+        .rev()
+        .find(|(label, _)| label == "UCL")
+        .map(|(_, team)| vec![*team])
+        .unwrap_or_default();
+    let performance_spots = w.european_performance_spots.clone();
+    let prepared_ucl = web_api::build_ucl_qualified(
+        w,
+        rng,
+        previous_tables.as_deref(),
+        &holders,
+        &performance_spots,
+    )
+    .expect("a covered European field must have a legal draw");
     reset_season(w);
 
     // ── Dynasty cycle: the season's emotional starting point ─────────────
@@ -5422,40 +5476,10 @@ fn run_one_season(mut w: &mut World, year: u16, rng: &mut Pcg64Mcg) -> SeasonOut
         }
     }
 
-    // Champions League: top 4 per Big-5 league (20), the 8 outsiders (Porto,
-    // Ajax, Celtic… — the farmers and future powers), plus the 4 strongest
-    // 5th-placed sides. 32 teams, Swiss phase, top 16 to the knockouts.
-    let mut ucl: Vec<usize> = Vec::new();
-    for table in &tables {
-        for &t in table.iter().take(4) {
-            ucl.push(t);
-        }
-    }
-    for ti in 0..w.teams.len() {
-        if w.teams[ti].league_idx == 5 {
-            ucl.push(ti);
-        }
-    }
-    let mut fifths: Vec<usize> = tables.iter().filter_map(|t| t.get(4).copied()).collect();
-    fifths.sort_by(|&a, &b| {
-        w.teams[b]
-            .strength
-            .partial_cmp(&w.teams[a].strength)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    for &t in fifths.iter().take(4) {
-        if !ucl.contains(&t) {
-            ucl.push(t);
-        }
-    }
-    ucl.truncate(32);
-    let ucl_winner_idx = run_cup(&ucl, Comp::Ucl, &mut w.teams, &mut w.pool, &w.params, rng);
+    // Both entry modes now use the same 36-club, 189-match competition runner.
+    let (ucl, ucl_winner_idx) = web_api::run_ucl_batch(w, year, rng, prepared_ucl);
     let ucl_winner = ucl_winner_idx
-        .map(|t| {
-            w.teams[t].ucl_titles += 1;
-            w.teams[t].manager.trophies += 1;
-            w.teams[t].name.clone()
-        })
+        .map(|t| w.teams[t].name.clone())
         .unwrap_or_else(|| "-".to_string());
 
     // Treble = same club wins its league + its domestic cup + the UCL.
@@ -5779,17 +5803,25 @@ fn run_one_season(mut w: &mut World, year: u16, rng: &mut Pcg64Mcg) -> SeasonOut
         .map(|i| {
             let team = &w.teams[w.pool[i].team];
             let lf = league_factor_for(team.league_idx, &w.league_meta);
-            (i, ballon_score(&w.pool[i], team.rep, year, lf))
+            let treble = trebles.iter().any(|club| club == &team.name);
+            (
+                i,
+                ballon_score_with_context(&w.pool[i], team.rep, year, lf, treble),
+            )
         })
         .collect();
     bd.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
     let bwin = bd[0].0;
     w.pool[bwin].ballons += 1;
-    let (_, why_parts) = ballon_breakdown(
+    let winner_treble = trebles
+        .iter()
+        .any(|club| club == &w.teams[w.pool[bwin].team].name);
+    let (_, why_parts) = ballon_breakdown_with_context(
         &w.pool[bwin],
         w.teams[w.pool[bwin].team].rep,
         year,
         league_factor_for(w.teams[w.pool[bwin].team].league_idx, &w.league_meta),
+        winner_treble,
     );
     let ballon_why: Vec<(String, String, f32)> = why_parts
         .into_iter()
@@ -5892,8 +5924,52 @@ struct WorldCupAward {
     scoring_lead_share: f32,
     semi_goals: u16,
     final_goals: u16,
+    /// Model-selected captain proxy, selected from actual starters using an
+    /// inspectable leadership profile. The simulation does not import official
+    /// captain designations, so this is estimated leadership evidence, not
+    /// sourced match-sheet captaincy.
+    captain_apps: u16,
+    captain_minutes: u16,
+    decisive_nights: f32,
+    decisive_evidence: Vec<String>,
     spotlight: f32,
     spotlight_evidence: Vec<String>,
+}
+
+/// A simulated captain proxy is selected from the actual starting XI, not from
+/// a hard-coded name list. Composure and passing make the organiser visible in
+/// possession; stamina, vision and strength reward players who can lead a full
+/// match; maturity and career exposure break otherwise identical ties. This
+/// is not a claim about the real-world armband holder.
+fn captain_profile(p: &WP) -> f32 {
+    p.attrs.composure as f32 * 0.30
+        + p.attrs.passing as f32 * 0.20
+        + p.attrs.stamina as f32 * 0.15
+        + p.attrs.vision as f32 * 0.15
+        + p.attrs.strength as f32 * 0.10
+        + (p.age.saturating_sub(23).min(12) as f32 * 0.45)
+        + (p.career_apps as f32).sqrt().min(12.0) * 0.20
+}
+
+fn match_captain(
+    outcome: &matchsim::MatchOutcome,
+    nation: &Nation,
+    pool: &[WP],
+    side_a: bool,
+) -> Option<usize> {
+    outcome
+        .stats
+        .iter()
+        .filter(|line| line.side_a == side_a && line.started && line.minutes > 0)
+        .filter(|line| nation.players.contains(&line.id))
+        .filter_map(|line| pool.get(line.id).map(|p| (captain_profile(p), line.id)))
+        .max_by(|(score_a, id_a), (score_b, id_b)| {
+            score_a
+                .partial_cmp(score_b)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| id_b.cmp(id_a))
+        })
+        .map(|(_, id)| id)
 }
 
 fn record_world_cup_award(
@@ -5905,6 +5981,8 @@ fn record_world_cup_award(
     pool: &mut [WP],
 ) {
     let quality = |opponent: usize| world_cup_opponent_factor(nations[opponent].strength);
+    let captain_a = match_captain(outcome, &nations[a], pool, true);
+    let captain_b = match_captain(outcome, &nations[b], pool, false);
     for (team, opponent, goals) in [(a, b, outcome.goals_a), (b, a, outcome.goals_b)] {
         for &id in &nations[team].players {
             let evidence = &mut pool[id].world_cup;
@@ -5922,6 +6000,13 @@ fn record_world_cup_award(
         6 => 2.1,
         _ => 1.0,
     };
+    // Use the same verified settling-goal definition as European knockout
+    // nights. A final appearance or an incomplete ticker grants no decider.
+    let decisive = if matches!(stage, 5 | 6) {
+        crate::award_evidence::settling_goal(outcome, (0, 0))
+    } else {
+        None
+    };
     for line in &outcome.stats {
         let Some(player) = pool.get_mut(line.id) else {
             continue;
@@ -5933,7 +6018,34 @@ fn record_world_cup_award(
         evidence.role_influence_sum += role_influence * line.minutes as f32 / 90.0;
         evidence.goals += line.goals as u16;
         evidence.assists += line.assists as u16;
+        let captain = if line.side_a { captain_a } else { captain_b };
+        if captain == Some(line.id) {
+            evidence.captain_apps += 1;
+            evidence.captain_minutes += line.minutes as u16;
+        }
         let opponent = quality(if line.side_a { b } else { a });
+        if let Some(event) = decisive {
+            let involvement = if event.side_a != line.side_a {
+                0.0
+            } else if event.actor == line.id {
+                1.0
+            } else if event.assist == Some(line.id) {
+                0.65
+            } else {
+                0.0
+            };
+            if involvement > 0.0 {
+                let base = if stage == 6 { 110.0 } else { 60.0 };
+                let late = if event.minute >= 80 { 14.0 } else { 0.0 };
+                let points = (base + late) * involvement * opponent;
+                evidence.decisive_nights += points;
+                evidence.decisive_evidence.push(format!(
+                    "World Cup {} winning {} at {} min, {}-{}: ({} round + {} late) × {} involvement × {:.6} opponent = {:.6}",
+                    if stage == 6 { "final" } else { "semi-final" },
+                    if involvement == 1.0 { "goal" } else { "assist" }, event.minute,
+                    outcome.goals_a, outcome.goals_b, base, late, involvement, opponent, points));
+            }
+        }
         evidence.weighted_goals += line.goals as f32 * importance * opponent;
         evidence.weighted_assists += line.assists as f32 * importance * opponent;
         if stage == 5 {
@@ -6006,11 +6118,12 @@ fn world_cup_stage_label(stage: u8) -> &'static str {
 
 /// Ballon d'Or score broken into named components so the report can justify
 /// the award bullet by bullet. Returns (total, components in display order).
-fn ballon_breakdown(
+fn ballon_breakdown_with_context(
     w: &WP,
     club_rep: u8,
     _year: u16,
     league_factor: f32,
+    treble: bool,
 ) -> (f32, Vec<(&'static str, String, f32)>) {
     let mut parts: Vec<(&'static str, String, f32)> = Vec::new();
     let g = w.goals as f32 * 6.0;
@@ -6037,11 +6150,19 @@ fn ballon_breakdown(
         format!("max({:.6} - 6.5, 0) × 62", w.avg_rating()),
         rt,
     ));
-    let lt = if w.league_won { 35.0 } else { 0.0 };
+    // Shared honours credit follows recorded playing time, not squad membership.
+    // Thirty league matches and twelve European matches are explicit model
+    // exposure scales, not sourced journalist voting rules.
+    let league_participation = (w.performance.league.minutes as f32 / 2700.0).min(1.0);
+    let lt = if w.league_won {
+        35.0 * league_participation
+    } else {
+        0.0
+    };
     parts.push((
         "League title",
         if w.league_won {
-            "won".to_string()
+            format!("won: 35 × participation {:.6}; min(recorded league minutes {}/2700,1); model exposure scale, not journalist votes", league_participation, w.performance.league.minutes)
         } else {
             "no".to_string()
         },
@@ -6077,19 +6198,68 @@ fn ballon_breakdown(
         ),
         europe.decisive_nights.min(180.0),
     ));
-    let ur = match w.ucl_result {
+    let ucl_run_award = match w.ucl_result {
         5 => 90.0,
         4 => 35.0,
         3 => 18.0,
         2 => 8.0,
         _ => 0.0,
     };
+    let ur = ucl_run_award * UCL_TEAM_RUN_CREDIT_SCALE;
     let ucl_participation = if europe.apps > 0 {
-        (europe.minutes as f32 / 720.0).min(1.0)
+        (europe.minutes as f32 / 1080.0).min(1.0)
     } else {
-        (w.ucl_apps as f32 / 8.0).min(1.0)
+        (w.ucl_apps as f32 / 12.0).min(1.0)
     };
-    parts.push(("UCL run", format!("{}: {} × participation {:.6} (min(recorded UCL minutes/720,1); legacy fallback apps/8)", run_label(w.ucl_result, "UCL"), ur, ucl_participation), ur * ucl_participation));
+    parts.push(("UCL run", format!("{}: {:.1} base × {:.1} shared-team credit × participation {:.6} (min(recorded UCL minutes {}/1080,1); legacy fallback apps/12); model scales, not journalist votes", run_label(w.ucl_result, "UCL"), ucl_run_award, UCL_TEAM_RUN_CREDIT_SCALE, ucl_participation, europe.minutes), ur * ucl_participation));
+    let wc = &w.world_cup;
+    let treble_credit = if treble {
+        // The domestic cup has no player stat ledger in the batch engine, so
+        // the shared honour is exposure-scaled by the two recorded season
+        // ledgers that do exist. A bench-only treble member cannot receive the
+        // same credit as a player who carried the league and Europe.
+        75.0 * league_participation * ucl_participation
+    } else {
+        0.0
+    };
+    parts.push((
+        "Domestic treble season",
+        if treble {
+            format!("league + domestic cup + UCL: 75 × league participation {:.6} × UCL participation {:.6}; shared honour exposure scale", league_participation, ucl_participation)
+        } else {
+            "no recorded league + domestic cup + UCL sweep".to_string()
+        },
+        treble_credit,
+    ));
+    // A separate three-front story captures the modern Ballon d'Or case the
+    // domestic-cup flag cannot express: league + Champions League with a
+    // finalist/winner World Cup for the same player. It is still exposure
+    // scaled, so squad membership alone cannot manufacture the narrative.
+    let three_front_base = if w.league_won && w.ucl_result == 5 {
+        match wc.stage {
+            7 => 70.0,
+            6 => 58.0,
+            _ => 0.0,
+        }
+    } else {
+        0.0
+    };
+    let three_front_influence = if wc.apps > 0 {
+        world_cup_influence(wc)
+    } else {
+        0.0
+    };
+    let three_front_credit =
+        three_front_base * league_participation * ucl_participation * three_front_influence;
+    parts.push((
+        "Three-front season",
+        if three_front_base > 0.0 {
+            format!("league + UCL winner + {}: {:.1} × league participation {:.6} × UCL participation {:.6} × World Cup influence {:.6}", world_cup_stage_label(wc.stage), three_front_base, league_participation, ucl_participation, three_front_influence)
+        } else {
+            "no recorded league + UCL + World Cup final combination".to_string()
+        },
+        three_front_credit,
+    ));
     let eg = w.el_goals as f32 * 3.0;
     parts.push(("Europa goals", format!("{} × 3", w.el_goals), eg));
     // Every competition's assists count, mirroring the goal weights: without
@@ -6120,7 +6290,6 @@ fn ballon_breakdown(
         &w.performance.international,
         true,
     ));
-    let wc = &w.world_cup;
     // A deep tournament run must not retroactively inflate friendly goals.
     let non_wc_weight = if wc.apps > 0 { 2.0 } else { intl_w };
     let ig = w.intl_goals.saturating_sub(wc.goals) as f32 * non_wc_weight;
@@ -6255,35 +6424,20 @@ fn ballon_breakdown(
         ),
         poss,
     ));
-    // Winning everything in one year is historic — a league + Champions League
-    // double (the treble's spine) is rewarded over and above the parts, so the
-    // heartbeat of a clean-sweep side (a Rodri/Modric year) can take the award.
-    let sweep = if w.league_won && w.ucl_result == 5 {
-        45.0
-    } else {
-        0.0
-    };
-    parts.push((
-        "Clean-sweep season",
-        if sweep > 0.0 {
-            "league + UCL".to_string()
-        } else {
-            "no".to_string()
-        },
-        sweep,
-    ));
+    // The league/UCL double is already represented by its two honours above.
+    // Do not add a third shared grant to every member of the same winning club.
     // Underdog story: carrying a lower-reputation club to a Champions League
     // final or title is the stuff of legend and voters reward it — the
     // counterweight to the big-club media bias below.
     let underdog = if club_rep < 78 && w.ucl_result >= 4 {
-        38.0
+        38.0 * UCL_TEAM_RUN_CREDIT_SCALE * ucl_participation
     } else {
         0.0
     };
     parts.push((
         "Underdog run",
         if underdog > 0.0 {
-            format!("deep UCL run at rep {}", club_rep)
+            format!("deep UCL run at rep {}: 38 × {:.1} shared-team credit × recorded European participation {:.6}; no appearances earns no grant", club_rep, UCL_TEAM_RUN_CREDIT_SCALE, ucl_participation)
         } else {
             "no".to_string()
         },
@@ -6301,19 +6455,73 @@ fn ballon_breakdown(
         media,
     ));
     // A visible judgment about leadership, not a name hash or extra RNG draw.
-    let leadership = if w.league_won && wc.stage == 7 {
+    // Captaincy is recorded from actual starting elevens. The first term is
+    // the general captain effect for a deep tournament run; the second is the
+    // additional story value when that captain leads an underdog nation to the
+    // final or title. The ordinary league-plus-World-Cup title narrative is
+    // retained as a separate, smaller term.
+    let captain_exposure = if wc.team_games > 0 {
+        (wc.captain_minutes as f32 / (wc.team_games as f32 * 90.0)).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    let captain_stage_base = match wc.stage {
+        7 => 28.0,
+        6 => 24.0,
+        5 => 12.0,
+        4 => 5.0,
+        _ => 0.0,
+    };
+    let captain = captain_stage_base * captain_exposure * (0.55 + 0.45 * world_cup_influence(wc));
+    let quality = wc.opponent_quality_sum / wc.team_games.max(1) as f32;
+    let leadership_surprise = ((wc.expected_rank as f32 - 3.0) / 12.0).clamp(0.0, 1.0);
+    let captain_underdog_base = match wc.stage {
+        7 => 100.0,
+        6 => 80.0,
+        5 => 42.0,
+        4 => 18.0,
+        _ => 0.0,
+    };
+    let captain_underdog = captain_underdog_base
+        * leadership_surprise
+        * captain_exposure
+        * (0.55 + 0.45 * world_cup_influence(wc))
+        * quality;
+    let title_leadership = if w.league_won && wc.stage == 7 {
         30.0 * world_cup_influence(wc)
+    } else if w.league_won && wc.stage == 6 {
+        12.0 * world_cup_influence(wc)
     } else {
         0.0
     };
     parts.push((
-        "Journalist: club and country leadership",
+        "Journalist: captaincy",
         format!(
-            "league title + World Cup title: 30 × influence {:.6}; otherwise 0",
-            world_cup_influence(wc)
+            "model-selected captain proxy: {} matches, {} minutes / {} team matches; stage base {:.1} × exposure {:.6} × influence {:.6} + club/title narrative {:.6}; not an official captain record",
+            wc.captain_apps,
+            wc.captain_minutes,
+            wc.team_games,
+            captain_stage_base,
+            captain_exposure,
+            world_cup_influence(wc),
+            title_leadership
         ),
-        leadership,
+        captain + title_leadership,
     ));
+    parts.push((
+        "Journalist: underdog captain leadership",
+        format!(
+            "clamp((expected nation rank {}−3)/12,0,1) = {:.6} leadership surprise × {:.6} captain exposure × {:.6} mean opponent × {:.6} influence × {:.1} stage base; captaincy synergy is incremental to team underdog impact",
+            wc.expected_rank,
+            leadership_surprise,
+            captain_exposure,
+            quality,
+            world_cup_influence(wc),
+            captain_underdog_base
+        ),
+        captain_underdog,
+    ));
+    let leadership = captain + title_leadership + captain_underdog;
     // Top-5-league bias: Ballon voters only watch the big leagues week in,
     // week out, so a player in a top-5 league gets full credit while a star in
     // an outsider league is judged at a discount. The multiplier is merciless
@@ -6324,15 +6532,25 @@ fn ballon_breakdown(
     if (league_factor - 1.0).abs() > 0.01 {
         // A national-team achievement has the same value regardless of the
         // player's club league. Only club-season components receive this bias.
-        let bias = (league_factor - 1.0) * (base - international_total - leadership);
+        let bias =
+            (league_factor - 1.0) * (base - international_total - leadership - three_front_credit);
         parts.push((
             "League prestige bias",
-            format!("(league factor {:.6} − 1) × club subtotal {:.6}; national-team and cross-title leadership excluded", league_factor, base - international_total - leadership),
+            format!("(league factor {:.6} − 1) × club subtotal {:.6}; national-team and cross-title leadership excluded", league_factor, base - international_total - leadership - three_front_credit),
             bias,
         ));
     }
     let total: f32 = parts.iter().map(|(_, _, s)| s).sum();
     (total, parts)
+}
+
+fn ballon_breakdown(
+    w: &WP,
+    club_rep: u8,
+    year: u16,
+    league_factor: f32,
+) -> (f32, Vec<(&'static str, String, f32)>) {
+    ballon_breakdown_with_context(w, club_rep, year, league_factor, false)
 }
 
 fn journalist_assessment(w: &WP) -> (f32, String) {
@@ -6342,8 +6560,8 @@ fn journalist_assessment(w: &WP) -> (f32, String) {
     } else {
         0.0
     };
-    ((e.spotlight + consecutive).min(85.0), format!("min(85, spotlight {:.6} + consecutive winning SF/final braces bonus {}); base = 8×G + 6×A + 8×role influence + DEF/GK clean-sheet contribution; {}; {} SF goals, {} final goals",
-        e.spotlight, consecutive, e.spotlight_evidence.join("; "), e.semi_goals, e.final_goals))
+    ((e.spotlight + e.decisive_nights + consecutive).min(180.0), format!("min(180, spotlight {:.6} + verified decisive nights {:.6} + consecutive winning SF/final braces bonus {}); spotlight base = 8×G + 6×A + 8×role influence + DEF/GK clean-sheet contribution; {}; {}; {} SF goals, {} final goals",
+        e.spotlight, e.decisive_nights, consecutive, e.spotlight_evidence.join("; "), e.decisive_evidence.join("; "), e.semi_goals, e.final_goals))
 }
 
 fn run_label(result: u8, comp: &str) -> String {
@@ -6376,6 +6594,16 @@ fn league_factor_for(league_idx: usize, meta: &[LeagueMeta]) -> f32 {
 
 fn ballon_score(w: &WP, club_rep: u8, year: u16, league_factor: f32) -> f32 {
     ballon_breakdown(w, club_rep, year, league_factor).0
+}
+
+fn ballon_score_with_context(
+    w: &WP,
+    club_rep: u8,
+    year: u16,
+    league_factor: f32,
+    treble: bool,
+) -> f32 {
+    ballon_breakdown_with_context(w, club_rep, year, league_factor, treble).0
 }
 
 /// End-of-season reputation drift + manager merry-go-round. Keeps the world
@@ -10044,7 +10272,7 @@ fn run_cup(
             let (ta, tb) = matchsim::threat_ratio(&side_a, &side_b);
             side_a.threat = ta;
             side_b.threat = tb;
-            let o = matchsim::simulate(&side_a, &side_b, Venue::Neutral, (0, 0), rng);
+            let o = matchsim::simulate_knockout(&side_a, &side_b, Venue::Neutral, (0, 0), 1.0, rng);
             apply_match(&o, comp, pool, p);
             if comp == Comp::Ucl {
                 record_european_performance(
@@ -10058,16 +10286,11 @@ fn run_cup(
                 );
             }
             if o.goals_a == o.goals_b {
-                // Level after 90': stronger shootout nerve (keeper + composure)
-                // edges it — still the players, not a coin flip.
-                let nerve = |xi: &[MatchPlayer]| -> f32 {
-                    xi.iter()
-                        .map(|mp| {
-                            mp.attrs.goalkeeping as f32 * 0.3 + mp.attrs.composure as f32 * 0.7
-                        })
-                        .sum::<f32>()
-                };
-                if rng.gen::<f32>() < nerve(&axi) / (nerve(&axi) + nerve(&bxi)).max(1.0) {
+                let s = o
+                    .shootout
+                    .as_ref()
+                    .expect("cup final requires recorded kicks");
+                if s.score_a > s.score_b {
                     a
                 } else {
                     b
@@ -11346,7 +11569,9 @@ fn run_world_cup_2026(
             let (a, b) = (round[i], round[i + 1]);
             let ca = host_crowd(&nations[a], hosts);
             let cb = host_crowd(&nations[b], hosts);
-            let (ga, gb, wstats, outcome) = play_nation_crowd(a, b, nations, pool, p, rng, ca, cb);
+            let (ga, gb, wstats, outcome) =
+                play_nation_crowd_rules(a, b, nations, pool, p, rng, ca, cb, true);
+            let shootout_a_won = outcome.shootout.as_ref().map(|s| s.score_a > s.score_b);
             let award_stage = match round_label {
                 "R32" => 2,
                 "R16" => 3,
@@ -11405,18 +11630,7 @@ fn run_world_cup_2026(
                 // ties forever (6-for-6 across half a century in testing);
                 // the pitch's eleven should settle it, exactly like the
                 // Euros path.
-                let axi = nation_xi(&nations[a].players, pool);
-                let bxi = nation_xi(&nations[b].players, pool);
-                let nerve = |xi: &[MatchPlayer]| -> f32 {
-                    xi.iter()
-                        .map(|mp| {
-                            mp.attrs.goalkeeping as f32 * 0.3 + mp.attrs.composure as f32 * 0.7
-                        })
-                        .sum::<f32>()
-                };
-                let (na, nb) = (nerve(&axi), nerve(&bxi));
-                let pa = na / (na + nb).max(1.0);
-                if rng.gen::<f32>() < pa {
+                if shootout_a_won.expect("World Cup knockout needs recorded kicks") {
                     (a, b)
                 } else {
                     (b, a)
@@ -11479,7 +11693,15 @@ fn run_world_cup_2026(
         let ca = host_crowd(&nations[third], hosts);
         let cb = host_crowd(&nations[fourth], hosts);
         let (g1, g2, wstats, outcome) =
-            play_nation_crowd(third, fourth, nations, pool, p, rng, ca, cb);
+            play_nation_crowd_rules(third, fourth, nations, pool, p, rng, ca, cb, true);
+        let third_won = g1 > g2
+            || (g1 == g2
+                && outcome
+                    .shootout
+                    .as_ref()
+                    .expect("bronze match needs recorded kicks")
+                    .score_a
+                    > outcome.shootout.as_ref().unwrap().score_b);
         // Bronze-match involvement remains a semi-final campaign, not a final.
         record_world_cup_award(&outcome, nations, third, fourth, 5, pool);
         if let Some(f) = sink.as_mut() {
@@ -11514,14 +11736,14 @@ fn run_world_cup_2026(
             nations[third].name, g1, g2, nations[fourth].name
         ));
         for &pi in &nations[third].players {
-            if g1 >= g2 {
+            if third_won {
                 pool[pi].intl_result = pool[pi].intl_result.max(3);
             } else {
                 pool[pi].intl_result = pool[pi].intl_result.max(2);
             }
         }
         for &pi in &nations[fourth].players {
-            if g2 >= g1 {
+            if !third_won {
                 pool[pi].intl_result = pool[pi].intl_result.max(3);
             } else {
                 pool[pi].intl_result = pool[pi].intl_result.max(2);
@@ -11670,6 +11892,20 @@ fn play_nation_crowd(
     crowd_a: f32,
     crowd_b: f32,
 ) -> (u32, u32, Vec<matchsim::MatchStats>, matchsim::MatchOutcome) {
+    play_nation_crowd_rules(a, b, nations, pool, p, rng, crowd_a, crowd_b, false)
+}
+
+fn play_nation_crowd_rules(
+    a: usize,
+    b: usize,
+    nations: &[Nation],
+    pool: &mut [WP],
+    p: &Params,
+    rng: &mut Pcg64Mcg,
+    crowd_a: f32,
+    crowd_b: f32,
+    settling: bool,
+) -> (u32, u32, Vec<matchsim::MatchStats>, matchsim::MatchOutcome) {
     // These fixtures are simulated back-to-back by the tournament runner,
     // without the club calendar's weekly recovery. Allow roughly half a
     // week's recovery between games rather than taking +match fatigue all
@@ -11725,7 +11961,11 @@ fn play_nation_crowd(
     // the day without touching their underlying class.
     side_a.threat = ta.powf(sharp) * crowd_a * nations[a].edge * chem(a);
     side_b.threat = tb.powf(sharp) * crowd_b * nations[b].edge * chem(b);
-    let o = matchsim::simulate(&side_a, &side_b, Venue::Neutral, (0, 0), rng);
+    let o = if settling {
+        matchsim::simulate_knockout(&side_a, &side_b, Venue::Neutral, (0, 0), 1.0, rng)
+    } else {
+        matchsim::simulate(&side_a, &side_b, Venue::Neutral, (0, 0), rng)
+    };
     let stats = o.stats.clone();
     apply_match(&o, Comp::Intl, pool, p);
     (o.goals_a as u32, o.goals_b as u32, stats, o)
@@ -11851,7 +12091,9 @@ fn run_international(
         }
         while i + 1 < round.len() {
             let (a, b) = (round[i], round[i + 1]);
-            let (ga, gb, _, outcome) = play_nation(a, b, nations, pool, p, rng);
+            let (ga, gb, _, outcome) =
+                play_nation_crowd_rules(a, b, nations, pool, p, rng, 1.0, 1.0, true);
+            let shootout_a_won = outcome.shootout.as_ref().map(|s| s.score_a > s.score_b);
             let stage_label = match round.len() {
                 2 => "Final",
                 4 => "Semi-final",
@@ -11875,8 +12117,7 @@ fn run_international(
             } else if gb > ga {
                 b
             } else {
-                let pa = nations[a].strength / (nations[a].strength + nations[b].strength);
-                if rng.gen::<f32>() < pa {
+                if shootout_a_won.expect("international knockout needs recorded kicks") {
                     a
                 } else {
                     b
@@ -12365,7 +12606,11 @@ pub fn simulate_full_season(db: &Database, seed: u64) -> SeasonReport {
         .map(|i| {
             let team = &w.teams[w.pool[i].team];
             let lf = league_factor_for(team.league_idx, &w.league_meta);
-            (i, ballon_score(&w.pool[i], team.rep, BASE_YEAR, lf))
+            let treble = out.trebles.iter().any(|club| club == &team.name);
+            (
+                i,
+                ballon_score_with_context(&w.pool[i], team.rep, BASE_YEAR, lf, treble),
+            )
         })
         .collect();
     bd.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
@@ -12379,11 +12624,13 @@ pub fn simulate_full_season(db: &Database, seed: u64) -> SeasonReport {
             ));
             lines.push(String::new());
             lines.push("Why he won it:".to_string());
-            let (_, parts) = ballon_breakdown(
+            let treble = out.trebles.iter().any(|club| club == &w.teams[p.team].name);
+            let (_, parts) = ballon_breakdown_with_context(
                 p,
                 w.teams[p.team].rep,
                 BASE_YEAR,
                 league_factor_for(w.teams[p.team].league_idx, &w.league_meta),
+                treble,
             );
             for (label, detail, pts) in parts {
                 if pts.abs() > 0.001 {
@@ -13848,14 +14095,15 @@ pub mod web_api {
     /// Places 9-24 contest a two-legged knockout play-off.
     const UCL_PLAYOFF: usize = 16;
 
-    /// One knockout tie's result: first leg, optional second leg, and the
-    /// aggregate winner (decided on aggregate, then a strength-weighted model
-    /// tiebreak when level; no extra-time or penalty-kick ledger exists).
+    /// Leg scores include extra-time goals where necessary. Shootout scores
+    /// are separate from the aggregate and follow the first-leg orientation.
     #[derive(Clone, Copy)]
     struct TieResult {
         leg1: (u8, u8),
         leg2: Option<(u8, u8)>,
         winner: usize,
+        extra_time: bool,
+        shootout: Option<(u16, u16)>,
     }
 
     struct KnockoutRound {
@@ -13889,7 +14137,7 @@ pub mod web_api {
     /// Round of 16 / quarter-final / semi-final and a single-leg final. A
     /// champion therefore plays 17 matches (via the play-off) or 15
     /// (straight from the top 8).
-    struct UclCup {
+    pub(super) struct UclCup {
         /// The 36 clubs in four contiguous seeding pots of nine.
         field: Vec<usize>,
         selection: crate::european_field::Field,
@@ -13962,6 +14210,10 @@ pub mod web_api {
         /// world has no European clubs.
         ucl: Option<UclCup>,
         matches: Vec<WebMatchRecord>,
+        /// Append-only appearance index, extended lazily once per new ledger
+        /// suffix. History pages never rescan every report for every player.
+        player_match_index: HashMap<usize, Vec<usize>>,
+        player_match_indexed: usize,
         /// Rolling log of AI-vs-AI transfer-window lines, newest season's
         /// window last: (season year the window precedes, headline line).
         /// Capped so long sessions cannot grow it unbounded.
@@ -14004,7 +14256,7 @@ pub mod web_api {
         build_ucl_qualified(world, rng, None, &[], &[])
     }
 
-    fn build_ucl_qualified(
+    pub(super) fn build_ucl_qualified(
         world: &World,
         rng: &mut Pcg64Mcg,
         previous_tables: Option<&[Vec<usize>]>,
@@ -14057,9 +14309,17 @@ pub mod web_api {
         state: &WebState,
         field: &[usize],
     ) -> Vec<(usize, u16, u16, u16, u16, u16, u16, u16)> {
+        league_phase_rows_from(&state.matches, state.year, field)
+    }
+
+    fn league_phase_rows_from(
+        matches: &[WebMatchRecord],
+        year: u16,
+        field: &[usize],
+    ) -> Vec<(usize, u16, u16, u16, u16, u16, u16, u16)> {
         let mut rows: Vec<(usize, u16, u16, u16, u16, u16, u16, u16)> =
             field.iter().map(|&t| (t, 0, 0, 0, 0, 0, 0, 0)).collect();
-        for m in state.matches.iter().filter(|m| m.season == state.year) {
+        for m in matches.iter().filter(|m| m.season == year) {
             if m.comp != Comp::Ucl || !m.stage.starts_with("League Phase") {
                 continue;
             }
@@ -14091,35 +14351,10 @@ pub mod web_api {
         rows
     }
 
-    /// Winner of a single-leg cup tie, with a strength-weighted model tiebreak
-    /// when the score is level.
-    fn cup_winner(
-        home: usize,
-        away: usize,
-        gh: u8,
-        ga: u8,
-        teams: &[Team],
-        rng: &mut Pcg64Mcg,
-    ) -> usize {
-        if gh > ga {
-            return home;
-        }
-        if ga > gh {
-            return away;
-        }
-        let sa = teams[home].strength;
-        let sb = teams[away].strength;
-        if rng.gen::<f32>() < sa / (sa + sb) {
-            home
-        } else {
-            away
-        }
-    }
-
     /// Play one two-legged tie inside the interactive cup: leg one at a's
     /// ground, leg two at b's with the aggregate on the line, both legs
     /// recorded as separate matches (stage tagged with the leg). Aggregate
-    /// winner; level ties use a strength-weighted model tiebreak, not a shootout.
+    /// winner; level aggregates continue through extra time, then a shootout.
     #[allow(clippy::too_many_arguments)]
     fn play_tie(
         world: &mut World,
@@ -14166,18 +14401,24 @@ pub mod web_api {
         } else if tb > ta {
             b
         } else {
-            let sa = world.teams[a].strength;
-            let sb = world.teams[b].strength;
-            if rng.gen::<f32>() < sa / (sa + sb) {
-                a
-            } else {
+            let kicks = matches.last()?.outcome.shootout.as_ref()?;
+            if kicks.score_a > kicks.score_b {
                 b
+            } else {
+                a
             }
         };
         Some(TieResult {
             leg1: (g1a, g1b),
             leg2: Some((g2a, g2b)),
             winner,
+            extra_time: matches.last()?.outcome.regulation_score.is_some(),
+            shootout: matches
+                .last()?
+                .outcome
+                .shootout
+                .as_ref()
+                .map(|s| (s.score_b, s.score_a)),
         })
     }
 
@@ -14240,6 +14481,8 @@ pub mod web_api {
                 schedules,
                 ucl,
                 matches: Vec::new(),
+                player_match_index: HashMap::new(),
+                player_match_indexed: 0,
                 transfer_log: Vec::new(),
                 seed,
                 began: std::time::SystemTime::now()
@@ -14632,63 +14875,10 @@ pub mod web_api {
         /// Europa/Conference results and UEFA coefficient bonuses do not exist
         /// in this web simulation, so this must never be called an official EPS.
         fn ucl_performance_spots(&self) -> Vec<String> {
-            let mut totals = std::collections::BTreeMap::<String, (u32, u32)>::new();
-            if let Some(cup) = &self.ucl {
-                for &team in &cup.field {
-                    let association =
-                        crate::european_field::association_name(&self.world.teams[team].nation)
-                            .to_owned();
-                    totals.entry(association).or_default().1 += 1;
-                }
-            }
-            for record in self
-                .matches
-                .iter()
-                .filter(|record| record.season == self.year && matches!(record.comp, Comp::Ucl))
-            {
-                let (hg, ag) = (record.outcome.goals_a, record.outcome.goals_b);
-                for (team, points) in [
-                    (
-                        record.home,
-                        if hg > ag {
-                            2
-                        } else if hg == ag {
-                            1
-                        } else {
-                            0
-                        },
-                    ),
-                    (
-                        record.away,
-                        if ag > hg {
-                            2
-                        } else if hg == ag {
-                            1
-                        } else {
-                            0
-                        },
-                    ),
-                ] {
-                    let association =
-                        crate::european_field::association_name(&self.world.teams[team].nation)
-                            .to_owned();
-                    if let Some(total) = totals.get_mut(&association) {
-                        total.0 += points;
-                    }
-                }
-            }
-            let mut ranked: Vec<_> = totals.into_iter().collect();
-            ranked.sort_by(|a, b| {
-                let left = a.1 .0 as u64 * b.1 .1 as u64;
-                let right = b.1 .0 as u64 * a.1 .1 as u64;
-                right.cmp(&left).then(a.0.cmp(&b.0))
-            });
-            ranked
-                .into_iter()
-                .filter(|(_, (points, _))| *points > 0)
-                .take(2)
-                .map(|(association, _)| association)
-                .collect()
+            self.ucl
+                .as_ref()
+                .map(|cup| ucl_performance_from(&self.world, &cup.field, &self.matches, self.year))
+                .unwrap_or_default()
         }
 
         /// Snapshot a completed season: every league's champion, final table
@@ -14845,8 +15035,13 @@ pub mod web_api {
                         "stage": world_cup_stage_label(w.pool[i].world_cup.stage),
                         "scoring_lead_share": w.pool[i].world_cup.scoring_lead_share,
                         "expected_nation_rank": w.pool[i].world_cup.expected_rank,
+                        "captain_selection": "estimated leadership proxy from starting-lineup attributes; not sourced captaincy",
+                        "captain_apps": w.pool[i].world_cup.captain_apps,
+                        "captain_minutes": w.pool[i].world_cup.captain_minutes,
                         "semi_final_goals": w.pool[i].world_cup.semi_goals,
                         "final_goals": w.pool[i].world_cup.final_goals,
+                        "decisive_nights": w.pool[i].world_cup.decisive_nights,
+                        "decisive_evidence": w.pool[i].world_cup.decisive_evidence,
                     },
                     "breakdown": parts.into_iter().map(|(label, detail, pts)| json!({
                         "label": label, "detail": detail, "points": pts,
@@ -14913,7 +15108,7 @@ pub mod web_api {
                 })).collect::<Vec<_>>()},
                 "international": intl,
                 "awards": {
-                    "model": "role-and-decisive-evidence-v3",
+                    "model": "role-and-decisive-evidence-v9",
                     "points_scope": "simulation assessment points, not real journalist ballot points",
                     "ballon_dor": top30,
                     "best_xi": best_xi,
@@ -14927,6 +15122,33 @@ pub mod web_api {
         /// semi-finals are two-legged ties played in one week, and the final
         /// is a single leg. Results are stored alongside league matches so
         /// the same match list, player pages and team pages show them.
+        fn simulate_ucl_week(&mut self) -> usize {
+            let mut runner = CupRunner {
+                world: &mut self.world,
+                rng: &mut self.rng,
+                matches: &mut self.matches,
+                ucl: self.ucl.take(),
+                week: self.week,
+                year: self.year,
+            };
+            let played = runner.simulate_ucl_week();
+            self.ucl = runner.ucl;
+            played
+        }
+    }
+
+    /// One competition runner, shared by the interactive calendar and batch
+    /// seasons. The batch path must not silently revert to a 32-club tournament.
+    struct CupRunner<'a> {
+        world: &'a mut World,
+        rng: &'a mut Pcg64Mcg,
+        matches: &'a mut Vec<WebMatchRecord>,
+        ucl: Option<UclCup>,
+        week: u32,
+        year: u16,
+    }
+
+    impl CupRunner<'_> {
         fn simulate_ucl_week(&mut self) -> usize {
             let Some(mut cup) = self.ucl.take() else {
                 return 0;
@@ -14961,7 +15183,7 @@ pub mod web_api {
                 }
                 // After the final matchday, freeze the league-phase table.
                 if md + 1 == cup.phase_weeks.len() {
-                    cup.standings = league_phase_rows(self, &cup.field)
+                    cup.standings = league_phase_rows_from(self.matches, self.year, &cup.field)
                         .into_iter()
                         .map(|r| r.0)
                         .collect();
@@ -14977,7 +15199,7 @@ pub mod web_api {
                         // Knockout play-off: places 9-24, seeded so the best
                         // runners-up meet the weakest survivors (9v24, 10v23…).
                         let standings = if cup.standings.is_empty() {
-                            league_phase_rows(self, &cup.field)
+                            league_phase_rows_from(self.matches, self.year, &cup.field)
                                 .into_iter()
                                 .map(|r| r.0)
                                 .collect::<Vec<_>>()
@@ -14994,20 +15216,18 @@ pub mod web_api {
                         for i in 0..playoff / 2 {
                             let hi = standings[direct + i];
                             let lo = standings[direct + playoff - 1 - i];
-                            ties.push((hi, lo));
+                            ties.push((lo, hi));
                         }
                         cup.knockout[ki].ties = ties;
                     } else if ki == 1 {
                         // Round of 16: the top 8 are seeded against the
-                        // play-off winners (best seed at home in the second
-                        // leg is approximated by playing the tie from the
-                        // seed's ground first).
+                        // play-off winners. The higher seed hosts leg two.
                         let standings = cup.standings.clone();
                         let prev = cup.knockout[ki - 1].winners.clone();
                         let direct = UCL_DIRECT.min(standings.len());
                         let mut ties = Vec::new();
                         for i in 0..direct.min(prev.len()) {
-                            ties.push((standings[direct - 1 - i], prev[i]));
+                            ties.push((prev[i], standings[direct - 1 - i]));
                         }
                         cup.knockout[ki].ties = ties;
                     } else {
@@ -15048,13 +15268,26 @@ pub mod web_api {
                             Comp::Ucl,
                             (0, 0),
                         ) {
-                            let winner =
-                                cup_winner(home, away, gh, ga, &self.world.teams, &mut self.rng);
+                            let o = &self.matches.last().unwrap().outcome;
+                            let winner = if gh > ga {
+                                home
+                            } else if ga > gh {
+                                away
+                            } else {
+                                let s = o.shootout.as_ref().expect("final needs recorded kicks");
+                                if s.score_a > s.score_b {
+                                    home
+                                } else {
+                                    away
+                                }
+                            };
                             winners.push(winner);
                             results.push(Some(TieResult {
                                 leg1: (gh, ga),
                                 leg2: None,
                                 winner,
+                                extra_time: o.regulation_score.is_some(),
+                                shootout: o.shootout.as_ref().map(|s| (s.score_a, s.score_b)),
                             }));
                             played += 1;
                         }
@@ -15079,6 +15312,8 @@ pub mod web_api {
                     // final, which is code 4.
                     if let (Some(&wn), Some(&(h, a))) = (winners.first(), final_tie.as_ref()) {
                         set_cup_result(&mut self.world, wn, 5);
+                        self.world.teams[wn].ucl_titles += 1;
+                        self.world.teams[wn].manager.trophies += 1;
                         let loser = if wn == h { a } else { h };
                         set_cup_result(&mut self.world, loser, 4);
                     }
@@ -15093,10 +15328,105 @@ pub mod web_api {
                 cup.knockout[ki].winners = winners;
                 cup.knockout[ki].results = results;
                 cup.knockout[ki].done = true;
+                if is_final {
+                    self.world.european_performance_spots =
+                        ucl_performance_from(self.world, &cup.field, self.matches, self.year);
+                }
             }
             self.ucl = Some(cup);
             played
         }
+    }
+
+    /// UCL-only simulation evidence. Never labelled official all-competition EPS.
+    fn ucl_performance_from(
+        world: &World,
+        field: &[usize],
+        matches: &[WebMatchRecord],
+        year: u16,
+    ) -> Vec<String> {
+        let mut totals = std::collections::BTreeMap::<String, (u32, u32)>::new();
+        for &team in field {
+            totals
+                .entry(crate::european_field::association_name(&world.teams[team].nation).into())
+                .or_default()
+                .1 += 1;
+        }
+        for m in matches
+            .iter()
+            .filter(|m| m.season == year && m.comp == Comp::Ucl)
+        {
+            for (t, gf, ga) in [
+                (m.home, m.outcome.goals_a, m.outcome.goals_b),
+                (m.away, m.outcome.goals_b, m.outcome.goals_a),
+            ] {
+                if let Some(total) = totals.get_mut(crate::european_field::association_name(
+                    &world.teams[t].nation,
+                )) {
+                    total.0 += if gf > ga {
+                        2
+                    } else if gf == ga {
+                        1
+                    } else {
+                        0
+                    };
+                }
+            }
+        }
+        let mut ranked: Vec<_> = totals.into_iter().collect();
+        ranked.sort_by(|a, b| {
+            (b.1 .0 as u64 * a.1 .1 as u64)
+                .cmp(&(a.1 .0 as u64 * b.1 .1 as u64))
+                .then(a.0.cmp(&b.0))
+        });
+        ranked
+            .into_iter()
+            .filter(|(_, v)| v.0 > 0)
+            .take(2)
+            .map(|(name, _)| name)
+            .collect()
+    }
+
+    pub(super) fn run_ucl_batch(
+        world: &mut World,
+        year: u16,
+        rng: &mut Pcg64Mcg,
+        cup: UclCup,
+    ) -> (Vec<usize>, Option<usize>) {
+        let field = cup.field.clone();
+        let mut matches = Vec::new();
+        let mut runner = CupRunner {
+            world,
+            rng,
+            matches: &mut matches,
+            ucl: Some(cup),
+            week: 0,
+            year,
+        };
+        for week in 0..=45 {
+            runner.week = week;
+            if runner.simulate_ucl_week() > 0 {
+                let recovery = runner.world.params.fatigue_rest.round() as u8;
+                for &team in &field {
+                    for &pi in &runner.world.teams[team].players {
+                        runner.world.pool[pi].fatigue =
+                            runner.world.pool[pi].fatigue.saturating_sub(recovery);
+                    }
+                }
+            }
+        }
+        assert_eq!(
+            runner.matches.len(),
+            189,
+            "batch UCL must preserve the full league phase and play-off path"
+        );
+        let winner = runner
+            .ucl
+            .as_ref()
+            .and_then(|c| c.knockout.last())
+            .and_then(|r| r.winners.first())
+            .copied();
+        (field, winner)
     }
 
     /// Record the furthest Champions League stage reached by every player in
@@ -15131,12 +15461,18 @@ pub mod web_api {
         comp: Comp,
         agg: (u8, u8),
     ) -> Option<(u8, u8)> {
-        let outcome = play_detailed(
+        let settling = stage == "Final" || stage.ends_with("2nd leg");
+        let outcome = play_detailed_with_rules(
             home,
             away,
             comp,
-            Venue::HomeA,
+            if stage == "Final" {
+                Venue::Neutral
+            } else {
+                Venue::HomeA
+            },
             agg,
+            settling,
             &mut world.teams,
             &mut world.pool,
             &world.params,
@@ -15240,6 +15576,117 @@ pub mod web_api {
         }
         rows.reverse();
         json!({"player": player_detail_json(state, world_idx), "matches": rows})
+    }
+
+    fn player_match_page_json(state: &mut WebState, world_idx: usize, query: &str) -> Value {
+        if state.player_match_indexed > state.matches.len() {
+            state.player_match_index.clear();
+            state.player_match_indexed = 0;
+        }
+        for index in state.player_match_indexed..state.matches.len() {
+            for line in &state.matches[index].outcome.stats {
+                if line.minutes > 0 {
+                    state
+                        .player_match_index
+                        .entry(line.id)
+                        .or_default()
+                        .push(index);
+                }
+            }
+        }
+        state.player_match_indexed = state.matches.len();
+        let latest = state.matches.last().map_or(0, |m| m.id);
+        // A fixed watermark makes older pages stable while the world advances.
+        let snapshot = query_value(query, "snapshot")
+            .and_then(|v| v.parse::<usize>().ok())
+            .unwrap_or(latest)
+            .min(latest);
+        let before = query_value(query, "before").and_then(|v| v.parse::<usize>().ok());
+        let season = query_value(query, "season").and_then(|v| v.parse::<u16>().ok());
+        let competition = query_value(query, "competition").filter(|v| !v.is_empty());
+        let limit = query_value(query, "limit")
+            .and_then(|v| v.parse::<usize>().ok())
+            .unwrap_or(10)
+            .clamp(1, 10);
+        let competition_name = |m: &WebMatchRecord| match m.comp {
+            Comp::Intl => "Internationals",
+            Comp::Ucl => "UEFA Champions League",
+            Comp::Europa => "UEFA Europa League",
+            _ => "League",
+        };
+        let mut indices: Vec<usize> = state
+            .player_match_index
+            .get(&world_idx)
+            .into_iter()
+            .flatten()
+            .copied()
+            .filter(|&i| state.matches[i].id <= snapshot)
+            .collect();
+        indices.sort_unstable_by_key(|&i| {
+            std::cmp::Reverse((
+                state.matches[i].season,
+                state.matches[i].week,
+                state.matches[i].id,
+            ))
+        });
+        let mut seasons = std::collections::BTreeSet::new();
+        let mut competitions = std::collections::BTreeSet::new();
+        for &i in &indices {
+            seasons.insert(state.matches[i].season);
+            competitions.insert(competition_name(&state.matches[i]));
+        }
+        indices.retain(|&i| {
+            season.map_or(true, |y| state.matches[i].season == y)
+                && competition
+                    .as_ref()
+                    .map_or(true, |c| competition_name(&state.matches[i]) == c)
+        });
+        let start = match before {
+            Some(id) => match indices.iter().position(|&i| state.matches[i].id == id) {
+                Some(position) => position + 1,
+                None => {
+                    return json!({"error": "history cursor not found for this snapshot and filters"})
+                }
+            },
+            None => 0,
+        };
+        let page: Vec<_> = indices
+            .iter()
+            .skip(start)
+            .take(limit)
+            .map(|&i| {
+                let m = &state.matches[i];
+                let line = m
+                    .outcome
+                    .stats
+                    .iter()
+                    .find(|s| s.id == world_idx && s.minutes > 0)
+                    .unwrap();
+                let mut row = match_summary(state, m);
+                row["player_stats"] = json!({
+                    "id": world_idx, "side": if line.side_a {"home"} else {"away"},
+                    "minutes": line.minutes, "goals": line.goals, "assists": line.assists,
+                    "shots": line.shots, "rating": line.rating,
+                    "yellows": line.yellows, "sent_off": line.sent_off,
+                });
+                row
+            })
+            .collect();
+        let has_more = start + page.len() < indices.len();
+        let next_before = if has_more {
+            page.last().and_then(|m| m["id"].as_u64())
+        } else {
+            None
+        };
+        json!({
+            "pagination_version": 1, "player_id": world_idx,
+            "runtime": {"seed": state.seed, "started": state.began, "engine_build": env!("FM_ENGINE_BUILD")},
+            "snapshot": snapshot, "matches": page, "total": indices.len(),
+            "has_more": has_more, "next_before": next_before,
+            "seasons": seasons.into_iter().rev().collect::<Vec<_>>(),
+            "competitions": competitions.into_iter().collect::<Vec<_>>(),
+            "scope": "retained appearances at this snapshot; not an assertion of complete career coverage",
+        })
     }
 
     fn team_recent_json(state: &WebState, ti: usize) -> Value {
@@ -15544,6 +15991,8 @@ pub mod web_api {
             "dribbles": format!("{}/{}", p.dribbles_cmp, p.dribbles_att),
             "tackles": p.tackles,
             "interceptions": p.interceptions,
+            "duels_won": p.performance.club.actions.duels_won
+                + p.performance.international.actions.duels_won,
             "fouls": p.fouls,
             "saves": p.saves,
             "clean_sheets": p.clean_sheets,
@@ -15633,10 +16082,20 @@ pub mod web_api {
             "age": p.age,
             "nation": p.nation,
             "position": p.position.short(),
+            "listed_position": state.database.source_position(p.id).unwrap_or(p.position.short()),
             "overall": p.overall(),
             "seen_ovr": p.seen_ovr,
             "potential": p.potential,
             "attributes": attrs_json(&p.attrs),
+            "attribute_provenance": Database::fotmob_profile(&p.name).map(|source| json!({
+                "kind": "fotmob_identity_engine_estimate",
+                "label": "Estimated engine attributes; not published FotMob attributes",
+                "source": source["source"],
+                "fotmob_id": source["id"],
+                "model": "market-and-role-prior-v1",
+                "observations": {"market_value":source["market_value"], "league":source["league"], "percentiles":source["percentiles"]},
+                "limitations": "Real identity and observations, modelled starting attributes. Missing foot/height use engine defaults; later attributes evolve in the simulation."
+            })),
             "source_club": club.map(|c| c.name.as_str()).unwrap_or("unattached"),
             "source_club_short": club.map(|c| c.short.as_str()).unwrap_or(""),
             "source_league": club.map(|c| c.league.as_str()).unwrap_or(""),
@@ -15859,6 +16318,8 @@ pub mod web_api {
             if let Some(&db_idx) = state.database_index.get(&db_id) {
                 out["profile"] = source_profile_json(state, db_idx);
                 out["source_attrs"] = source_profile_json(state, db_idx)["attributes"].clone();
+                out["listed_position"] =
+                    source_profile_json(state, db_idx)["listed_position"].clone();
             }
         }
         out
@@ -16796,6 +17257,8 @@ pub mod web_api {
             "Internationals".to_string()
         } else if m.comp == Comp::Ucl {
             "UEFA Champions League".to_string()
+        } else if m.comp == Comp::Europa {
+            "UEFA Europa League".to_string()
         } else {
             w.league_meta
                 .get(m.league_idx)
@@ -16818,7 +17281,7 @@ pub mod web_api {
             "round": m.round,
             "league_idx": m.league_idx,
             "league": league,
-            "competition": if intl { "Internationals" } else if m.comp == Comp::Ucl { "UEFA Champions League" } else { "League" },
+            "competition": if intl { "Internationals" } else if m.comp == Comp::Ucl { "UEFA Champions League" } else if m.comp == Comp::Europa { "UEFA Europa League" } else { "League" },
             "stage": m.stage,
             "home_team": m.home,
             "away_team": m.away,
@@ -16832,6 +17295,17 @@ pub mod web_api {
             "corners": [m.outcome.corners_a, m.outcome.corners_b],
             "set_piece_goals": [m.outcome.sp_goals_a, m.outcome.sp_goals_b],
             "duration": m.outcome.duration,
+            "extra_time": m.outcome.regulation_score.is_some(),
+            "regulation_score": m.outcome.regulation_score.map(|(h,a)|[h,a]),
+            "shootout": m.outcome.shootout.as_ref().map(|s|json!({
+                "home":s.score_a,"away":s.score_b,
+                "kicks":s.kicks.iter().map(|k|json!({
+                    "side":if k.side_a {"home"} else {"away"},
+                    "taker_id":k.taker,"taker":w.pool.get(k.taker).map(|p|p.name.as_str()),
+                    "keeper_id":k.keeper,"keeper":w.pool.get(k.keeper).map(|p|p.name.as_str()),
+                    "scored":k.scored,
+                })).collect::<Vec<_>>()
+            })),
             "on_target": pair(|s| s.shots_on_target as u32),
             "penalties": pair(|s| s.penalties as u32),
             "passes_attempted": pair(|s| s.passes_att as u32),
@@ -17415,12 +17889,9 @@ pub mod web_api {
                             }
                             x["winner_id"] = json!(tr.winner);
                             x["winner"] = json!(w.teams[tr.winner].name);
-                            let level = x["agg_home"] == x["agg_away"];
-                            x["resolution"] = json!(if level { "model_tiebreak" } else if tr.leg2.is_some() { "aggregate" } else { "regular_time" });
-                            x["shootout"] = Value::Null;
-                            if level {
-                                x["resolution_note"] = json!("Strength-weighted model tiebreak; extra time and penalty kicks were not simulated. No shootout score exists.");
-                            }
+                            x["resolution"] = json!(if tr.shootout.is_some() { "penalties" } else if tr.extra_time { "extra_time" } else if tr.leg2.is_some() { "aggregate" } else { "regular_time" });
+                            x["extra_time"] = json!(tr.extra_time);
+                            x["shootout"] = tr.shootout.map(|(h,a)|json!({"home":h,"away":a})).unwrap_or(Value::Null);
                         }
                         x
                     }).collect::<Vec<_>>(),
@@ -17442,22 +17913,23 @@ pub mod web_api {
             "week": state.week,
             "format": "36-club league phase (8 matchdays) · top 8 direct to the Round of 16 · 9th-24th two-legged play-off · two-legged knockouts · single-leg final",
             "qualification": if cup.selection.reference_season.is_some() {
-                "Dated FotMob 2026/27 entrant identities with UEFA's published seeding pots. Missing rated squads require explicitly marked provisional real-roster substitutes; this is NOT an exact 36-club replay while those gaps remain."
+                "Dated FotMob 2026/27 entrant identities with UEFA's published seeding pots. Slovan and Sabah use verified real identities with user-approved, explicitly labelled engine attribute estimates. Any remaining roster gap is separately disclosed."
             } else {
                 "Domestic finishes determine direct entrants under a starting association-access model. The UCL holder also qualifies. Two performance places use simulated UCL match points per entrant, not official all-competition UEFA coefficients. Remaining places use explicitly labelled qualifying-probability and title-holder rebalancing estimates; qualifying matches and complete UEFA access lists are not simulated. Partial-source associations have no domestic table and use a disclosed reputation estimate."
             },
-            "field_status": if cup.selection.missing_rated_squads.is_empty() { "simulated_qualification" } else { "provisional_roster_coverage" },
+            "field_status": if !cup.selection.missing_rated_squads.is_empty() { "provisional_roster_coverage" } else if cup.selection.reference_season.is_some() { "verified_reference_identities" } else { "simulated_qualification" },
             "reference_season": cup.selection.reference_season,
             "missing_rated_squads": cup.selection.missing_rated_squads,
             "field_entries": cup.selection.entries.iter().map(|entry| json!({
                 "id": entry.team, "name": w.teams[entry.team].name,
                 "association": crate::european_field::association_name(&w.teams[entry.team].nation),
                 "pot": entry.pot, "qualification_route": entry.route, "seed_basis": entry.seed_basis,
+                "estimated_attribute_players": w.teams[entry.team].players.iter().filter(|&&pi|Database::fotmob_profile(&w.pool[pi].name).is_some()).count(),
             })).collect::<Vec<_>>(),
             "source": crate::european_field::reference()["source"],
             "pot_source": crate::european_field::reference()["pot_source"],
             "draw_rules": "Eight distinct opponents; no same-association pairing; at most two opponents from another association; four home and four away. Two opponents from each of four pots of nine, one home and one away. First-season pots come from UEFA except explicitly marked coverage replacements; later pots use simulated squad quality, not UEFA club coefficients. Matchday home/away sequence restrictions are not simulated.",
-            "tiebreak_rules": "Level ties use a strength-weighted model tiebreak. Extra time and penalty kicks are not simulated; this is not an away-goals rule.",
+            "tiebreak_rules": "A level final or second-leg aggregate continues for two fifteen-minute extra-time periods, with the same players, dismissals and fatigue. If still level, eligible players take alternating penalties, best of five then equal-kick sudden death. Kicks have a separate ledger and do not count as match goals, shots or xG. No away-goals rule.",
             "groups": groups,
             "knockout": knockout,
             "table": table,
@@ -17838,6 +18310,7 @@ pub mod web_api {
                         "dribbles": format!("{}/{}", s.dribbles_cmp, s.dribbles_att),
                         "tackles": s.tackles,
                         "interceptions": s.interceptions,
+                        "duels_won": s.evidence.duels_won,
                         "fouls": s.fouls,
                         "yellows": s.yellows,
                         "sent_off": s.sent_off,
@@ -17891,9 +18364,10 @@ pub mod web_api {
             .outcome
             .events
             .iter()
-            .map(|e| {
+            .enumerate().map(|(index,e)| {
                 json!({
                     "minute": e.minute,
+                    "period": if m.outcome.extra_time_event_start.is_some_and(|start|index>=start) {"extra_time"} else {"regulation"},
                     "side": if e.side_a { "home" } else { "away" },
                     "type": event_kind_text(e.kind),
                     "player": w.pool.get(e.actor).map(|p| p.name.clone()).unwrap_or_default(),
@@ -18137,7 +18611,7 @@ pub mod web_api {
             players_json(&s, &query)
         } else if path.starts_with("/api/player/") {
             let rest = path.trim_start_matches("/api/player/");
-            let s = state.lock().unwrap();
+            let mut s = state.lock().unwrap();
             if rest.ends_with("/matches") {
                 let handle = rest.trim_end_matches("/matches");
                 let world_idx = handle
@@ -18147,7 +18621,13 @@ pub mod web_api {
                     .or_else(|| handle.strip_prefix("wp/"))
                     .and_then(|v| v.parse::<usize>().ok());
                 match world_idx {
-                    Some(i) if i < s.world.pool.len() => player_matches_json(&s, i),
+                    Some(i) if i < s.world.pool.len() => {
+                        if query_value(&query, "limit").is_some() {
+                            player_match_page_json(&mut s, i, &query)
+                        } else {
+                            player_matches_json(&s, i)
+                        }
+                    }
                     _ => json!({"error": "player not found"}),
                 }
             } else if let Some(database_id) = rest
@@ -18430,7 +18910,7 @@ pub mod web_api {
                     .unwrap();
             let mut missing = Vec::new();
             for club in source["clubs"].as_array().unwrap() {
-                if club["coverage"] != "rated_database_squad" {
+                if club["coverage"] == "missing_rated_squad" {
                     continue;
                 }
                 let name = club["database_name"].as_str().unwrap();
@@ -18449,6 +18929,22 @@ pub mod web_api {
                 "Available real UCL squads discarded: {missing:?}"
             );
             let cup = state.ucl.as_ref().expect("36-club field");
+            assert!(cup.selection.missing_rated_squads.is_empty());
+            let observed: std::collections::HashSet<_> = cup
+                .field
+                .iter()
+                .map(|&t| state.world.teams[t].name.as_str())
+                .collect();
+            let expected: std::collections::HashSet<_> = source["clubs"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|c| c["database_name"].as_str().unwrap())
+                .collect();
+            assert_eq!(
+                observed, expected,
+                "reference field must not substitute any club"
+            );
             for &team in &cup.field {
                 assert!(
                     state.world.teams[team]
@@ -18566,7 +19062,7 @@ pub mod web_api {
         }
 
         #[test]
-        fn level_ucl_aggregate_exposes_model_tiebreak_not_penalty_kicks() {
+        fn level_ucl_aggregate_exposes_recorded_penalty_kicks() {
             let mut state = WebState::new(17);
             let cup = state.ucl.as_mut().unwrap();
             let (a, b) = (cup.field[0], cup.field[1]);
@@ -18575,17 +19071,74 @@ pub mod web_api {
                 leg1: (2, 1),
                 leg2: Some((1, 2)),
                 winner: b,
+                extra_time: true,
+                shootout: Some((3, 4)),
             })];
             let data = ucl_detail_json(&state);
             let tie = &data["knockout"][0]["teams"][0];
             assert_eq!(tie["agg_home"], tie["agg_away"]);
             assert_eq!(tie["winner_id"], b);
-            assert_eq!(tie["resolution"], "model_tiebreak");
-            assert!(tie["shootout"].is_null());
-            assert!(tie["resolution_note"]
-                .as_str()
-                .unwrap()
-                .contains("were not simulated"));
+            assert_eq!(tie["resolution"], "penalties");
+            assert_eq!(tie["shootout"], json!({"home":3,"away":4}));
+        }
+
+        #[test]
+        fn batch_and_dashboard_share_the_full_ucl_competition() {
+            let mut state = WebState::new(91);
+            let cup = state.ucl.take().unwrap();
+            let initial = cup.field.clone();
+            let (field, winner) = run_ucl_batch(&mut state.world, 2026, &mut state.rng, cup);
+            assert_eq!(field, initial);
+            assert_eq!(field.len(), 36);
+            assert!(field.contains(&winner.expect("completed champion")));
+            assert_eq!(state.world.european_performance_spots.len(), 2);
+            let tables: Vec<_> = state
+                .world
+                .league_teams
+                .iter()
+                .map(|ids| ids.clone())
+                .collect();
+            assert!(build_ucl_qualified(
+                &state.world,
+                &mut state.rng,
+                Some(&tables),
+                &[winner.unwrap()],
+                &state.world.european_performance_spots
+            )
+            .is_some());
+        }
+
+        #[test]
+        fn completion_level_cup_final_plays_extra_time() {
+            let mut state = WebState::new(17);
+            let mut saw_level = false;
+            for _ in 0..60 {
+                play_web_cup(
+                    &mut state.world,
+                    &mut state.rng,
+                    &mut state.matches,
+                    0,
+                    1,
+                    46,
+                    2026,
+                    UCL_LEAGUE_ID,
+                    105,
+                    "Final".into(),
+                    Comp::Ucl,
+                    (0, 0),
+                )
+                .unwrap();
+                let o = &state.matches.last().unwrap().outcome;
+                if o.goals_a == o.goals_b {
+                    saw_level = true;
+                    assert!(
+                        o.duration >= 120,
+                        "a level final must have a real extra-time period"
+                    );
+                    break;
+                }
+            }
+            assert!(saw_level, "fixture probe needs a drawn outcome");
         }
 
         #[test]
@@ -18718,6 +19271,98 @@ pub mod web_api {
                 }
             }
             assert!(summer_checks >= 3);
+        }
+
+        #[test]
+        fn player_history_pages_are_bounded_indexed_filtered_and_stable_after_advance() {
+            let mut state = WebState::new(12);
+            let record = |id: usize| WebMatchRecord {
+                id,
+                week: ((id - 1) % 20 + 1) as u32,
+                season: 2026 + ((id - 1) / 20) as u16,
+                league_idx: 0,
+                round: 0,
+                home: 0,
+                away: 1,
+                comp: if id % 3 == 0 {
+                    Comp::Intl
+                } else {
+                    Comp::League
+                },
+                stage: "Recorded appearance".into(),
+                home_name: None,
+                away_name: None,
+                outcome: matchsim::MatchOutcome {
+                    stats: vec![
+                        matchsim::MatchStats {
+                            id: 7,
+                            side_a: true,
+                            minutes: 90,
+                            goals: 1,
+                            ..Default::default()
+                        },
+                        matchsim::MatchStats {
+                            id: 8,
+                            side_a: false,
+                            minutes: 0,
+                            ..Default::default()
+                        },
+                    ],
+                    ..Default::default()
+                },
+            };
+            state.matches.extend((1..=45).map(record));
+            let first = player_match_page_json(&mut state, 7, "limit=10");
+            assert_eq!(first["matches"].as_array().unwrap().len(), 10);
+            assert_eq!(first["matches"][0]["id"], 45);
+            assert_eq!(first["next_before"], 36);
+            assert_eq!(first["total"], 45);
+            assert!(
+                first.get("player").is_none(),
+                "history must not serialize the full dossier again"
+            );
+            assert_eq!(state.player_match_indexed, 45);
+            // New results do not move a cursor in an already opened snapshot.
+            state.matches.push(record(46));
+            let second = player_match_page_json(&mut state, 7, "limit=10&snapshot=45&before=36");
+            assert_eq!(second["matches"][0]["id"], 35);
+            assert_eq!(second["matches"].as_array().unwrap().len(), 10);
+            assert_eq!(second["total"], 45);
+            assert_eq!(state.player_match_indexed, 46);
+            assert_eq!(
+                state.player_match_index[&7].len(),
+                46,
+                "only the new suffix is indexed"
+            );
+            let fresh = player_match_page_json(&mut state, 7, "limit=10");
+            assert_eq!(fresh["matches"][0]["id"], 46);
+            let filtered = player_match_page_json(
+                &mut state,
+                7,
+                "limit=10&season=2026&competition=Internationals",
+            );
+            assert_eq!(filtered["total"], 6);
+            assert_eq!(filtered["has_more"], false);
+            assert!(filtered["matches"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|m| m["season"] == 2026 && m["competition"] == "Internationals"));
+            assert_eq!(
+                player_match_page_json(&mut state, 8, "limit=10")["total"],
+                0,
+                "unused bench places are not appearances"
+            );
+            assert_eq!(
+                player_match_page_json(&mut state, 7, "limit=999")["matches"]
+                    .as_array()
+                    .unwrap()
+                    .len(),
+                10
+            );
+            assert!(player_match_page_json(&mut state, 7, "limit=10&before=999")
+                .get("error")
+                .is_some());
         }
 
         #[test]
@@ -18942,6 +19587,35 @@ pub mod web_api {
                         .filter(|m| m.stage.starts_with("League Phase"))
                         .collect();
                     assert_eq!(phase.len(), 144);
+                    assert!(phase
+                        .iter()
+                        .all(|m| m.outcome.regulation_score.is_none()
+                            && m.outcome.shootout.is_none()));
+                    for round in ucl_detail["knockout"].as_array().unwrap() {
+                        for tie in round["teams"].as_array().unwrap() {
+                            let level = tie["agg_home"] == tie["agg_away"];
+                            assert_eq!(
+                                tie["shootout"].is_object(),
+                                level,
+                                "level aggregate must have recorded kicks"
+                            );
+                            if level {
+                                assert_eq!(tie["resolution"], "penalties");
+                                assert_eq!(tie["extra_time"], true);
+                                let h = tie["shootout"]["home"].as_u64().unwrap();
+                                let a = tie["shootout"]["away"].as_u64().unwrap();
+                                assert_ne!(h, a);
+                                assert_eq!(
+                                    tie["winner_id"],
+                                    if h > a {
+                                        tie["home_id"].clone()
+                                    } else {
+                                        tie["away_id"].clone()
+                                    }
+                                );
+                            }
+                        }
+                    }
                     assert!(phase
                         .iter()
                         .all(|m| crate::european_field::association_name(
@@ -19194,6 +19868,8 @@ pub mod web_api {
                         .map(|m| m.outcome.xg_a + m.outcome.xg_b)
                         .sum();
                     let ucl_audit = json!({"matches":ucl_matches.len(),"phase_matches":phase.len(),"same_association_phase_matches":0,
+                        "extra_time_matches":ucl_matches.iter().filter(|m|m.outcome.regulation_score.is_some()).count(),
+                        "shootouts":ucl_matches.iter().filter(|m|m.outcome.shootout.is_some()).count(),
                         "goals":ucl_goals,"xg":ucl_xg,"goals_per_match":ucl_goals as f64 / ucl_matches.len() as f64,
                         "six_plus_goal_matches":ucl_matches.iter().filter(|m|m.outcome.goals_a as u16 + m.outcome.goals_b as u16 >= 6).count(),
                         "four_plus_goal_margin_matches":ucl_matches.iter().filter(|m|m.outcome.goals_a.abs_diff(m.outcome.goals_b) >= 4).count(),
@@ -19296,6 +19972,12 @@ pub mod web_api {
                 std::collections::BTreeMap::new();
             let mut players: std::collections::BTreeMap<(usize, &'static str), [f64; 19]> =
                 std::collections::BTreeMap::new();
+            let mut executions: std::collections::BTreeMap<
+                (usize, &'static str),
+                [matchsim::ShotExecutionAudit; 4],
+            > = std::collections::BTreeMap::new();
+            let mut penalties: std::collections::BTreeMap<(usize, &'static str), u32> =
+                std::collections::BTreeMap::new();
             let mut team_goals: HashMap<usize, u32> = HashMap::new();
             let mut player_clubs: HashMap<usize, std::collections::BTreeSet<usize>> =
                 HashMap::new();
@@ -19374,7 +20056,24 @@ pub mod web_api {
                     assert!(ids.insert(s.id), "duplicate match player {}", s.id);
                     assert!(s.goals <= s.shots_on_target && s.shots_on_target <= s.shots);
                     assert!(s.passes_cmp <= s.passes_att && s.dribbles_cmp <= s.dribbles_att);
-                    assert!(s.minutes <= 90 && s.xg.is_finite() && s.xg >= 0.0);
+                    let max_minutes = if m.outcome.regulation_score.is_some() {
+                        120
+                    } else {
+                        90
+                    };
+                    assert!(s.minutes <= max_minutes && s.xg.is_finite() && s.xg >= 0.0);
+                    assert_eq!(
+                        s.shot_execution.iter().map(|e| e.attempts).sum::<u32>(),
+                        s.shots as u32
+                    );
+                    assert_eq!(
+                        s.shot_execution.iter().map(|e| e.goals).sum::<u32>(),
+                        s.goals as u32
+                    );
+                    assert!(
+                        (s.shot_execution.iter().map(|e| e.xg).sum::<f64>() - s.xg as f64).abs()
+                            < 0.0001
+                    );
                     if state.world.pool.get(s.id).is_none() {
                         continue;
                     } // labelled guest XI
@@ -19387,6 +20086,15 @@ pub mod web_api {
                         player_leagues.entry(s.id).or_default().insert(m.league_idx);
                     }
                     let v = players.entry((s.id, scope)).or_default();
+                    for (total, recorded) in executions
+                        .entry((s.id, scope))
+                        .or_default()
+                        .iter_mut()
+                        .zip(&s.shot_execution)
+                    {
+                        total.add(recorded);
+                    }
+                    *penalties.entry((s.id, scope)).or_default() += s.penalties as u32;
                     let values = [
                         1.0,
                         s.minutes as f64,
@@ -19447,7 +20155,9 @@ pub mod web_api {
                 "players":players.iter().map(|((id,scope),v)| { let p=&state.world.pool[*id];
                     let clubs = player_clubs.get(id);
                     let full_team_goals: Option<u32> = clubs.filter(|c| c.len() == 1).map(|c| c.iter().map(|t| team_goals.get(t).copied().unwrap_or(0)).sum());
-                    json!({"id":id,"name":p.name,"position":p.pos.short(),"nation":p.nation,"age_after_rollover":p.age,"retired_after_rollover":p.retired,"scope":scope,"league_ids":player_leagues.get(id),"club_ids":clubs,"full_team_season_goals":full_team_goals,"totals":v.to_vec()}) }).collect::<Vec<_>>(),
+                    json!({"id":id,"name":p.name,"position":p.pos.short(),"nation":p.nation,"age_after_rollover":p.age,"retired_after_rollover":p.retired,"scope":scope,"league_ids":player_leagues.get(id),"club_ids":clubs,"full_team_season_goals":full_team_goals,"totals":v.to_vec(),
+                        "penalties":penalties.get(&(*id,*scope)),
+                        "shot_execution_audit":{"scope":"Simulation conditional scoring probabilities, not provider xG or xGOT; order: open play, penalty, delivered set piece, direct free kick", "kinds":executions.get(&(*id,*scope))}}) }).collect::<Vec<_>>(),
                 "france_fixtures":fixtures})
         }
 
@@ -19767,6 +20477,42 @@ pub mod web_api {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    #[test]
+    #[ignore = "complete batch worlds: run in release mode with seeded cohorts"]
+    fn batch_ucl_two_seasons_use_the_shared_competition() {
+        use serde_json::json;
+        let db = Database::load();
+        let mut rows = Vec::new();
+        for seed in [17u64, 42] {
+            let mut rng = Pcg64Mcg::new(seed as u128);
+            let mut world = build_world(&db, Params::default(), &mut rng);
+            seed_minds(&mut world, &mut rng);
+            for year in BASE_YEAR..BASE_YEAR + 2 {
+                let out = run_one_season(&mut world, year, &mut rng);
+                assert_ne!(out.ucl_winner, "-");
+                let champion = world
+                    .teams
+                    .iter()
+                    .find(|t| t.name == out.ucl_winner)
+                    .unwrap();
+                assert!(champion.source_roster);
+                assert!(world.pool.iter().any(|p| p.ucl_result == 5));
+                assert_eq!(world.european_performance_spots.len(), 2);
+                rows.push(json!({"seed":seed,"year":year,"ucl_winner":out.ucl_winner,
+                    "ucl_top_scorer":out.ucl_top,"format_matches":189,
+                    "goals":world.pool.iter().map(|p|p.ucl_goals as u64).sum::<u64>(),
+                    "ballon":out.ballon_top,"performance_spots":world.european_performance_spots}));
+            }
+        }
+        if let Ok(path) = std::env::var("FM_BATCH_VALIDATION_OUTPUT") {
+            std::fs::write(path, serde_json::to_vec_pretty(&rows).unwrap()).unwrap();
+        }
+        println!(
+            "BATCH_UCL_VALIDATION {}",
+            serde_json::to_string(&rows).unwrap()
+        );
+    }
 
     fn attrs_all(v: u8) -> Attributes {
         Attributes {
@@ -20351,12 +21097,109 @@ mod tests {
         w.teams[1].w = 10;
         let pi = w.teams[0].players[0];
         w.pool[pi].apps = 30;
+        w.pool[pi].performance.league.minutes = 2700;
         mark_league_champions(&mut w);
         assert!(w.pool[pi].league_won);
         let (_, parts) = ballon_breakdown(&w.pool[pi], 90, 2026, 1.0);
         assert!(parts
             .iter()
             .any(|(label, _, points)| *label == "League title" && *points > 0.0));
+    }
+
+    #[test]
+    fn club_honours_do_not_count_the_same_double_a_third_time() {
+        let mut player = mkp("Double winner", Position::MID, 86, 27, 90, 0, false);
+        player.apps = 34;
+        player.league_won = true;
+        player.performance.league.minutes = 3060;
+        player.ucl_apps = 14;
+        player.ucl_result = 5;
+        player.performance.ucl.apps = 14;
+        player.performance.ucl.minutes = 1260;
+        let (_, parts) = ballon_breakdown(&player, 90, 2026, 1.0);
+        let honours: f32 = parts
+            .iter()
+            .filter(|(label, _, _)| {
+                matches!(*label, "League title" | "UCL run" | "Clean-sweep season")
+            })
+            .map(|(_, _, points)| points)
+            .sum();
+        assert!(
+            (honours - (35.0 + 36.0)).abs() < 0.0001,
+            "shared honours exceed the participation-weighted award: {honours}"
+        );
+    }
+
+    #[test]
+    fn club_honours_underdog_run_requires_european_participation() {
+        let mut player = mkp(
+            "Unused European squad member",
+            Position::DEF,
+            79,
+            26,
+            82,
+            0,
+            false,
+        );
+        player.apps = 30;
+        player.ucl_result = 5;
+        let (_, parts) = ballon_breakdown(&player, 65, 2026, 1.0);
+        let european_honours: f32 = parts
+            .iter()
+            .filter(|(label, _, _)| {
+                matches!(*label, "UCL run" | "Underdog run" | "Clean-sweep season")
+            })
+            .map(|(_, _, points)| points)
+            .sum();
+        assert_eq!(
+            european_honours, 0.0,
+            "no recorded European appearances must earn no European team grants"
+        );
+    }
+
+    #[test]
+    fn shared_trophy_credit_scales_with_recorded_minutes() {
+        let mut player = mkp("Substitute champion", Position::MID, 80, 27, 80, 0, false);
+        player.apps = 1;
+        player.performance.league.minutes = 45;
+        player.league_won = true;
+        player.ucl_apps = 8;
+        player.ucl_result = 5;
+        player.performance.ucl.apps = 8;
+        player.performance.ucl.minutes = 720;
+        let (_, parts) = ballon_breakdown(&player, 80, 2026, 1.0);
+        let league = parts
+            .iter()
+            .find(|(label, _, _)| *label == "League title")
+            .unwrap();
+        let european = parts
+            .iter()
+            .find(|(label, _, _)| *label == "UCL run")
+            .unwrap();
+        assert!(
+            (league.2 - 35.0 * (45.0 / 2700.0)).abs() < 0.0001,
+            "brief league appearance must not earn the full shared title grant: {}",
+            league.2
+        );
+        assert!(
+            (european.2 - 36.0 * (720.0 / 1080.0)).abs() < 0.0001,
+            "eight-match league phase must not earn full champion-run credit: {}",
+            european.2
+        );
+    }
+
+    #[test]
+    fn underdog_and_ucl_run_share_the_reduced_team_credit() {
+        let mut player = mkp("European underdog", Position::DEF, 79, 26, 82, 0, false);
+        player.ucl_result = 5;
+        player.performance.ucl.apps = 12;
+        player.performance.ucl.minutes = 1080;
+
+        let (_, parts) = ballon_breakdown(&player, 65, 2026, 1.0);
+        let points = |label| parts.iter().find(|(part, _, _)| *part == label).unwrap().2;
+
+        assert!((points("UCL run") - 36.0).abs() < 0.0001);
+        assert!((points("Underdog run") - 15.2).abs() < 0.0001);
     }
 
     #[test]
@@ -20442,6 +21285,200 @@ mod tests {
     }
 
     #[test]
+    fn captaincy_and_three_front_story_are_recorded_from_evidence() {
+        let nations = vec![
+            Nation {
+                name: "Underdog finalists".into(),
+                players: vec![0, 1],
+                strength: 70.0,
+                state: NationalState::default(),
+                lineup: Vec::new(),
+                edge: 1.0,
+            },
+            Nation {
+                name: "Opponents".into(),
+                players: vec![2],
+                strength: 84.0,
+                state: NationalState::default(),
+                lineup: Vec::new(),
+                edge: 1.0,
+            },
+        ];
+        let mut pool = vec![
+            mkp("Senior leader", Position::MID, 84, 33, 84, 0, false),
+            mkp("Young teammate", Position::MID, 84, 23, 84, 0, false),
+            mkp("Opponent", Position::FWD, 84, 27, 84, 1, false),
+        ];
+        let outcome = matchsim::MatchOutcome {
+            goals_a: 2,
+            goals_b: 1,
+            stats: vec![
+                matchsim::MatchStats {
+                    id: 0,
+                    side_a: true,
+                    started: true,
+                    minutes: 90,
+                    ..Default::default()
+                },
+                matchsim::MatchStats {
+                    id: 1,
+                    side_a: true,
+                    started: true,
+                    minutes: 90,
+                    ..Default::default()
+                },
+                matchsim::MatchStats {
+                    id: 2,
+                    side_a: false,
+                    started: true,
+                    minutes: 90,
+                    ..Default::default()
+                },
+            ],
+            ..Default::default()
+        };
+        record_world_cup_award(&outcome, &nations, 0, 1, 6, &mut pool);
+        assert_eq!(pool[0].world_cup.captain_apps, 1);
+        assert_eq!(pool[0].world_cup.captain_minutes, 90);
+        assert_eq!(pool[1].world_cup.captain_apps, 0);
+
+        let mut three_front = mkp("Three-front captain", Position::FWD, 86, 27, 86, 0, false);
+        three_front.league_won = true;
+        three_front.ucl_result = 5;
+        three_front.performance.league.minutes = 2700;
+        three_front.performance.ucl.apps = 12;
+        three_front.performance.ucl.minutes = 1080;
+        three_front.world_cup = WorldCupAward {
+            apps: 8,
+            minutes: 700,
+            goals: 7,
+            team_games: 8,
+            team_goals: 10,
+            expected_rank: 15,
+            opponent_quality_sum: 7.2,
+            captain_apps: 8,
+            captain_minutes: 720,
+            stage: 6,
+            ..Default::default()
+        };
+        let (_, parts) = ballon_breakdown_with_context(&three_front, 85, 2026, 1.0, true);
+        let factor = |label| {
+            parts
+                .iter()
+                .find(|(name, _, _)| *name == label)
+                .map(|(_, _, points)| *points)
+                .unwrap()
+        };
+        assert!(factor("Domestic treble season") > 70.0);
+        assert!(factor("Three-front season") > 35.0);
+        assert!(factor("Journalist: underdog captain leadership") > 50.0);
+    }
+
+    #[test]
+    fn world_cup_final_decisive_events_outweigh_routine_role_and_rating_advantages() {
+        let nations = vec![
+            Nation {
+                name: "Finalists A".into(),
+                players: vec![0, 1],
+                strength: 85.0,
+                state: NationalState::default(),
+                lineup: vec![0, 1],
+                edge: 1.0,
+            },
+            Nation {
+                name: "Finalists B".into(),
+                players: vec![2],
+                strength: 85.0,
+                state: NationalState::default(),
+                lineup: vec![2],
+                edge: 1.0,
+            },
+        ];
+        let make_pool = || {
+            vec![
+                mkp("Final scorer", Position::FWD, 85, 27, 85, 0, false),
+                mkp("Final creator", Position::MID, 85, 27, 85, 0, false),
+                mkp("Opposing scorer", Position::FWD, 85, 27, 85, 1, false),
+            ]
+        };
+        let mut outcome = matchsim::MatchOutcome {
+            goals_a: 3,
+            goals_b: 1,
+            stats: vec![
+                matchsim::MatchStats {
+                    id: 0,
+                    side_a: true,
+                    minutes: 90,
+                    goals: 3,
+                    ..Default::default()
+                },
+                matchsim::MatchStats {
+                    id: 1,
+                    side_a: true,
+                    minutes: 90,
+                    assists: 2,
+                    ..Default::default()
+                },
+                matchsim::MatchStats {
+                    id: 2,
+                    side_a: false,
+                    minutes: 90,
+                    goals: 1,
+                    ..Default::default()
+                },
+            ],
+            events: vec![
+                matchsim::Event {
+                    minute: 10,
+                    side_a: true,
+                    kind: matchsim::EventKind::Goal,
+                    actor: 0,
+                    assist: Some(1),
+                },
+                matchsim::Event {
+                    minute: 35,
+                    side_a: false,
+                    kind: matchsim::EventKind::Goal,
+                    actor: 2,
+                    assist: None,
+                },
+                matchsim::Event {
+                    minute: 60,
+                    side_a: true,
+                    kind: matchsim::EventKind::Goal,
+                    actor: 0,
+                    assist: Some(1),
+                },
+                matchsim::Event {
+                    minute: 80,
+                    side_a: true,
+                    kind: matchsim::EventKind::Goal,
+                    actor: 0,
+                    assist: None,
+                },
+            ],
+            ..Default::default()
+        };
+        let mut pool = make_pool();
+        record_world_cup_award(&outcome, &nations, 0, 1, 6, &mut pool);
+        let decisive = journalist_assessment(&pool[0]).0;
+        assert!(decisive > 120.0, "a verified winning World Cup final hat-trick earns only {decisive} decisive-night points");
+        assert!(
+            journalist_assessment(&pool[1]).0 > 60.0,
+            "the actual winning-goal creator must also receive decisive credit"
+        );
+        assert!(journalist_assessment(&pool[2]).0 < decisive);
+        // An incomplete ticker cannot claim which contribution settled a final.
+        outcome.events.pop();
+        let mut incomplete = make_pool();
+        record_world_cup_award(&outcome, &nations, 0, 1, 6, &mut incomplete);
+        assert!(journalist_assessment(&incomplete[0]).0 < decisive);
+        let mut groups = make_pool();
+        record_world_cup_award(&outcome, &nations, 0, 1, 1, &mut groups);
+        assert_eq!(journalist_assessment(&groups[0]).0, 0.0);
+    }
+
+    #[test]
     fn journalist_assessment_is_earned_bounded_and_identity_independent() {
         let mut p = mkp("Finals leader", Position::FWD, 90, 30, 90, 0, false);
         p.world_cup = WorldCupAward {
@@ -20458,7 +21495,7 @@ mod tests {
         p.world_cup.stage = 6;
         assert_eq!(journalist_assessment(&p).0, 44.0);
         p.world_cup.spotlight = 500.0;
-        assert_eq!(journalist_assessment(&p).0, 85.0);
+        assert_eq!(journalist_assessment(&p).0, 180.0);
     }
 
     #[test]
@@ -20874,6 +21911,7 @@ mod tests {
             transfer_week: 0,
             nemesis: Vec::new(),
             continent_hist: Vec::new(),
+            european_performance_spots: Vec::new(),
             host_queue: Vec::new(),
             recent_hosts: Vec::new(),
             wc_hist: Vec::new(),
@@ -21044,6 +22082,49 @@ mod tests {
             "a prolific forward {:.0} should still edge the DM {:.0}",
             s_elite,
             s_dm
+        );
+    }
+
+    #[test]
+    fn deduplicated_role_work_keeps_a_non_scoring_award_path_without_trophies() {
+        let mut creator = mkp("Possession creator", Position::MID, 86, 27, 90, 0, false);
+        creator.apps = 40;
+        creator.rating_apps = 40;
+        creator.rating_sum = 7.5 * 40.0;
+        creator.performance.club = crate::award_evidence::RoleRecord {
+            apps: 40,
+            minutes: 3300,
+            passes_att: 2750,
+            passes_cmp: 2450,
+            dribbles_att: 120,
+            dribbles_cmp: 95,
+            ball_wins: 125,
+            actions: crate::award_evidence::Actions {
+                progression_passes: 260,
+                progression_carries: 70,
+                pressure_passes_att: 460,
+                pressure_passes_cmp: 310,
+                xa: 7.0,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let mut scorer = mkp("Routine scorer", Position::FWD, 86, 27, 90, 0, false);
+        scorer.apps = creator.apps;
+        scorer.rating_apps = creator.rating_apps;
+        scorer.rating_sum = creator.rating_sum;
+        scorer.goals = 18;
+        scorer.assists = 6;
+        let mut without_role = creator.clone();
+        without_role.performance = Default::default();
+        let score = |player: &WP| ballon_score(player, 88, 2030, 1.0);
+        assert_eq!((creator.goals, creator.assists), (0, 0));
+        assert!(!creator.league_won && creator.ucl_result == 0 && creator.intl_result == 0);
+        assert!(score(&creator) > score(&scorer),
+            "observed non-scoring role work {} must compete with routine output {} at identical rating/opportunity", score(&creator), score(&scorer));
+        assert!(
+            score(&without_role) < score(&scorer),
+            "the case must come from recorded work, not a position grant"
         );
     }
 

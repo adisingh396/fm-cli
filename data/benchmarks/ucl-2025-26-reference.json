@@ -22,11 +22,6 @@
         "source": "https://data.fotmob.com/stats/42/season/28184/goal_assist.json",
         "status": "available",
         "error": null
-      },
-      "mins_played": {
-        "source": "https://data.fotmob.com/stats/42/season/28184/mins_played.json",
-        "status": "available",
-        "error": null
       }
     }
   },
@@ -6575,6 +6570,6 @@
     "FotMob and UEFA assist definitions may differ; no assist totals are merged.",
     "Shots per 90 and xG retain provider rounding; exact shot counts are not reconstructed.",
     "Absent player-metric rows remain null, not zero; team-goal share uses the full team season.",
-    "The simulation currently has no extra-time or shootout-kick ledger."
+    "Resolution metadata is not reconstructed for older simulations that did not record extra time or shootout kicks."
   ]
 }

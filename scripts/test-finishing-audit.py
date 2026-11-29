@@ -1,8 +1,10 @@
 """Offline regression checks for finishing-audit.py."""
 import copy
 import importlib.util
+import json
 from pathlib import Path
 import unittest
+from unittest import mock
 
 
 spec = importlib.util.spec_from_file_location("finishing_audit", Path(__file__).with_name("finishing-audit.py"))
@@ -70,6 +72,64 @@ class FinishingAuditTests(unittest.TestCase):
         report["elite"][0]["next_season_profile"] = {"club": "Next club", "league": "Next league"}
         row = module.audit([report], {"leagues": []})["players"]["Generic forward"]["seasons"][0]
         self.assertNotIn("observed_leagues", row)
+
+    def tail_report(self):
+        report = self.report()
+        report["archive"]["leagues"] = [{"league_idx": 2, "name": "Bundesliga"},
+                                            {"league_idx": 3, "name": "Premier League"}]
+        report["micro"] = {"player_columns": ["apps", "minutes", "goals", "assists", "shots", "xg", "key_passes"],
+            "players": [{"id": 8, "name": "Not in the elite sample", "scope": "league", "league_ids": [2],
+                         "club_ids": [10], "full_team_season_goals": 100, "totals": [30, 2700, 40, 4, 150, 35, 20]},
+                        {"id": 9, "name": "Creator", "scope": "league", "league_ids": [2],
+                         "club_ids": [10], "full_team_season_goals": 100, "totals": [30, 2500, 2, 21, 30, 3, 120]},
+                        {"id": 8, "name": "Not in the elite sample", "scope": "international", "league_ids": None,
+                         "totals": [8, 720, 99, 5, 120, 80, 30]}]}
+        return report
+
+    def test_tail_evidence_uses_all_league_players_not_elite_or_international(self):
+        tail = module.opportunity_tails([self.tail_report()], {"leagues": []})
+        season = tail["seasons"][0]
+        self.assertEqual(season["top_scorers"][0]["goals"], 40)
+        self.assertEqual(season["top_scorers"][0]["goals_over_full_team_season_goals"], .4)
+        self.assertEqual(season["top_scorers"][0]["shots_per_90"], 5)
+        self.assertEqual(season["top_creators"][0]["assists"], 21)
+        self.assertIsNone(season["top_scorers"][0]["penalties"])
+
+    def test_multi_league_totals_are_retained_unsplit_not_assigned_twice(self):
+        report = self.tail_report()
+        report["micro"]["players"][0]["league_ids"] = [2, 3]
+        result = module.opportunity_tails([report], {"leagues": []})
+        self.assertEqual(result["unsplit_multi_league_cases"][0]["goals"], 40)
+        self.assertEqual(result["seasons"][0]["top_scorers"][0]["goals"], 2)
+
+    def test_tail_audit_marks_absent_ledgers_and_rejects_malformed_totals(self):
+        result = module.opportunity_tails([self.report()], {"leagues": []})
+        self.assertEqual(result["missing_ledger_seasons"], [{"seed": 1, "year": 2026}])
+        report = self.tail_report()
+        report["micro"]["players"][0]["totals"].pop()
+        with self.assertRaisesRegex(ValueError, "tail ledger"):
+            module.opportunity_tails([report], {"leagues": []})
+
+    def test_tail_reference_preserves_metric_scope_and_unobserved_penalties(self):
+        reference = {"leagues": [{"league": {"name": "Bundesliga"}, "season": "2025/2026",
+            "player_metrics": {"goals": {"leaders": [{"name": "Source scorer", "value": 36}]},
+                               "goal_assist": {"leaders": [{"name": "Source creator", "value": 15.0}]}}}]}
+        result = module.opportunity_tails([self.tail_report()], reference)
+        source = result["references"]["Bundesliga"]
+        self.assertEqual(source["season"], "2025/2026")
+        self.assertEqual(source["goals"]["leader"]["value"], 36)
+        self.assertEqual(source["goal_assist"]["leader"]["value"], 15)
+        self.assertIn("provider", source["goal_assist"]["scope"])
+
+    def test_cli_summary_remains_printable_on_windows_legacy_console(self):
+        report = self.report()
+        report["elite"][0]["name"] = "Creator \u010d"
+        with mock.patch("sys.argv", ["audit", "report.json"]), \
+             mock.patch.object(Path, "read_text", autospec=True, side_effect=lambda path, **kw:
+                               json.dumps({"leagues": []} if path == module.TARGETS else [report])), \
+             mock.patch("builtins.print") as printed:
+            module.main()
+        printed.call_args.args[0].encode("cp1252")
 
 
 if __name__ == "__main__":

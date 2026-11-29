@@ -1,0 +1,131 @@
+{
+  "schema": "ucl-completion-validation-v1",
+  "date": "2026-11-29",
+  "test_binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-cli-target-ucl-completion\\release\\deps\\fm-644f4fdff406ea4a.exe",
+  "test_binary_sha256": "8200A32A1269B58D1F1E5D950286BAB64151238FD1728A8515E10208022DA118",
+  "preview_binary_sha256": "69C150C84B200AB6D40C6146436989D23CF797D57F90AF3EB6B4EC547D6DE963",
+  "regular_suite": {
+    "passed": 214,
+    "failed": 0,
+    "ignored": 6
+  },
+  "cohorts": {
+    "normal": {
+      "report_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-normal.json",
+      "sha256": "96bfe6a8228a22bcb1449838fa89dc4b61a5745131daff4d97167940c7a9b846",
+      "log_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-normal.log",
+      "complete_seasons": 6,
+      "seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ],
+        [
+          42,
+          2026
+        ],
+        [
+          42,
+          2027
+        ],
+        [
+          91,
+          2026
+        ],
+        [
+          91,
+          2027
+        ]
+      ],
+      "seconds": 341.96,
+      "exit_code": 0,
+      "checked_match_ledgers": 58903
+    },
+    "holdout": {
+      "report_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-holdout.json",
+      "sha256": "4edf5b1d00d0200f9e08ef6d60f3f49d2c8b8861f2b73b51c580a23b7c2fd1f6",
+      "log_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-holdout.log",
+      "complete_seasons": 4,
+      "seed_years": [
+        [
+          31337,
+          2026
+        ],
+        [
+          31337,
+          2027
+        ],
+        [
+          8675309,
+          2026
+        ],
+        [
+          8675309,
+          2027
+        ]
+      ],
+      "seconds": 256.67,
+      "exit_code": 0,
+      "checked_match_ledgers": 39252
+    },
+    "prodigy": {
+      "report_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-prodigy.json",
+      "sha256": "aa0218b9adc4c526997fa2310536794883c17d0afa326f28facbdd178928c6a1",
+      "log_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-prodigy.log",
+      "complete_seasons": 4,
+      "seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ],
+        [
+          42,
+          2026
+        ],
+        [
+          42,
+          2027
+        ]
+      ],
+      "seconds": 255.65,
+      "exit_code": 0,
+      "checked_match_ledgers": 39262
+    },
+    "batch": {
+      "report_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-batch.json",
+      "sha256": "ed7fc9d6f80237fa5f712cc1c292745c37d523f5645c40ae45fd4f4d6f4d46ef",
+      "log_path": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-validation\\ucl-completion-final-batch.log",
+      "complete_seasons": 4,
+      "seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ],
+        [
+          42,
+          2026
+        ],
+        [
+          42,
+          2027
+        ]
+      ],
+      "seconds": 74.06,
+      "exit_code": 0,
+      "checked_match_ledgers": null
+    }
+  },
+  "limits": "Batch enforces 189 UCL matches internally but does not export the complete per-match ledger in its compact output. Web cohorts export and reconcile it; fixture and roster changes also change RNG consumption."
+}

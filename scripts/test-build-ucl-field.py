@@ -8,6 +8,16 @@ spec.loader.exec_module(module)
 
 
 class FieldCoverageTests(unittest.TestCase):
+    def test_labelled_identity_supplement_closes_coverage_without_claiming_published_ratings(self):
+        supplement={'players':[{'club':'Club 0'} for _ in range(18)]}
+        result=module.build(self.source(),[],estimate_source=supplement)
+        self.assertEqual(result['rated_squad_coverage'],0)
+        self.assertEqual(result['real_identity_squad_coverage'],1)
+        club=result['clubs'][0]
+        self.assertEqual(club['coverage'],'real_identity_squad_with_estimated_attributes')
+        self.assertIn('NOT published FotMob',club['attribute_provenance'])
+        self.assertEqual(club['source_profile_count'],0)
+
     def source(self):
         return {"details": {"selectedSeason": "2026/2027"}, "table": [{"data": {"table": {
             "all": [{"id": 2000000 + i, "name": f"Club {i}"} for i in range(36)]}}}]}

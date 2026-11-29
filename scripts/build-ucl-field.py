@@ -32,7 +32,7 @@ POTS = {team: pot for pot, teams in enumerate([
 ], 1) for team in teams}
 
 
-def build(source, players, squad_sources=None):
+def build(source, players, squad_sources=None, estimate_source=None):
     payload = source.get("payload", source)
     season = payload.get("details", {}).get("selectedSeason")
     tables = payload.get("table") or []
@@ -51,6 +51,7 @@ def build(source, players, squad_sources=None):
         elif float(player.get("overall_rating") or 0) >= 40:
             real[club].append(player)
     clubs = []
+    supplements=Counter(p['club'] for p in (estimate_source or {}).get('players',[]))
     for row in sorted(rows, key=lambda row: int(row["id"])):
         team_id = int(row["id"])
         database_name = ALIASES.get(team_id, row["name"])
@@ -62,8 +63,13 @@ def build(source, players, squad_sources=None):
             "source_profile_count": len(profiles),
             "synthetic_profile_count": generated[database_name],
             "coverage": "rated_database_squad" if len(profiles) >= 11 else "missing_rated_squad",
+            "fotmob_identity_supplement_count": supplements[database_name],
             "source_pot": POTS.get(team_id) if season == "2026/2027" else None,
         }
+        if club['coverage']=='missing_rated_squad' and supplements[database_name]>=18:
+            club['coverage']='real_identity_squad_with_estimated_attributes'
+            club['attribute_provenance']='User-approved engine estimates, NOT published FotMob attributes; existing matched rated profiles are retained at runtime.'
+            club['estimate_source']='data/benchmarks/fotmob-squad-estimates.json'
         if team_id in (squad_sources or {}):
             raw = squad_sources[team_id]
             data = raw.get("payload", raw)
@@ -84,10 +90,11 @@ def build(source, players, squad_sources=None):
         "pot_source": POT_SOURCE if season == "2026/2027" else None,
         "scope": "League-phase identities only; not qualifiers, match results or game attributes",
         "rated_squad_coverage": sum(c["coverage"] == "rated_database_squad" for c in clubs),
+        "real_identity_squad_coverage": sum(c['coverage']!='missing_rated_squad' for c in clubs),
         "clubs": clubs,
         "limitations": [
             "Database attributes remain the existing FC-style snapshot, not FotMob attributes.",
-            "Sourced roster identities without rated profiles are not fabricated into playable players.",
+            "Verified roster identities may use the separately labelled, user-approved engine estimate supplement; those attributes are not claimed as published FotMob ratings.",
             "Missing squad routes remain missing; synthetic database rows do not close a coverage gap.",
         ],
     }
@@ -98,6 +105,7 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--players", type=Path, default=Path("data/players.csv"))
     parser.add_argument("--squad-source", action="append", default=[], metavar="ID=PATH")
+    parser.add_argument('--estimate-source',type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     squads = {}
@@ -105,11 +113,13 @@ def main():
         team_id, path = item.split("=", 1)
         squads[int(team_id)] = json.loads(Path(path).read_text(encoding="utf-8"))
     with args.players.open(encoding="utf-8-sig", newline="") as handle:
-        result = build(json.loads(args.source.read_text(encoding="utf-8")), csv.DictReader(handle), squads)
+        result = build(json.loads(args.source.read_text(encoding="utf-8")), csv.DictReader(handle), squads,
+                       json.loads(args.estimate_source.read_text(encoding='utf8')) if args.estimate_source else None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"season": result["season"], "rated_squads": result["rated_squad_coverage"],
-                      "missing": [c["name"] for c in result["clubs"] if c["coverage"] != "rated_database_squad"]}))
+                      "real_identity_squads":result['real_identity_squad_coverage'],
+                      "missing": [c["name"] for c in result["clubs"] if c["coverage"] == "missing_rated_squad"]}))
 
 
 if __name__ == "__main__":

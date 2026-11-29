@@ -1,5 +1,27 @@
 # Shared simulation fixes and validation
 
+## Current award/history checkpoint (2026-11-29)
+
+See `docs/award-balance-v5-validation.md` for the latest unique-action midfield
+correction: 221 passing Rust tests, ten normal/two separate prodigy seasons,
+149 independently reconstructed midfield records and identical before/after
+normal player/league aggregate ledgers. Normal top-30 means are now GK/DEF/MID/FWD
+0/4.5/14.9/10.6; this is an observation, not a quota. Its tables retain
+per-league rates, all-player scorer/assist tails, missing penalty coverage,
+run/report hashes and browser checks of disposable preview 8132.
+
+The preceding `docs/award-balance-v4-validation.md` retains the keeper-budget
+and World Cup decisive-event work plus the rejected 0.80 shot-volume
+experiment. This checkpoint
+supersedes the current-status claims in historical sections below: extra time
+and shootouts are now simulated and the two formerly missing UCL squads use
+explicitly disclosed stat-derived attribute estimates. Full calibration is
+**not** accepted: elite league finishing is 1.17605 goals/xG, the normal UCL
+leading-scorer range reaches 23, the separate prodigy finishing cohort is
+1.28324, and no goalkeeper reaches the normal top 30. Finishing, opportunity
+tails and non-scoring award balance remain open; no universal shot cut was
+introduced to conceal them.
+
 ## UCL field and rollover follow-up (2026-11-29)
 
 See `docs/ucl-realism-validation.md` for the source-roster, access-model and

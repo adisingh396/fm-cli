@@ -1,0 +1,6525 @@
+{
+  "schema": "fotmob-identity-engine-estimates-v1",
+  "retrieved_at": "2026-11-29",
+  "consent": "User explicitly approved labelled engine attribute estimates on 2026-11-29",
+  "model": {
+    "name": "market-and-role-prior-v1",
+    "role_priors": {
+      "GK": {
+        "pace": 67.0,
+        "shooting": 65.0,
+        "passing": 64.0,
+        "dribbling": 67.0,
+        "defending": 35.0,
+        "physicality": 65.0,
+        "movement_acceleration": 35.0,
+        "movement_sprint_speed": 35.0,
+        "attacking_finishing": 9.0,
+        "power_shot_power": 48.0,
+        "power_long_shots": 9.0,
+        "attacking_volleys": 9.0,
+        "attacking_short_passing": 28.0,
+        "skill_long_passing": 27.0,
+        "mentality_vision": 41.0,
+        "attacking_crossing": 13.0,
+        "skill_dribbling": 13.0,
+        "skill_ball_control": 19.0,
+        "movement_agility": 36.0,
+        "movement_balance": 40.0,
+        "defending_standing_tackle": 13.0,
+        "defending_sliding_tackle": 13.0,
+        "mentality_interceptions": 13.0,
+        "defending_awareness": 11.0,
+        "attacking_heading_accuracy": 13.0,
+        "power_strength": 61.0,
+        "power_stamina": 28.0,
+        "mentality_composure": 38.0,
+        "goalkeeping_diving": 67.0,
+        "goalkeeping_handling": 65.0,
+        "goalkeeping_kicking": 64.0,
+        "goalkeeping_reflexes": 67.0,
+        "goalkeeping_positioning": 65.0,
+        "overall": 66.0
+      },
+      "CB": {
+        "pace": 68.0,
+        "shooting": 40.0,
+        "passing": 55.0,
+        "dribbling": 59.0,
+        "defending": 65.0,
+        "physicality": 70.0,
+        "movement_acceleration": 67.0,
+        "movement_sprint_speed": 68.0,
+        "attacking_finishing": 36.0,
+        "power_shot_power": 51.0,
+        "power_long_shots": 38.0,
+        "attacking_volleys": 34.0,
+        "attacking_short_passing": 63.0,
+        "skill_long_passing": 58.0,
+        "mentality_vision": 49.0,
+        "attacking_crossing": 55.0,
+        "skill_dribbling": 57.0,
+        "skill_ball_control": 62.0,
+        "movement_agility": 62.0,
+        "movement_balance": 63.0,
+        "defending_standing_tackle": 66.0,
+        "defending_sliding_tackle": 64.0,
+        "mentality_interceptions": 64.0,
+        "defending_awareness": 64.0,
+        "attacking_heading_accuracy": 63.0,
+        "power_strength": 73.0,
+        "power_stamina": 69.0,
+        "mentality_composure": 59.0,
+        "goalkeeping_diving": 10.0,
+        "goalkeeping_handling": 10.0,
+        "goalkeeping_kicking": 10.0,
+        "goalkeeping_reflexes": 10.0,
+        "goalkeeping_positioning": 10.0,
+        "overall": 67.0
+      },
+      "CM": {
+        "pace": 70.0,
+        "shooting": 60.0,
+        "passing": 63.0,
+        "dribbling": 67.0,
+        "defending": 57.0,
+        "physicality": 64.0,
+        "movement_acceleration": 70.0,
+        "movement_sprint_speed": 69.0,
+        "attacking_finishing": 60.0,
+        "power_shot_power": 64.0,
+        "power_long_shots": 60.0,
+        "attacking_volleys": 52.0,
+        "attacking_short_passing": 67.0,
+        "skill_long_passing": 64.0,
+        "mentality_vision": 64.0,
+        "attacking_crossing": 60.0,
+        "skill_dribbling": 67.0,
+        "skill_ball_control": 68.0,
+        "movement_agility": 72.0,
+        "movement_balance": 72.0,
+        "defending_standing_tackle": 60.0,
+        "defending_sliding_tackle": 56.0,
+        "mentality_interceptions": 58.0,
+        "defending_awareness": 56.0,
+        "attacking_heading_accuracy": 52.0,
+        "power_strength": 63.0,
+        "power_stamina": 70.0,
+        "mentality_composure": 63.0,
+        "goalkeeping_diving": 10.0,
+        "goalkeeping_handling": 10.0,
+        "goalkeeping_kicking": 10.0,
+        "goalkeeping_reflexes": 10.0,
+        "goalkeeping_positioning": 10.0,
+        "overall": 67.0
+      },
+      "ST": {
+        "pace": 73.0,
+        "shooting": 65.0,
+        "passing": 56.0,
+        "dribbling": 66.0,
+        "defending": 31.0,
+        "physicality": 66.0,
+        "movement_acceleration": 73.0,
+        "movement_sprint_speed": 74.0,
+        "attacking_finishing": 67.0,
+        "power_shot_power": 68.0,
+        "power_long_shots": 62.0,
+        "attacking_volleys": 60.0,
+        "attacking_short_passing": 62.0,
+        "skill_long_passing": 52.0,
+        "mentality_vision": 58.0,
+        "attacking_crossing": 53.0,
+        "skill_dribbling": 66.0,
+        "skill_ball_control": 66.0,
+        "movement_agility": 70.0,
+        "movement_balance": 67.0,
+        "defending_standing_tackle": 28.0,
+        "defending_sliding_tackle": 25.0,
+        "mentality_interceptions": 25.0,
+        "defending_awareness": 27.0,
+        "attacking_heading_accuracy": 63.0,
+        "power_strength": 70.0,
+        "power_stamina": 65.0,
+        "mentality_composure": 62.0,
+        "goalkeeping_diving": 10.0,
+        "goalkeeping_handling": 10.0,
+        "goalkeeping_kicking": 10.0,
+        "goalkeeping_reflexes": 10.0,
+        "goalkeeping_positioning": 10.0,
+        "overall": 67.0
+      }
+    },
+    "limitations": "Not a calibrated attribute provider. Null measurements stay null; engine imputations are estimates, including foot/height where missing."
+  },
+  "sources": [
+    {
+      "retrieved_at": "2026-11-29",
+      "team_id": 6019,
+      "source": "https://www.fotmob.com/api/data/teams?id=6019&ccode3=INT",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga"
+    },
+    {
+      "retrieved_at": "2026-11-29",
+      "team_id": 951893,
+      "source": "https://www.fotmob.com/api/data/matchDetails?matchId=6106421",
+      "team_route_status": "squad unavailable; roster recovered from verified team side of match",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League"
+    }
+  ],
+  "players": [
+    {
+      "id": 1072191,
+      "name": "Aleksandar Popović",
+      "birthdate": "1999-09-27T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Serbia",
+      "market_value": 1077606,
+      "preferred_foot": null,
+      "height": 190,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 5
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 4
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.28
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 720
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_keepers",
+        "title": "Stats compared to other keepers",
+        "items": [
+          {
+            "key": "keeper_sweeper_actions",
+            "title": "Sweeper actions",
+            "value": 0.63
+          },
+          {
+            "key": "goals_conceded",
+            "title": "Goals conceded",
+            "value": 0.88
+          },
+          {
+            "key": "save_percentage",
+            "title": "Save percentage",
+            "value": 0.82
+          },
+          {
+            "key": "keeper_high_claim",
+            "title": "High claims",
+            "value": 0.21
+          },
+          {
+            "key": "clean_sheet",
+            "title": "Clean sheets",
+            "value": 0.91
+          },
+          {
+            "key": "long_ball_succeeeded_accuracy",
+            "title": "Long ball percentage",
+            "value": 0.92
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1072191",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 68,
+        "pace": 69,
+        "shooting": 67,
+        "passing": 66,
+        "dribbling": 69,
+        "defending": 37,
+        "physicality": 67,
+        "movement_acceleration": 37,
+        "movement_sprint_speed": 37,
+        "attacking_finishing": 11,
+        "power_shot_power": 50,
+        "power_long_shots": 11,
+        "attacking_volleys": 11,
+        "attacking_short_passing": 30,
+        "skill_long_passing": 29,
+        "mentality_vision": 43,
+        "attacking_crossing": 15,
+        "skill_dribbling": 15,
+        "skill_ball_control": 21,
+        "movement_agility": 38,
+        "movement_balance": 42,
+        "defending_standing_tackle": 15,
+        "defending_sliding_tackle": 15,
+        "mentality_interceptions": 15,
+        "defending_awareness": 13,
+        "attacking_heading_accuracy": 15,
+        "power_strength": 63,
+        "power_stamina": 30,
+        "mentality_composure": 40,
+        "goalkeeping_diving": 70,
+        "goalkeeping_handling": 70,
+        "goalkeeping_kicking": 70,
+        "goalkeeping_reflexes": 70,
+        "goalkeeping_positioning": 70
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 657935,
+      "name": "Matús Macík",
+      "birthdate": "1993-05-19T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Slovakia",
+      "market_value": 71264,
+      "preferred_foot": null,
+      "height": 198,
+      "age": 33,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 1
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 5
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.86
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 4
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 360
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=657935",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 57,
+        "pace": 58,
+        "shooting": 56,
+        "passing": 55,
+        "dribbling": 58,
+        "defending": 26,
+        "physicality": 56,
+        "movement_acceleration": 26,
+        "movement_sprint_speed": 26,
+        "attacking_finishing": 8,
+        "power_shot_power": 39,
+        "power_long_shots": 8,
+        "attacking_volleys": 8,
+        "attacking_short_passing": 19,
+        "skill_long_passing": 18,
+        "mentality_vision": 32,
+        "attacking_crossing": 8,
+        "skill_dribbling": 8,
+        "skill_ball_control": 10,
+        "movement_agility": 27,
+        "movement_balance": 31,
+        "defending_standing_tackle": 8,
+        "defending_sliding_tackle": 8,
+        "mentality_interceptions": 8,
+        "defending_awareness": 8,
+        "attacking_heading_accuracy": 8,
+        "power_strength": 52,
+        "power_stamina": 19,
+        "mentality_composure": 29,
+        "goalkeeping_diving": 57,
+        "goalkeeping_handling": 57,
+        "goalkeeping_kicking": 57,
+        "goalkeeping_reflexes": 57,
+        "goalkeeping_positioning": 57
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 862024,
+      "name": "Dominik Takác",
+      "birthdate": "1999-01-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Slovakia",
+      "market_value": 1533931,
+      "preferred_foot": "Left",
+      "height": 195,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 2
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 11
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.18
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 720
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_keepers",
+        "title": "Stats compared to other keepers",
+        "items": [
+          {
+            "key": "keeper_sweeper_actions",
+            "title": "Sweeper actions",
+            "value": 0.05
+          },
+          {
+            "key": "goals_conceded",
+            "title": "Goals conceded",
+            "value": 0.54
+          },
+          {
+            "key": "save_percentage",
+            "title": "Save percentage",
+            "value": 0.27
+          },
+          {
+            "key": "keeper_high_claim",
+            "title": "High claims",
+            "value": 0.06
+          },
+          {
+            "key": "clean_sheet",
+            "title": "Clean sheets",
+            "value": 0.75
+          },
+          {
+            "key": "long_ball_succeeeded_accuracy",
+            "title": "Long ball percentage",
+            "value": 0.43
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=862024",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 66,
+        "pace": 67,
+        "shooting": 65,
+        "passing": 64,
+        "dribbling": 67,
+        "defending": 35,
+        "physicality": 65,
+        "movement_acceleration": 35,
+        "movement_sprint_speed": 35,
+        "attacking_finishing": 9,
+        "power_shot_power": 48,
+        "power_long_shots": 9,
+        "attacking_volleys": 9,
+        "attacking_short_passing": 28,
+        "skill_long_passing": 27,
+        "mentality_vision": 41,
+        "attacking_crossing": 13,
+        "skill_dribbling": 13,
+        "skill_ball_control": 19,
+        "movement_agility": 36,
+        "movement_balance": 40,
+        "defending_standing_tackle": 13,
+        "defending_sliding_tackle": 13,
+        "mentality_interceptions": 13,
+        "defending_awareness": 11,
+        "attacking_heading_accuracy": 13,
+        "power_strength": 61,
+        "power_stamina": 28,
+        "mentality_composure": 38,
+        "goalkeeping_diving": 64,
+        "goalkeeping_handling": 64,
+        "goalkeeping_kicking": 64,
+        "goalkeeping_reflexes": 64,
+        "goalkeeping_positioning": 64
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 949877,
+      "name": "Samuel Kozlovský",
+      "birthdate": "1999-11-19T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Slovakia",
+      "market_value": 356148,
+      "preferred_foot": "Left",
+      "height": 182,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 664
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.23
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.44
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.86
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.69
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.59
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.26
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.84
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=949877",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 64,
+        "pace": 65,
+        "shooting": 35,
+        "passing": 52,
+        "dribbling": 56,
+        "defending": 64,
+        "physicality": 67,
+        "movement_acceleration": 64,
+        "movement_sprint_speed": 65,
+        "attacking_finishing": 31,
+        "power_shot_power": 46,
+        "power_long_shots": 33,
+        "attacking_volleys": 29,
+        "attacking_short_passing": 60,
+        "skill_long_passing": 55,
+        "mentality_vision": 46,
+        "attacking_crossing": 52,
+        "skill_dribbling": 54,
+        "skill_ball_control": 59,
+        "movement_agility": 59,
+        "movement_balance": 60,
+        "defending_standing_tackle": 65,
+        "defending_sliding_tackle": 63,
+        "mentality_interceptions": 63,
+        "defending_awareness": 63,
+        "attacking_heading_accuracy": 60,
+        "power_strength": 70,
+        "power_stamina": 66,
+        "mentality_composure": 56,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 264221,
+      "name": "Kevin Wimmer",
+      "birthdate": "1992-11-15T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Austria",
+      "market_value": 99732,
+      "preferred_foot": "Left",
+      "height": 187,
+      "age": 34,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 8
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 778
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.33
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.96
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.06
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.29
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.98
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=264221",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 60,
+        "pace": 61,
+        "shooting": 31,
+        "passing": 52,
+        "dribbling": 52,
+        "defending": 55,
+        "physicality": 63,
+        "movement_acceleration": 60,
+        "movement_sprint_speed": 61,
+        "attacking_finishing": 27,
+        "power_shot_power": 42,
+        "power_long_shots": 29,
+        "attacking_volleys": 25,
+        "attacking_short_passing": 60,
+        "skill_long_passing": 55,
+        "mentality_vision": 46,
+        "attacking_crossing": 52,
+        "skill_dribbling": 50,
+        "skill_ball_control": 55,
+        "movement_agility": 55,
+        "movement_balance": 56,
+        "defending_standing_tackle": 56,
+        "defending_sliding_tackle": 54,
+        "mentality_interceptions": 54,
+        "defending_awareness": 54,
+        "attacking_heading_accuracy": 56,
+        "power_strength": 66,
+        "power_stamina": 62,
+        "mentality_composure": 52,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 315814,
+      "name": "Kenan Bajrič",
+      "birthdate": "1994-12-20T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Slovenia",
+      "market_value": 998988,
+      "preferred_foot": "Right",
+      "height": 188,
+      "age": 31,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 12
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 995
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.51
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.9
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.12
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.07
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.6
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.65
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=315814",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 68,
+        "pace": 69,
+        "shooting": 40,
+        "passing": 59,
+        "dribbling": 60,
+        "defending": 63,
+        "physicality": 71,
+        "movement_acceleration": 68,
+        "movement_sprint_speed": 69,
+        "attacking_finishing": 36,
+        "power_shot_power": 51,
+        "power_long_shots": 38,
+        "attacking_volleys": 34,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 62,
+        "mentality_vision": 53,
+        "attacking_crossing": 59,
+        "skill_dribbling": 58,
+        "skill_ball_control": 63,
+        "movement_agility": 63,
+        "movement_balance": 64,
+        "defending_standing_tackle": 64,
+        "defending_sliding_tackle": 62,
+        "mentality_interceptions": 62,
+        "defending_awareness": 62,
+        "attacking_heading_accuracy": 64,
+        "power_strength": 74,
+        "power_stamina": 70,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 922722,
+      "name": "Svetozar Marković",
+      "birthdate": "2000-03-24T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Serbia",
+      "market_value": 1641608,
+      "preferred_foot": "Right",
+      "height": 184,
+      "age": 26,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 940
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.14
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.18
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.19
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.06
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.82
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.1
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.29
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=922722",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 69,
+        "pace": 70,
+        "shooting": 39,
+        "passing": 54,
+        "dribbling": 61,
+        "defending": 63,
+        "physicality": 72,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 35,
+        "power_shot_power": 50,
+        "power_long_shots": 37,
+        "attacking_volleys": 33,
+        "attacking_short_passing": 62,
+        "skill_long_passing": 57,
+        "mentality_vision": 48,
+        "attacking_crossing": 54,
+        "skill_dribbling": 59,
+        "skill_ball_control": 64,
+        "movement_agility": 64,
+        "movement_balance": 65,
+        "defending_standing_tackle": 64,
+        "defending_sliding_tackle": 62,
+        "mentality_interceptions": 62,
+        "defending_awareness": 62,
+        "attacking_heading_accuracy": 65,
+        "power_strength": 75,
+        "power_stamina": 71,
+        "mentality_composure": 61,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1820841,
+      "name": "Matús Tomásko",
+      "birthdate": "2009-11-30T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "defender",
+        "key": null
+      },
+      "country": "Slovakia",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 16,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 1
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 28
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 5.84
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1820841",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 59,
+        "pace": 60,
+        "shooting": 32,
+        "passing": 47,
+        "dribbling": 51,
+        "defending": 57,
+        "physicality": 62,
+        "movement_acceleration": 59,
+        "movement_sprint_speed": 60,
+        "attacking_finishing": 28,
+        "power_shot_power": 43,
+        "power_long_shots": 30,
+        "attacking_volleys": 26,
+        "attacking_short_passing": 55,
+        "skill_long_passing": 50,
+        "mentality_vision": 41,
+        "attacking_crossing": 47,
+        "skill_dribbling": 49,
+        "skill_ball_control": 54,
+        "movement_agility": 54,
+        "movement_balance": 55,
+        "defending_standing_tackle": 58,
+        "defending_sliding_tackle": 56,
+        "mentality_interceptions": 56,
+        "defending_awareness": 56,
+        "attacking_heading_accuracy": 55,
+        "power_strength": 65,
+        "power_stamina": 61,
+        "mentality_composure": 51,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 888966,
+      "name": "César Blackman",
+      "birthdate": "1998-04-02T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Back",
+        "key": "rightback"
+      },
+      "country": "Panama",
+      "market_value": 1525823,
+      "preferred_foot": "Right",
+      "height": 174,
+      "age": 28,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 4
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 686
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.52
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.59
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.37
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.55
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.34
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.38
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=888966",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 69,
+        "pace": 70,
+        "shooting": 41,
+        "passing": 58,
+        "dribbling": 61,
+        "defending": 64,
+        "physicality": 72,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 37,
+        "power_shot_power": 52,
+        "power_long_shots": 39,
+        "attacking_volleys": 35,
+        "attacking_short_passing": 66,
+        "skill_long_passing": 61,
+        "mentality_vision": 52,
+        "attacking_crossing": 58,
+        "skill_dribbling": 59,
+        "skill_ball_control": 64,
+        "movement_agility": 64,
+        "movement_balance": 65,
+        "defending_standing_tackle": 65,
+        "defending_sliding_tackle": 63,
+        "mentality_interceptions": 63,
+        "defending_awareness": 63,
+        "attacking_heading_accuracy": 65,
+        "power_strength": 75,
+        "power_stamina": 71,
+        "mentality_composure": 61,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1513367,
+      "name": "Sahmkou Camara",
+      "birthdate": "2003-06-10T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Guinea",
+      "market_value": 679056,
+      "preferred_foot": "Right",
+      "height": 193,
+      "age": 23,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 1
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 2
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 161
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.62
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.43
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.72
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.04
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.77
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1513367",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 65,
+        "pace": 66,
+        "shooting": 34,
+        "passing": 56,
+        "dribbling": 57,
+        "defending": 65,
+        "physicality": 68,
+        "movement_acceleration": 65,
+        "movement_sprint_speed": 66,
+        "attacking_finishing": 30,
+        "power_shot_power": 45,
+        "power_long_shots": 32,
+        "attacking_volleys": 28,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 59,
+        "mentality_vision": 50,
+        "attacking_crossing": 56,
+        "skill_dribbling": 55,
+        "skill_ball_control": 60,
+        "movement_agility": 60,
+        "movement_balance": 61,
+        "defending_standing_tackle": 66,
+        "defending_sliding_tackle": 64,
+        "mentality_interceptions": 64,
+        "defending_awareness": 64,
+        "attacking_heading_accuracy": 61,
+        "power_strength": 71,
+        "power_stamina": 67,
+        "mentality_composure": 57,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1045565,
+      "name": "Sandro Cruz",
+      "birthdate": "2001-05-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Angola",
+      "market_value": 815008,
+      "preferred_foot": "Left",
+      "height": 181,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 9
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 770
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.42
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.5
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.62
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.52
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.58
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1045565",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 67,
+        "pace": 68,
+        "shooting": 39,
+        "passing": 55,
+        "dribbling": 59,
+        "defending": 65,
+        "physicality": 70,
+        "movement_acceleration": 67,
+        "movement_sprint_speed": 68,
+        "attacking_finishing": 35,
+        "power_shot_power": 50,
+        "power_long_shots": 37,
+        "attacking_volleys": 33,
+        "attacking_short_passing": 63,
+        "skill_long_passing": 58,
+        "mentality_vision": 49,
+        "attacking_crossing": 55,
+        "skill_dribbling": 57,
+        "skill_ball_control": 62,
+        "movement_agility": 62,
+        "movement_balance": 63,
+        "defending_standing_tackle": 66,
+        "defending_sliding_tackle": 64,
+        "mentality_interceptions": 64,
+        "defending_awareness": 64,
+        "attacking_heading_accuracy": 63,
+        "power_strength": 73,
+        "power_stamina": 69,
+        "mentality_composure": 59,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 951951,
+      "name": "Peter Pokorný",
+      "birthdate": "2001-08-08T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": 1108407,
+      "preferred_foot": "Right",
+      "height": 183,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 993
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.47
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.16
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.62
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.9
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.21
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.32
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.53
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=951951",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 69,
+        "pace": 72,
+        "shooting": 61,
+        "passing": 62,
+        "dribbling": 69,
+        "defending": 62,
+        "physicality": 66,
+        "movement_acceleration": 72,
+        "movement_sprint_speed": 71,
+        "attacking_finishing": 61,
+        "power_shot_power": 65,
+        "power_long_shots": 61,
+        "attacking_volleys": 53,
+        "attacking_short_passing": 66,
+        "skill_long_passing": 63,
+        "mentality_vision": 63,
+        "attacking_crossing": 59,
+        "skill_dribbling": 69,
+        "skill_ball_control": 70,
+        "movement_agility": 74,
+        "movement_balance": 74,
+        "defending_standing_tackle": 65,
+        "defending_sliding_tackle": 61,
+        "mentality_interceptions": 63,
+        "defending_awareness": 61,
+        "attacking_heading_accuracy": 54,
+        "power_strength": 65,
+        "power_stamina": 72,
+        "mentality_composure": 65,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1239580,
+      "name": "Rahim Ibrahim",
+      "birthdate": "2001-06-10T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Ghana",
+      "market_value": 1102882,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 9
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 693
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.25
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.33
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.73
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.52
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.94
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.79
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.2
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1239580",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 68,
+        "pace": 71,
+        "shooting": 63,
+        "passing": 63,
+        "dribbling": 68,
+        "defending": 58,
+        "physicality": 65,
+        "movement_acceleration": 71,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 63,
+        "power_shot_power": 67,
+        "power_long_shots": 63,
+        "attacking_volleys": 55,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 64,
+        "mentality_vision": 64,
+        "attacking_crossing": 60,
+        "skill_dribbling": 68,
+        "skill_ball_control": 69,
+        "movement_agility": 73,
+        "movement_balance": 73,
+        "defending_standing_tackle": 61,
+        "defending_sliding_tackle": 57,
+        "mentality_interceptions": 59,
+        "defending_awareness": 57,
+        "attacking_heading_accuracy": 53,
+        "power_strength": 64,
+        "power_stamina": 71,
+        "mentality_composure": 64,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 2093218,
+      "name": "Leo Hofstädter",
+      "birthdate": "2009-10-09T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 17,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 3
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 18
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.04
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=2093218",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 59,
+        "pace": 62,
+        "shooting": 52,
+        "passing": 55,
+        "dribbling": 59,
+        "defending": 49,
+        "physicality": 56,
+        "movement_acceleration": 62,
+        "movement_sprint_speed": 61,
+        "attacking_finishing": 52,
+        "power_shot_power": 56,
+        "power_long_shots": 52,
+        "attacking_volleys": 44,
+        "attacking_short_passing": 59,
+        "skill_long_passing": 56,
+        "mentality_vision": 56,
+        "attacking_crossing": 52,
+        "skill_dribbling": 59,
+        "skill_ball_control": 60,
+        "movement_agility": 64,
+        "movement_balance": 64,
+        "defending_standing_tackle": 52,
+        "defending_sliding_tackle": 48,
+        "mentality_interceptions": 50,
+        "defending_awareness": 48,
+        "attacking_heading_accuracy": 44,
+        "power_strength": 55,
+        "power_stamina": 62,
+        "mentality_composure": 55,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1201843,
+      "name": "Artur Gajdoš",
+      "birthdate": "2004-01-20T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": 966587,
+      "preferred_foot": null,
+      "height": 170,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 825
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.6
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.72
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.17
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.46
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.21
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.16
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.79
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1201843",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 68,
+        "pace": 71,
+        "shooting": 58,
+        "passing": 66,
+        "dribbling": 68,
+        "defending": 58,
+        "physicality": 65,
+        "movement_acceleration": 71,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 58,
+        "power_shot_power": 62,
+        "power_long_shots": 58,
+        "attacking_volleys": 50,
+        "attacking_short_passing": 70,
+        "skill_long_passing": 67,
+        "mentality_vision": 67,
+        "attacking_crossing": 63,
+        "skill_dribbling": 68,
+        "skill_ball_control": 69,
+        "movement_agility": 73,
+        "movement_balance": 73,
+        "defending_standing_tackle": 61,
+        "defending_sliding_tackle": 57,
+        "mentality_interceptions": 59,
+        "defending_awareness": 57,
+        "attacking_heading_accuracy": 53,
+        "power_strength": 64,
+        "power_stamina": 71,
+        "mentality_composure": 64,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 629539,
+      "name": "Jurij Medveděv",
+      "birthdate": "1996-06-18T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Czechia",
+      "market_value": 105834,
+      "preferred_foot": "Right",
+      "height": 180,
+      "age": 30,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 2
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 2
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 125
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.41
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.55
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.44
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.6
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.66
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=629539",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 58,
+        "pace": 61,
+        "shooting": 50,
+        "passing": 53,
+        "dribbling": 58,
+        "defending": 48,
+        "physicality": 55,
+        "movement_acceleration": 61,
+        "movement_sprint_speed": 60,
+        "attacking_finishing": 50,
+        "power_shot_power": 54,
+        "power_long_shots": 50,
+        "attacking_volleys": 42,
+        "attacking_short_passing": 57,
+        "skill_long_passing": 54,
+        "mentality_vision": 54,
+        "attacking_crossing": 50,
+        "skill_dribbling": 58,
+        "skill_ball_control": 59,
+        "movement_agility": 63,
+        "movement_balance": 63,
+        "defending_standing_tackle": 51,
+        "defending_sliding_tackle": 47,
+        "mentality_interceptions": 49,
+        "defending_awareness": 47,
+        "attacking_heading_accuracy": 43,
+        "power_strength": 54,
+        "power_stamina": 61,
+        "mentality_composure": 54,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 949092,
+      "name": "Alen Mustafić",
+      "birthdate": "1999-07-05T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Bosnia and Herzegovina",
+      "market_value": 107376,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 4
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 13
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 541
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.94
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.26
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.75
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.76
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.43
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.19
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.56
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=949092",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 59,
+        "pace": 62,
+        "shooting": 50,
+        "passing": 53,
+        "dribbling": 59,
+        "defending": 51,
+        "physicality": 56,
+        "movement_acceleration": 62,
+        "movement_sprint_speed": 61,
+        "attacking_finishing": 50,
+        "power_shot_power": 54,
+        "power_long_shots": 50,
+        "attacking_volleys": 42,
+        "attacking_short_passing": 57,
+        "skill_long_passing": 54,
+        "mentality_vision": 54,
+        "attacking_crossing": 50,
+        "skill_dribbling": 59,
+        "skill_ball_control": 60,
+        "movement_agility": 64,
+        "movement_balance": 64,
+        "defending_standing_tackle": 54,
+        "defending_sliding_tackle": 50,
+        "mentality_interceptions": 52,
+        "defending_awareness": 50,
+        "attacking_heading_accuracy": 44,
+        "power_strength": 55,
+        "power_stamina": 62,
+        "mentality_composure": 55,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 727101,
+      "name": "Cristian Martínez",
+      "birthdate": "1997-02-06T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Panama",
+      "market_value": 998988,
+      "preferred_foot": "Right",
+      "height": 170,
+      "age": 29,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 4
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 404
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.81
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.68
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.25
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.64
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.13
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.56
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=727101",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 66,
+        "pace": 69,
+        "shooting": 56,
+        "passing": 63,
+        "dribbling": 66,
+        "defending": 53,
+        "physicality": 63,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 68,
+        "attacking_finishing": 56,
+        "power_shot_power": 60,
+        "power_long_shots": 56,
+        "attacking_volleys": 48,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 64,
+        "mentality_vision": 64,
+        "attacking_crossing": 60,
+        "skill_dribbling": 66,
+        "skill_ball_control": 67,
+        "movement_agility": 71,
+        "movement_balance": 71,
+        "defending_standing_tackle": 56,
+        "defending_sliding_tackle": 52,
+        "mentality_interceptions": 54,
+        "defending_awareness": 52,
+        "attacking_heading_accuracy": 51,
+        "power_strength": 62,
+        "power_stamina": 69,
+        "mentality_composure": 62,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 630472,
+      "name": "Danylo Ignatenko",
+      "birthdate": "1997-03-13T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Ukraine",
+      "market_value": 496869,
+      "preferred_foot": "Right",
+      "height": 189,
+      "age": 29,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 7
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 453
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.22
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 4
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.45
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.89
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.92
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.51
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.7
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.96
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=630472",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 64,
+        "pace": 67,
+        "shooting": 59,
+        "passing": 60,
+        "dribbling": 64,
+        "defending": 57,
+        "physicality": 61,
+        "movement_acceleration": 67,
+        "movement_sprint_speed": 66,
+        "attacking_finishing": 59,
+        "power_shot_power": 63,
+        "power_long_shots": 59,
+        "attacking_volleys": 51,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 61,
+        "mentality_vision": 61,
+        "attacking_crossing": 57,
+        "skill_dribbling": 64,
+        "skill_ball_control": 65,
+        "movement_agility": 69,
+        "movement_balance": 69,
+        "defending_standing_tackle": 60,
+        "defending_sliding_tackle": 56,
+        "mentality_interceptions": 58,
+        "defending_awareness": 56,
+        "attacking_heading_accuracy": 49,
+        "power_strength": 60,
+        "power_stamina": 67,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1023982,
+      "name": "Daiki Matsuoka",
+      "birthdate": "2001-06-01T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Japan",
+      "market_value": 873283,
+      "preferred_foot": "Right",
+      "height": 170,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 10
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 14
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 889
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.41
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.4
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.59
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.43
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.95
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.93
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.28
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1023982",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 68,
+        "pace": 71,
+        "shooting": 64,
+        "passing": 63,
+        "dribbling": 68,
+        "defending": 57,
+        "physicality": 65,
+        "movement_acceleration": 71,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 64,
+        "power_shot_power": 68,
+        "power_long_shots": 64,
+        "attacking_volleys": 56,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 64,
+        "mentality_vision": 64,
+        "attacking_crossing": 60,
+        "skill_dribbling": 68,
+        "skill_ball_control": 69,
+        "movement_agility": 73,
+        "movement_balance": 73,
+        "defending_standing_tackle": 60,
+        "defending_sliding_tackle": 56,
+        "mentality_interceptions": 58,
+        "defending_awareness": 56,
+        "attacking_heading_accuracy": 53,
+        "power_strength": 64,
+        "power_stamina": 71,
+        "mentality_composure": 64,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1178468,
+      "name": "Mykola Kukharevych",
+      "birthdate": "2001-07-01T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Ukraine",
+      "market_value": 1179091,
+      "preferred_foot": "Right",
+      "height": 193,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 1
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 3
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 80
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.15
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.1
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.06
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.66
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.02
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.03
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1178468",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 67,
+        "pace": 73,
+        "shooting": 61,
+        "passing": 53,
+        "dribbling": 66,
+        "defending": 27,
+        "physicality": 66,
+        "movement_acceleration": 73,
+        "movement_sprint_speed": 74,
+        "attacking_finishing": 63,
+        "power_shot_power": 64,
+        "power_long_shots": 58,
+        "attacking_volleys": 56,
+        "attacking_short_passing": 59,
+        "skill_long_passing": 49,
+        "mentality_vision": 55,
+        "attacking_crossing": 50,
+        "skill_dribbling": 66,
+        "skill_ball_control": 66,
+        "movement_agility": 70,
+        "movement_balance": 67,
+        "defending_standing_tackle": 24,
+        "defending_sliding_tackle": 21,
+        "mentality_interceptions": 21,
+        "defending_awareness": 23,
+        "attacking_heading_accuracy": 63,
+        "power_strength": 70,
+        "power_stamina": 65,
+        "mentality_composure": 62,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1449716,
+      "name": "Nino Marcelli",
+      "birthdate": "2005-05-29T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Slovakia",
+      "market_value": 7206353,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 21,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 13
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 528
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.01
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.86
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.12
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.3
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.13
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.85
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.54
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1449716",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 73,
+        "pace": 79,
+        "shooting": 74,
+        "passing": 65,
+        "dribbling": 72,
+        "defending": 35,
+        "physicality": 72,
+        "movement_acceleration": 79,
+        "movement_sprint_speed": 80,
+        "attacking_finishing": 76,
+        "power_shot_power": 77,
+        "power_long_shots": 71,
+        "attacking_volleys": 69,
+        "attacking_short_passing": 71,
+        "skill_long_passing": 61,
+        "mentality_vision": 67,
+        "attacking_crossing": 62,
+        "skill_dribbling": 72,
+        "skill_ball_control": 72,
+        "movement_agility": 76,
+        "movement_balance": 73,
+        "defending_standing_tackle": 32,
+        "defending_sliding_tackle": 29,
+        "mentality_interceptions": 29,
+        "defending_awareness": 31,
+        "attacking_heading_accuracy": 69,
+        "power_strength": 76,
+        "power_stamina": 71,
+        "mentality_composure": 68,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 552700,
+      "name": "Tigran Barseghyan",
+      "birthdate": "1993-09-22T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Armenia",
+      "market_value": 543745,
+      "preferred_foot": "Left",
+      "height": 180,
+      "age": 33,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 10
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 14
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 897
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.48
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.77
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.24
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.88
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.95
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.72
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=552700",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 66,
+        "pace": 72,
+        "shooting": 68,
+        "passing": 58,
+        "dribbling": 65,
+        "defending": 28,
+        "physicality": 65,
+        "movement_acceleration": 72,
+        "movement_sprint_speed": 73,
+        "attacking_finishing": 70,
+        "power_shot_power": 71,
+        "power_long_shots": 65,
+        "attacking_volleys": 63,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 54,
+        "mentality_vision": 60,
+        "attacking_crossing": 55,
+        "skill_dribbling": 65,
+        "skill_ball_control": 65,
+        "movement_agility": 69,
+        "movement_balance": 66,
+        "defending_standing_tackle": 25,
+        "defending_sliding_tackle": 22,
+        "mentality_interceptions": 22,
+        "defending_awareness": 24,
+        "attacking_heading_accuracy": 62,
+        "power_strength": 69,
+        "power_stamina": 64,
+        "mentality_composure": 61,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1338948,
+      "name": "Roman Čerepkai",
+      "birthdate": "2002-04-06T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovakia",
+      "market_value": 616874,
+      "preferred_foot": null,
+      "height": 190,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 6
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 243
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.99
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.49
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.4
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.8
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.82
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.99
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1338948",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 65,
+        "pace": 71,
+        "shooting": 66,
+        "passing": 58,
+        "dribbling": 64,
+        "defending": 28,
+        "physicality": 64,
+        "movement_acceleration": 71,
+        "movement_sprint_speed": 72,
+        "attacking_finishing": 68,
+        "power_shot_power": 69,
+        "power_long_shots": 63,
+        "attacking_volleys": 61,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 54,
+        "mentality_vision": 60,
+        "attacking_crossing": 55,
+        "skill_dribbling": 64,
+        "skill_ball_control": 64,
+        "movement_agility": 68,
+        "movement_balance": 65,
+        "defending_standing_tackle": 25,
+        "defending_sliding_tackle": 22,
+        "mentality_interceptions": 22,
+        "defending_awareness": 24,
+        "attacking_heading_accuracy": 61,
+        "power_strength": 68,
+        "power_stamina": 63,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1614857,
+      "name": "Alasana Yirajang",
+      "birthdate": "2004-11-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "The Gambia",
+      "market_value": 1471093,
+      "preferred_foot": null,
+      "height": 184,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 7
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 247
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.36
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.35
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.12
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.82
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.31
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.23
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1614857",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 68,
+        "pace": 74,
+        "shooting": 64,
+        "passing": 56,
+        "dribbling": 67,
+        "defending": 29,
+        "physicality": 67,
+        "movement_acceleration": 74,
+        "movement_sprint_speed": 75,
+        "attacking_finishing": 66,
+        "power_shot_power": 67,
+        "power_long_shots": 61,
+        "attacking_volleys": 59,
+        "attacking_short_passing": 62,
+        "skill_long_passing": 52,
+        "mentality_vision": 58,
+        "attacking_crossing": 53,
+        "skill_dribbling": 67,
+        "skill_ball_control": 67,
+        "movement_agility": 71,
+        "movement_balance": 68,
+        "defending_standing_tackle": 26,
+        "defending_sliding_tackle": 23,
+        "mentality_interceptions": 23,
+        "defending_awareness": 25,
+        "attacking_heading_accuracy": 64,
+        "power_strength": 71,
+        "power_stamina": 66,
+        "mentality_composure": 63,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1959190,
+      "name": "Manasse Kianga",
+      "birthdate": "2002-03-18T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "England",
+      "market_value": null,
+      "preferred_foot": "Left",
+      "height": null,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 5
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 270
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.27
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1959190",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 60,
+        "pace": 66,
+        "shooting": 58,
+        "passing": 49,
+        "dribbling": 59,
+        "defending": 24,
+        "physicality": 59,
+        "movement_acceleration": 66,
+        "movement_sprint_speed": 67,
+        "attacking_finishing": 60,
+        "power_shot_power": 61,
+        "power_long_shots": 55,
+        "attacking_volleys": 53,
+        "attacking_short_passing": 55,
+        "skill_long_passing": 45,
+        "mentality_vision": 51,
+        "attacking_crossing": 46,
+        "skill_dribbling": 59,
+        "skill_ball_control": 59,
+        "movement_agility": 63,
+        "movement_balance": 60,
+        "defending_standing_tackle": 21,
+        "defending_sliding_tackle": 18,
+        "mentality_interceptions": 18,
+        "defending_awareness": 20,
+        "attacking_heading_accuracy": 56,
+        "power_strength": 63,
+        "power_stamina": 58,
+        "mentality_composure": 55,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1206542,
+      "name": "Suleiman Camara",
+      "birthdate": "2001-12-07T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "The Gambia",
+      "market_value": 1204790,
+      "preferred_foot": "Right",
+      "height": null,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 541
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.79
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.21
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.34
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.28
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.5
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.55
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.15
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1206542",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 67,
+        "pace": 73,
+        "shooting": 65,
+        "passing": 54,
+        "dribbling": 66,
+        "defending": 29,
+        "physicality": 66,
+        "movement_acceleration": 73,
+        "movement_sprint_speed": 74,
+        "attacking_finishing": 67,
+        "power_shot_power": 68,
+        "power_long_shots": 62,
+        "attacking_volleys": 60,
+        "attacking_short_passing": 60,
+        "skill_long_passing": 50,
+        "mentality_vision": 56,
+        "attacking_crossing": 51,
+        "skill_dribbling": 66,
+        "skill_ball_control": 66,
+        "movement_agility": 70,
+        "movement_balance": 67,
+        "defending_standing_tackle": 26,
+        "defending_sliding_tackle": 23,
+        "mentality_interceptions": 23,
+        "defending_awareness": 25,
+        "attacking_heading_accuracy": 63,
+        "power_strength": 70,
+        "power_stamina": 65,
+        "mentality_composure": 62,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1557209,
+      "name": "Alexej Maroš",
+      "birthdate": "2005-01-03T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Slovakia",
+      "market_value": 304701,
+      "preferred_foot": null,
+      "height": null,
+      "age": 21,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 532
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.21
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.44
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.46
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.15
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.18
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.69
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.21
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1557209",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 63,
+        "pace": 69,
+        "shooting": 63,
+        "passing": 52,
+        "dribbling": 62,
+        "defending": 24,
+        "physicality": 62,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 65,
+        "power_shot_power": 66,
+        "power_long_shots": 60,
+        "attacking_volleys": 58,
+        "attacking_short_passing": 58,
+        "skill_long_passing": 48,
+        "mentality_vision": 54,
+        "attacking_crossing": 49,
+        "skill_dribbling": 62,
+        "skill_ball_control": 62,
+        "movement_agility": 66,
+        "movement_balance": 63,
+        "defending_standing_tackle": 21,
+        "defending_sliding_tackle": 18,
+        "mentality_interceptions": 18,
+        "defending_awareness": 20,
+        "attacking_heading_accuracy": 59,
+        "power_strength": 66,
+        "power_stamina": 61,
+        "mentality_composure": 58,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1174724,
+      "name": "Adam Griger",
+      "birthdate": "2004-03-16T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovakia",
+      "market_value": 234093,
+      "preferred_foot": "Right",
+      "height": 194,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 6
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 497
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.68
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.17
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.46
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.26
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.14
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.17
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.04
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1174724",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 61,
+        "pace": 67,
+        "shooting": 56,
+        "passing": 47,
+        "dribbling": 60,
+        "defending": 23,
+        "physicality": 60,
+        "movement_acceleration": 67,
+        "movement_sprint_speed": 68,
+        "attacking_finishing": 58,
+        "power_shot_power": 59,
+        "power_long_shots": 53,
+        "attacking_volleys": 51,
+        "attacking_short_passing": 53,
+        "skill_long_passing": 43,
+        "mentality_vision": 49,
+        "attacking_crossing": 44,
+        "skill_dribbling": 60,
+        "skill_ball_control": 60,
+        "movement_agility": 64,
+        "movement_balance": 61,
+        "defending_standing_tackle": 20,
+        "defending_sliding_tackle": 17,
+        "mentality_interceptions": 17,
+        "defending_awareness": 19,
+        "attacking_heading_accuracy": 57,
+        "power_strength": 64,
+        "power_stamina": 59,
+        "mentality_composure": 56,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 338136,
+      "name": "Andraž Šporar",
+      "birthdate": "1994-02-27T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovenia",
+      "market_value": 1088376,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 32,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 8
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 736
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.29
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.63
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.37
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.08
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.94
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.86
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.48
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=338136",
+      "club": "Slovan Bratislava",
+      "league_name": "Slovak Superliga",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 68,
+        "pace": 74,
+        "shooting": 69,
+        "passing": 58,
+        "dribbling": 67,
+        "defending": 29,
+        "physicality": 67,
+        "movement_acceleration": 74,
+        "movement_sprint_speed": 75,
+        "attacking_finishing": 71,
+        "power_shot_power": 72,
+        "power_long_shots": 66,
+        "attacking_volleys": 64,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 54,
+        "mentality_vision": 60,
+        "attacking_crossing": 55,
+        "skill_dribbling": 67,
+        "skill_ball_control": 67,
+        "movement_agility": 71,
+        "movement_balance": 68,
+        "defending_standing_tackle": 26,
+        "defending_sliding_tackle": 23,
+        "mentality_interceptions": 23,
+        "defending_awareness": 25,
+        "attacking_heading_accuracy": 64,
+        "power_strength": 71,
+        "power_stamina": 66,
+        "mentality_composure": 63,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 489507,
+      "name": "Stas Pokatilov",
+      "birthdate": "1992-12-08T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Kazakhstan",
+      "market_value": 168697,
+      "preferred_foot": "Right",
+      "height": 190,
+      "age": 33,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=489507",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 60,
+        "pace": 61,
+        "shooting": 59,
+        "passing": 58,
+        "dribbling": 61,
+        "defending": 29,
+        "physicality": 59,
+        "movement_acceleration": 29,
+        "movement_sprint_speed": 29,
+        "attacking_finishing": 8,
+        "power_shot_power": 42,
+        "power_long_shots": 8,
+        "attacking_volleys": 8,
+        "attacking_short_passing": 22,
+        "skill_long_passing": 21,
+        "mentality_vision": 35,
+        "attacking_crossing": 8,
+        "skill_dribbling": 8,
+        "skill_ball_control": 13,
+        "movement_agility": 30,
+        "movement_balance": 34,
+        "defending_standing_tackle": 8,
+        "defending_sliding_tackle": 8,
+        "mentality_interceptions": 8,
+        "defending_awareness": 8,
+        "attacking_heading_accuracy": 8,
+        "power_strength": 55,
+        "power_stamina": 22,
+        "mentality_composure": 32,
+        "goalkeeping_diving": 60,
+        "goalkeeping_handling": 60,
+        "goalkeeping_kicking": 60,
+        "goalkeeping_reflexes": 60,
+        "goalkeeping_positioning": 60
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 542777,
+      "name": "Akim Zedadka",
+      "birthdate": "1995-05-30T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Back",
+        "key": "rightback"
+      },
+      "country": "Algeria",
+      "market_value": 325872,
+      "preferred_foot": "Right",
+      "height": 173,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.52
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.71
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.45
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.92
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.52
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=542777",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 62,
+        "pace": 63,
+        "shooting": 38,
+        "passing": 50,
+        "dribbling": 54,
+        "defending": 60,
+        "physicality": 65,
+        "movement_acceleration": 62,
+        "movement_sprint_speed": 63,
+        "attacking_finishing": 34,
+        "power_shot_power": 49,
+        "power_long_shots": 36,
+        "attacking_volleys": 32,
+        "attacking_short_passing": 58,
+        "skill_long_passing": 53,
+        "mentality_vision": 44,
+        "attacking_crossing": 50,
+        "skill_dribbling": 52,
+        "skill_ball_control": 57,
+        "movement_agility": 57,
+        "movement_balance": 58,
+        "defending_standing_tackle": 61,
+        "defending_sliding_tackle": 59,
+        "mentality_interceptions": 59,
+        "defending_awareness": 59,
+        "attacking_heading_accuracy": 58,
+        "power_strength": 68,
+        "power_stamina": 64,
+        "mentality_composure": 54,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 764834,
+      "name": "Steve Solvet",
+      "birthdate": "1996-03-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Guadeloupe",
+      "market_value": 551496,
+      "preferred_foot": "Right",
+      "height": 191,
+      "age": 30,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.35
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.51
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.99
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.85
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.81
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.25
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=764834",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 64,
+        "pace": 65,
+        "shooting": 39,
+        "passing": 51,
+        "dribbling": 56,
+        "defending": 66,
+        "physicality": 67,
+        "movement_acceleration": 64,
+        "movement_sprint_speed": 65,
+        "attacking_finishing": 35,
+        "power_shot_power": 50,
+        "power_long_shots": 37,
+        "attacking_volleys": 33,
+        "attacking_short_passing": 59,
+        "skill_long_passing": 54,
+        "mentality_vision": 45,
+        "attacking_crossing": 51,
+        "skill_dribbling": 54,
+        "skill_ball_control": 59,
+        "movement_agility": 59,
+        "movement_balance": 60,
+        "defending_standing_tackle": 67,
+        "defending_sliding_tackle": 65,
+        "mentality_interceptions": 65,
+        "defending_awareness": 65,
+        "attacking_heading_accuracy": 60,
+        "power_strength": 70,
+        "power_stamina": 66,
+        "mentality_composure": 56,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1489096,
+      "name": "Almeida",
+      "birthdate": "2000-01-15T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Brazil",
+      "market_value": 481784,
+      "preferred_foot": "Left",
+      "height": 189,
+      "age": 26,
+      "league": {
+        "leagueId": 185,
+        "leagueName": "Liga Portugal 2",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 520
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.32
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.34
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.31
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.05
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.18
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1489096",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 63,
+        "pace": 64,
+        "shooting": 32,
+        "passing": 50,
+        "dribbling": 55,
+        "defending": 59,
+        "physicality": 66,
+        "movement_acceleration": 63,
+        "movement_sprint_speed": 64,
+        "attacking_finishing": 28,
+        "power_shot_power": 43,
+        "power_long_shots": 30,
+        "attacking_volleys": 26,
+        "attacking_short_passing": 58,
+        "skill_long_passing": 53,
+        "mentality_vision": 44,
+        "attacking_crossing": 50,
+        "skill_dribbling": 53,
+        "skill_ball_control": 58,
+        "movement_agility": 58,
+        "movement_balance": 59,
+        "defending_standing_tackle": 60,
+        "defending_sliding_tackle": 58,
+        "mentality_interceptions": 58,
+        "defending_awareness": 58,
+        "attacking_heading_accuracy": 59,
+        "power_strength": 69,
+        "power_stamina": 65,
+        "mentality_composure": 55,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 823121,
+      "name": "Tymoteusz Puchacz",
+      "birthdate": "1999-01-23T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Poland",
+      "market_value": 1572631,
+      "preferred_foot": "Left",
+      "height": 176,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.3
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.71
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.32
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.38
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=823121",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 68,
+        "pace": 69,
+        "shooting": 40,
+        "passing": 59,
+        "dribbling": 60,
+        "defending": 68,
+        "physicality": 71,
+        "movement_acceleration": 68,
+        "movement_sprint_speed": 69,
+        "attacking_finishing": 36,
+        "power_shot_power": 51,
+        "power_long_shots": 38,
+        "attacking_volleys": 34,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 62,
+        "mentality_vision": 53,
+        "attacking_crossing": 59,
+        "skill_dribbling": 58,
+        "skill_ball_control": 63,
+        "movement_agility": 63,
+        "movement_balance": 64,
+        "defending_standing_tackle": 69,
+        "defending_sliding_tackle": 67,
+        "mentality_interceptions": 67,
+        "defending_awareness": 67,
+        "attacking_heading_accuracy": 64,
+        "power_strength": 74,
+        "power_stamina": 70,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1429286,
+      "name": "Umarali Rakhmonaliev",
+      "birthdate": "2003-08-18T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Uzbekistan",
+      "market_value": 1015360,
+      "preferred_foot": "Left",
+      "height": 170,
+      "age": 23,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.83
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.05
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.13
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.17
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1429286",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 66,
+        "pace": 69,
+        "shooting": 56,
+        "passing": 65,
+        "dribbling": 66,
+        "defending": 52,
+        "physicality": 63,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 68,
+        "attacking_finishing": 56,
+        "power_shot_power": 60,
+        "power_long_shots": 56,
+        "attacking_volleys": 48,
+        "attacking_short_passing": 69,
+        "skill_long_passing": 66,
+        "mentality_vision": 66,
+        "attacking_crossing": 62,
+        "skill_dribbling": 66,
+        "skill_ball_control": 67,
+        "movement_agility": 71,
+        "movement_balance": 71,
+        "defending_standing_tackle": 55,
+        "defending_sliding_tackle": 51,
+        "mentality_interceptions": 53,
+        "defending_awareness": 51,
+        "attacking_heading_accuracy": 51,
+        "power_strength": 62,
+        "power_stamina": 69,
+        "mentality_composure": 62,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 906920,
+      "name": "Ivan Lepinjica",
+      "birthdate": "1999-07-09T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Croatia",
+      "market_value": 1083696,
+      "preferred_foot": "Left",
+      "height": 190,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=906920",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 66,
+        "pace": 69,
+        "shooting": 59,
+        "passing": 62,
+        "dribbling": 66,
+        "defending": 56,
+        "physicality": 63,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 68,
+        "attacking_finishing": 59,
+        "power_shot_power": 63,
+        "power_long_shots": 59,
+        "attacking_volleys": 51,
+        "attacking_short_passing": 66,
+        "skill_long_passing": 63,
+        "mentality_vision": 63,
+        "attacking_crossing": 59,
+        "skill_dribbling": 66,
+        "skill_ball_control": 67,
+        "movement_agility": 71,
+        "movement_balance": 71,
+        "defending_standing_tackle": 59,
+        "defending_sliding_tackle": 55,
+        "mentality_interceptions": 57,
+        "defending_awareness": 55,
+        "attacking_heading_accuracy": 51,
+        "power_strength": 62,
+        "power_stamina": 69,
+        "mentality_composure": 62,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1271367,
+      "name": "Du Queiroz",
+      "birthdate": "2000-01-07T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Brazil",
+      "market_value": 1125546,
+      "preferred_foot": "Right",
+      "height": 171,
+      "age": 26,
+      "league": {
+        "leagueId": 63,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 19
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 24
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 1710
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.9
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.47
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.3
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.39
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.65
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.73
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.35
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1271367",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 67,
+        "pace": 70,
+        "shooting": 62,
+        "passing": 63,
+        "dribbling": 67,
+        "defending": 56,
+        "physicality": 64,
+        "movement_acceleration": 70,
+        "movement_sprint_speed": 69,
+        "attacking_finishing": 62,
+        "power_shot_power": 66,
+        "power_long_shots": 62,
+        "attacking_volleys": 54,
+        "attacking_short_passing": 67,
+        "skill_long_passing": 64,
+        "mentality_vision": 64,
+        "attacking_crossing": 60,
+        "skill_dribbling": 67,
+        "skill_ball_control": 68,
+        "movement_agility": 72,
+        "movement_balance": 72,
+        "defending_standing_tackle": 59,
+        "defending_sliding_tackle": 55,
+        "mentality_interceptions": 57,
+        "defending_awareness": 55,
+        "attacking_heading_accuracy": 52,
+        "power_strength": 63,
+        "power_stamina": 70,
+        "mentality_composure": 63,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1239800,
+      "name": "Xander Severina",
+      "birthdate": "2001-04-12T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Curacao",
+      "market_value": 459431,
+      "preferred_foot": "Left",
+      "height": 185,
+      "age": 25,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 4
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1239800",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 63,
+        "pace": 69,
+        "shooting": 61,
+        "passing": 52,
+        "dribbling": 62,
+        "defending": 27,
+        "physicality": 62,
+        "movement_acceleration": 69,
+        "movement_sprint_speed": 70,
+        "attacking_finishing": 63,
+        "power_shot_power": 64,
+        "power_long_shots": 58,
+        "attacking_volleys": 56,
+        "attacking_short_passing": 58,
+        "skill_long_passing": 48,
+        "mentality_vision": 54,
+        "attacking_crossing": 49,
+        "skill_dribbling": 62,
+        "skill_ball_control": 62,
+        "movement_agility": 66,
+        "movement_balance": 63,
+        "defending_standing_tackle": 24,
+        "defending_sliding_tackle": 21,
+        "mentality_interceptions": 21,
+        "defending_awareness": 23,
+        "attacking_heading_accuracy": 59,
+        "power_strength": 66,
+        "power_stamina": 61,
+        "mentality_composure": 58,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1661503,
+      "name": "Xayal Əliyev",
+      "birthdate": "2004-02-18T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "forward",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 528412,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 22,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1661503",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 64,
+        "pace": 70,
+        "shooting": 62,
+        "passing": 53,
+        "dribbling": 63,
+        "defending": 28,
+        "physicality": 63,
+        "movement_acceleration": 70,
+        "movement_sprint_speed": 71,
+        "attacking_finishing": 64,
+        "power_shot_power": 65,
+        "power_long_shots": 59,
+        "attacking_volleys": 57,
+        "attacking_short_passing": 59,
+        "skill_long_passing": 49,
+        "mentality_vision": 55,
+        "attacking_crossing": 50,
+        "skill_dribbling": 63,
+        "skill_ball_control": 63,
+        "movement_agility": 67,
+        "movement_balance": 64,
+        "defending_standing_tackle": 25,
+        "defending_sliding_tackle": 22,
+        "mentality_interceptions": 22,
+        "defending_awareness": 24,
+        "attacking_heading_accuracy": 60,
+        "power_strength": 67,
+        "power_stamina": 62,
+        "mentality_composure": 59,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1624072,
+      "name": "Christian Nwachukwu",
+      "birthdate": "2005-12-27T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Nigeria",
+      "market_value": 741202,
+      "preferred_foot": null,
+      "height": 169,
+      "age": 20,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.42
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.03
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.42
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.74
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.95
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.28
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1624072",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 65,
+        "pace": 71,
+        "shooting": 67,
+        "passing": 53,
+        "dribbling": 64,
+        "defending": 28,
+        "physicality": 64,
+        "movement_acceleration": 71,
+        "movement_sprint_speed": 72,
+        "attacking_finishing": 69,
+        "power_shot_power": 70,
+        "power_long_shots": 64,
+        "attacking_volleys": 62,
+        "attacking_short_passing": 59,
+        "skill_long_passing": 49,
+        "mentality_vision": 55,
+        "attacking_crossing": 50,
+        "skill_dribbling": 64,
+        "skill_ball_control": 64,
+        "movement_agility": 68,
+        "movement_balance": 65,
+        "defending_standing_tackle": 25,
+        "defending_sliding_tackle": 22,
+        "mentality_interceptions": 22,
+        "defending_awareness": 24,
+        "attacking_heading_accuracy": 61,
+        "power_strength": 68,
+        "power_stamina": 63,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 617465,
+      "name": "Joy-Lance Mickels",
+      "birthdate": "1994-03-29T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Rwanda",
+      "market_value": 351607,
+      "preferred_foot": "Both",
+      "height": 181,
+      "age": 32,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 8
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=617465",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 62,
+        "pace": 68,
+        "shooting": 60,
+        "passing": 51,
+        "dribbling": 61,
+        "defending": 26,
+        "physicality": 61,
+        "movement_acceleration": 68,
+        "movement_sprint_speed": 69,
+        "attacking_finishing": 62,
+        "power_shot_power": 63,
+        "power_long_shots": 57,
+        "attacking_volleys": 55,
+        "attacking_short_passing": 57,
+        "skill_long_passing": 47,
+        "mentality_vision": 53,
+        "attacking_crossing": 48,
+        "skill_dribbling": 61,
+        "skill_ball_control": 61,
+        "movement_agility": 65,
+        "movement_balance": 62,
+        "defending_standing_tackle": 23,
+        "defending_sliding_tackle": 20,
+        "mentality_interceptions": 20,
+        "defending_awareness": 22,
+        "attacking_heading_accuracy": 58,
+        "power_strength": 65,
+        "power_stamina": 60,
+        "mentality_composure": 57,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 688887,
+      "name": "Aleksey Isaev",
+      "birthdate": "1995-11-09T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Azerbaijan",
+      "market_value": 554698,
+      "preferred_foot": "Right",
+      "height": 177,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=688887",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 64,
+        "pace": 67,
+        "shooting": 57,
+        "passing": 60,
+        "dribbling": 64,
+        "defending": 54,
+        "physicality": 61,
+        "movement_acceleration": 67,
+        "movement_sprint_speed": 66,
+        "attacking_finishing": 57,
+        "power_shot_power": 61,
+        "power_long_shots": 57,
+        "attacking_volleys": 49,
+        "attacking_short_passing": 64,
+        "skill_long_passing": 61,
+        "mentality_vision": 61,
+        "attacking_crossing": 57,
+        "skill_dribbling": 64,
+        "skill_ball_control": 65,
+        "movement_agility": 69,
+        "movement_balance": 69,
+        "defending_standing_tackle": 57,
+        "defending_sliding_tackle": 53,
+        "mentality_interceptions": 55,
+        "defending_awareness": 53,
+        "attacking_heading_accuracy": 49,
+        "power_strength": 60,
+        "power_stamina": 67,
+        "mentality_composure": 60,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 876149,
+      "name": "Kaheem Parris",
+      "birthdate": "2000-01-06T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Jamaica",
+      "market_value": 896379,
+      "preferred_foot": "Left",
+      "height": 184,
+      "age": 26,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=876149",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 66,
+        "pace": 72,
+        "shooting": 64,
+        "passing": 55,
+        "dribbling": 65,
+        "defending": 30,
+        "physicality": 65,
+        "movement_acceleration": 72,
+        "movement_sprint_speed": 73,
+        "attacking_finishing": 66,
+        "power_shot_power": 67,
+        "power_long_shots": 61,
+        "attacking_volleys": 59,
+        "attacking_short_passing": 61,
+        "skill_long_passing": 51,
+        "mentality_vision": 57,
+        "attacking_crossing": 52,
+        "skill_dribbling": 65,
+        "skill_ball_control": 65,
+        "movement_agility": 69,
+        "movement_balance": 66,
+        "defending_standing_tackle": 27,
+        "defending_sliding_tackle": 24,
+        "mentality_interceptions": 24,
+        "defending_awareness": 26,
+        "attacking_heading_accuracy": 62,
+        "power_strength": 69,
+        "power_stamina": 64,
+        "mentality_composure": 61,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1441450,
+      "name": "Rəhman Daşdəmirov",
+      "birthdate": "1999-10-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Azerbaijan",
+      "market_value": 212454,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1441450",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 61,
+        "pace": 62,
+        "shooting": 34,
+        "passing": 49,
+        "dribbling": 53,
+        "defending": 59,
+        "physicality": 64,
+        "movement_acceleration": 61,
+        "movement_sprint_speed": 62,
+        "attacking_finishing": 30,
+        "power_shot_power": 45,
+        "power_long_shots": 32,
+        "attacking_volleys": 28,
+        "attacking_short_passing": 57,
+        "skill_long_passing": 52,
+        "mentality_vision": 43,
+        "attacking_crossing": 49,
+        "skill_dribbling": 51,
+        "skill_ball_control": 56,
+        "movement_agility": 56,
+        "movement_balance": 57,
+        "defending_standing_tackle": 60,
+        "defending_sliding_tackle": 58,
+        "mentality_interceptions": 58,
+        "defending_awareness": 58,
+        "attacking_heading_accuracy": 57,
+        "power_strength": 67,
+        "power_stamina": 63,
+        "mentality_composure": 53,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 763300,
+      "name": "Tellur Mütallimov",
+      "birthdate": "1995-04-08T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Wing-Back",
+        "key": "right_wing_back"
+      },
+      "country": "Azerbaijan",
+      "market_value": 153512,
+      "preferred_foot": null,
+      "height": null,
+      "age": 31,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=763300",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CB",
+        "overall_rating": 59,
+        "pace": 60,
+        "shooting": 32,
+        "passing": 47,
+        "dribbling": 51,
+        "defending": 57,
+        "physicality": 62,
+        "movement_acceleration": 59,
+        "movement_sprint_speed": 60,
+        "attacking_finishing": 28,
+        "power_shot_power": 43,
+        "power_long_shots": 30,
+        "attacking_volleys": 26,
+        "attacking_short_passing": 55,
+        "skill_long_passing": 50,
+        "mentality_vision": 41,
+        "attacking_crossing": 47,
+        "skill_dribbling": 49,
+        "skill_ball_control": 54,
+        "movement_agility": 54,
+        "movement_balance": 55,
+        "defending_standing_tackle": 58,
+        "defending_sliding_tackle": 56,
+        "mentality_interceptions": 56,
+        "defending_awareness": 56,
+        "attacking_heading_accuracy": 55,
+        "power_strength": 65,
+        "power_stamina": 61,
+        "mentality_composure": 51,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1297104,
+      "name": "Amin Ramazanov",
+      "birthdate": "2003-01-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 521008,
+      "preferred_foot": null,
+      "height": null,
+      "age": 23,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1297104",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 64,
+        "pace": 65,
+        "shooting": 63,
+        "passing": 62,
+        "dribbling": 65,
+        "defending": 33,
+        "physicality": 63,
+        "movement_acceleration": 33,
+        "movement_sprint_speed": 33,
+        "attacking_finishing": 8,
+        "power_shot_power": 46,
+        "power_long_shots": 8,
+        "attacking_volleys": 8,
+        "attacking_short_passing": 26,
+        "skill_long_passing": 25,
+        "mentality_vision": 39,
+        "attacking_crossing": 11,
+        "skill_dribbling": 11,
+        "skill_ball_control": 17,
+        "movement_agility": 34,
+        "movement_balance": 38,
+        "defending_standing_tackle": 11,
+        "defending_sliding_tackle": 11,
+        "mentality_interceptions": 11,
+        "defending_awareness": 9,
+        "attacking_heading_accuracy": 11,
+        "power_strength": 59,
+        "power_stamina": 26,
+        "mentality_composure": 36,
+        "goalkeeping_diving": 64,
+        "goalkeeping_handling": 64,
+        "goalkeeping_kicking": 64,
+        "goalkeeping_reflexes": 64,
+        "goalkeeping_positioning": 64
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1667434,
+      "name": "Rəvan Mirzəmmədov",
+      "birthdate": "2005-08-02T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 21,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1667434",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "GK",
+        "overall_rating": 58,
+        "pace": 59,
+        "shooting": 57,
+        "passing": 56,
+        "dribbling": 59,
+        "defending": 27,
+        "physicality": 57,
+        "movement_acceleration": 27,
+        "movement_sprint_speed": 27,
+        "attacking_finishing": 8,
+        "power_shot_power": 40,
+        "power_long_shots": 8,
+        "attacking_volleys": 8,
+        "attacking_short_passing": 20,
+        "skill_long_passing": 19,
+        "mentality_vision": 33,
+        "attacking_crossing": 8,
+        "skill_dribbling": 8,
+        "skill_ball_control": 11,
+        "movement_agility": 28,
+        "movement_balance": 32,
+        "defending_standing_tackle": 8,
+        "defending_sliding_tackle": 8,
+        "mentality_interceptions": 8,
+        "defending_awareness": 8,
+        "attacking_heading_accuracy": 8,
+        "power_strength": 53,
+        "power_stamina": 20,
+        "mentality_composure": 30,
+        "goalkeeping_diving": 58,
+        "goalkeeping_handling": 58,
+        "goalkeeping_kicking": 58,
+        "goalkeeping_reflexes": 58,
+        "goalkeeping_positioning": 58
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1351085,
+      "name": "Abdulakh Khaybulaev",
+      "birthdate": "2001-08-19T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Central Midfielder",
+        "key": "centermidfielder"
+      },
+      "country": "Azerbaijan",
+      "market_value": 201543,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 25,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1351085",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 60,
+        "pace": 63,
+        "shooting": 53,
+        "passing": 56,
+        "dribbling": 60,
+        "defending": 50,
+        "physicality": 57,
+        "movement_acceleration": 63,
+        "movement_sprint_speed": 62,
+        "attacking_finishing": 53,
+        "power_shot_power": 57,
+        "power_long_shots": 53,
+        "attacking_volleys": 45,
+        "attacking_short_passing": 60,
+        "skill_long_passing": 57,
+        "mentality_vision": 57,
+        "attacking_crossing": 53,
+        "skill_dribbling": 60,
+        "skill_ball_control": 61,
+        "movement_agility": 65,
+        "movement_balance": 65,
+        "defending_standing_tackle": 53,
+        "defending_sliding_tackle": 49,
+        "mentality_interceptions": 51,
+        "defending_awareness": 49,
+        "attacking_heading_accuracy": 45,
+        "power_strength": 56,
+        "power_stamina": 63,
+        "mentality_composure": 56,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1384982,
+      "name": "Rauf Rüstamli",
+      "birthdate": "2003-11-01T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "midfielder",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 177485,
+      "preferred_foot": "Right",
+      "height": null,
+      "age": 23,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1384982",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 60,
+        "pace": 63,
+        "shooting": 53,
+        "passing": 56,
+        "dribbling": 60,
+        "defending": 50,
+        "physicality": 57,
+        "movement_acceleration": 63,
+        "movement_sprint_speed": 62,
+        "attacking_finishing": 53,
+        "power_shot_power": 57,
+        "power_long_shots": 53,
+        "attacking_volleys": 45,
+        "attacking_short_passing": 60,
+        "skill_long_passing": 57,
+        "mentality_vision": 57,
+        "attacking_crossing": 53,
+        "skill_dribbling": 60,
+        "skill_ball_control": 61,
+        "movement_agility": 65,
+        "movement_balance": 65,
+        "defending_standing_tackle": 53,
+        "defending_sliding_tackle": 49,
+        "mentality_interceptions": 51,
+        "defending_awareness": 49,
+        "attacking_heading_accuracy": 45,
+        "power_strength": 56,
+        "power_stamina": 63,
+        "mentality_composure": 56,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1106946,
+      "name": "Rodrigo Fernandes",
+      "birthdate": "2001-03-23T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "midfielder",
+        "key": null
+      },
+      "country": "Portugal",
+      "market_value": 339683,
+      "preferred_foot": "Left",
+      "height": 181,
+      "age": 25,
+      "league": {
+        "leagueId": 185,
+        "leagueName": "Liga Portugal 2",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 1
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 11
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1106946",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "CM",
+        "overall_rating": 62,
+        "pace": 65,
+        "shooting": 55,
+        "passing": 58,
+        "dribbling": 62,
+        "defending": 52,
+        "physicality": 59,
+        "movement_acceleration": 65,
+        "movement_sprint_speed": 64,
+        "attacking_finishing": 55,
+        "power_shot_power": 59,
+        "power_long_shots": 55,
+        "attacking_volleys": 47,
+        "attacking_short_passing": 62,
+        "skill_long_passing": 59,
+        "mentality_vision": 59,
+        "attacking_crossing": 55,
+        "skill_dribbling": 62,
+        "skill_ball_control": 63,
+        "movement_agility": 67,
+        "movement_balance": 67,
+        "defending_standing_tackle": 55,
+        "defending_sliding_tackle": 51,
+        "mentality_interceptions": 53,
+        "defending_awareness": 51,
+        "attacking_heading_accuracy": 47,
+        "power_strength": 58,
+        "power_stamina": 65,
+        "mentality_composure": 58,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 1197093,
+      "name": "Orphé Mbina",
+      "birthdate": "2000-11-02T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Gabon",
+      "market_value": 202405,
+      "preferred_foot": "Right",
+      "height": 188,
+      "age": 26,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1197093",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 60,
+        "pace": 66,
+        "shooting": 58,
+        "passing": 49,
+        "dribbling": 59,
+        "defending": 24,
+        "physicality": 59,
+        "movement_acceleration": 66,
+        "movement_sprint_speed": 67,
+        "attacking_finishing": 60,
+        "power_shot_power": 61,
+        "power_long_shots": 55,
+        "attacking_volleys": 53,
+        "attacking_short_passing": 55,
+        "skill_long_passing": 45,
+        "mentality_vision": 51,
+        "attacking_crossing": 46,
+        "skill_dribbling": 59,
+        "skill_ball_control": 59,
+        "movement_agility": 63,
+        "movement_balance": 60,
+        "defending_standing_tackle": 21,
+        "defending_sliding_tackle": 18,
+        "mentality_interceptions": 18,
+        "defending_awareness": 20,
+        "attacking_heading_accuracy": 56,
+        "power_strength": 63,
+        "power_stamina": 58,
+        "mentality_composure": 55,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    },
+    {
+      "id": 458807,
+      "name": "Veljko Simić",
+      "birthdate": "1995-02-17T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Serbia",
+      "market_value": 577965,
+      "preferred_foot": "Right",
+      "height": 178,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.17
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.28
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.27
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.06
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.07
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.07
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=458807",
+      "club": "Sabah",
+      "league_name": "Azerbaijan Premier League",
+      "engine_estimate": {
+        "position": "ST",
+        "overall_rating": 64,
+        "pace": 70,
+        "shooting": 59,
+        "passing": 50,
+        "dribbling": 63,
+        "defending": 26,
+        "physicality": 63,
+        "movement_acceleration": 70,
+        "movement_sprint_speed": 71,
+        "attacking_finishing": 61,
+        "power_shot_power": 62,
+        "power_long_shots": 56,
+        "attacking_volleys": 54,
+        "attacking_short_passing": 56,
+        "skill_long_passing": 46,
+        "mentality_vision": 52,
+        "attacking_crossing": 47,
+        "skill_dribbling": 63,
+        "skill_ball_control": 63,
+        "movement_agility": 67,
+        "movement_balance": 64,
+        "defending_standing_tackle": 23,
+        "defending_sliding_tackle": 20,
+        "mentality_interceptions": 20,
+        "defending_awareness": 22,
+        "attacking_heading_accuracy": 60,
+        "power_strength": 67,
+        "power_stamina": 62,
+        "mentality_composure": 59,
+        "goalkeeping_diving": 8,
+        "goalkeeping_handling": 8,
+        "goalkeeping_kicking": 8,
+        "goalkeeping_reflexes": 8,
+        "goalkeeping_positioning": 8
+      },
+      "attribute_provenance": "estimated from FotMob observations plus measured role priors; NOT published player attributes"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2481970,
+      "reason": "profile current team differs from roster/match source"
+    },
+    {
+      "id": 1064715,
+      "reason": "profile current team differs from roster/match source"
+    }
+  ]
+}

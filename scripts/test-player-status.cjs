@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const history = require('../web/player-history.js');
 
 async function render({ retired = false, year = 2052, matches = [], player = {} } = {}) {
   const app = { innerHTML: '' };
@@ -13,16 +14,18 @@ async function render({ retired = false, year = 2052, matches = [], player = {} 
     setInterval: () => 0,
     location: { search: '', origin: 'http://fixture.local' },
     localStorage: { getItem: () => null },
-    window: { addEventListener() {} },
+    window: { addEventListener() {}, FMPlayerHistory: { ...history,
+      createPager: options => history.createPager({ ...options, cache: new Map() }) } },
     document: { getElementById: id => id === 'app' ? app : null },
-    fixture: { retired, year, matches, player },
+    fixture: { retired, year, matches: matches.map((m, i) => ({ id: i + 1, week: i + 1, ...m })), player },
   });
   const source = fs.readFileSync(path.join(__dirname, '../web/app.js'), 'utf8');
   const boundary = source.indexOf('\n  document.addEventListener(');
   assert.ok(boundary > 0, 'dashboard bootstrap boundary must exist');
   vm.runInContext(source.slice(0, boundary) + `
     state.overview = { world: { year: fixture.year, week: 10 } };
-    api = async route => route.endsWith('/matches') ? { matches: fixture.matches } : {
+    api = async route => route.split('?')[0].endsWith('/matches') ? { matches: fixture.matches }
+      : route === '/api/status' ? { seed: 17, started: 'fixture', engine_build: 'fixture', year: fixture.year, total_matches: 1000 } : {
       world_id: 7, name: 'Fixture Player', club: 'Fixture Club', nation: 'Fixtureland',
       position: 'FWD', age: 42, retired: fixture.retired, club_retire_age: 32,
       ovr: 88, pot: 88, overall_apps: 0, overall_goals: 0, overall_assists: 0,
@@ -97,4 +100,38 @@ test('no separate form badge when form level equals attribute overall', async ()
 test('season history explicitly labels a loan spell', async () => {
   const html = await render({ player: { loanSeason: '2032-33' } });
   assert.match(html, /Fixture Club <span class="badge">Loan<\/span>/);
+});
+
+test('estimated attributes keep source identity distinct from modelled ability', async () => {
+  const html = await render({ player: { profile: { attribute_provenance: {
+    model: 'market-and-role-prior-v1', fotmob_id: 1234,
+    limitations: 'Missing observations remain unavailable. <not a source rating>',
+  } } } });
+  assert.match(html, /Estimated engine attributes/);
+  assert.match(html, /not published FotMob attributes/);
+  assert.match(html, /market-and-role-prior-v1/);
+  assert.match(html, /&lt;not a source rating&gt;/);
+  assert.doesNotMatch(await render(), /Estimated engine attributes/);
+});
+
+test('profile offers cached ten-row history pages in a scrollable panel, including for retired players', async () => {
+  const html = await render({ retired: true });
+  assert.match(html, /<details class="card player-match-history" id="player-match-history">/);
+  assert.match(html, /Recorded matches · latest 10, load more/);
+  assert.match(html, /Club and country, across retained seasons/);
+  assert.match(html, /class="player-history-scroll"/);
+  assert.match(html, /Load 10 more/);
+  assert.match(html, /id="player-history-season"/);
+  assert.match(html, /id="player-history-competition"/);
+  assert.doesNotMatch(html, /<details[^>]+id="player-match-history"[^>]*open/);
+});
+
+test('recent appearance links carry the player identity into the full match report', async () => {
+  const html = await render({ matches: [{ ...match(2052, 'Current Fixture'), id: 77 }] });
+  assert.match(html, /href="\/match\/77\?player=7" data-match="77" data-match-player="7"/);
+});
+
+test('source-only profiles do not offer a fictitious simulated match history', async () => {
+  const html = await render({ player: { world_id: null, in_active_world: false } });
+  assert.doesNotMatch(html, /id="player-match-history"/);
 });

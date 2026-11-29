@@ -17,6 +17,9 @@ pub struct Actions {
     pub take_on_challenges: u32,
     pub dribbled_past: u32,
     pub take_on_fouls: u32,
+    /// Ground take-on challenges directly won by the defender. Fouls and
+    /// successful take-ons are tracked as separate outcomes, not inferred.
+    pub duels_won: u32,
     pub aerial_contests: u32,
     pub aerial_won: u32,
     pub clearances: u32,
@@ -40,6 +43,7 @@ impl Actions {
             take_on_challenges,
             dribbled_past,
             take_on_fouls,
+            duels_won,
             aerial_contests,
             aerial_won,
             clearances,
@@ -89,6 +93,7 @@ impl RoleRecord {
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SeasonEvidence {
+    pub league: RoleRecord,
     pub club: RoleRecord,
     pub international: RoleRecord,
     pub ucl: EuropeanEvidence,
@@ -115,21 +120,41 @@ pub fn role_components(
         // The contest engine's even matchup succeeds around one half of the
         // time. Routine possession volume must not become a positional grant.
         let pass_quality = ((pressure_rate - 0.50) / 0.20).clamp(0.0, 1.0);
-        let progression = (a.progression_passes as f32 * 0.18 * pass_quality
-            + a.progression_carries as f32 * 0.8 * dribble_rate)
-            .min(125.0 * exposure);
+        let progressing_pass_value = 0.18 * pass_quality;
+        let raw_progression = a.progression_passes as f32 * progressing_pass_value
+            + a.progression_carries as f32 * 0.8 * dribble_rate;
+        let progression = raw_progression.min(125.0 * exposure);
+        let progression_scale = if raw_progression > 0.0 {
+            progression / raw_progression
+        } else {
+            0.0
+        };
         parts.push((label("Club midfield progression", "International midfield progression"),
             format!("min({} phase-progressing passes × 0.18 × clamp((contested completion {:.6}−0.50)/0.20,0,1) + {} phase-progressing carries × 0.8 × take-on success {:.6}, 125 × exposure {:.6}); not distance-defined progression", a.progression_passes, pressure_rate, a.progression_carries, dribble_rate, exposure), progression));
         let pressure_quality = ((pressure_rate - 0.50) / 0.22).clamp(0.0, 1.0);
-        let pressure =
-            (a.pressure_passes_cmp as f32 * 0.16 * pressure_quality).min(75.0 * exposure);
-        parts.push((label("Club passing under pressure", "International passing under pressure"),
-            format!("min({} contested passes completed × 0.16 × clamp(({}/{}−0.50)/0.22,0,1), 75 × exposure {:.6})", a.pressure_passes_cmp, a.pressure_passes_cmp, a.pressure_passes_att.max(1), exposure), pressure));
-        let retention = (r.passes_cmp as f32 * 0.018 * ((pass_rate - 0.70) / 0.20).clamp(0.0, 1.0)
-            + r.dribbles_cmp as f32 * 0.7 * dribble_rate)
+        // Every phase-progressing pass is already a completed contested pass
+        // in this engine. Keep its stronger signal, not two full awards for
+        // the same event. Deduct only the credit actually allocated above,
+        // including its exposure cap; distinct pressure-only passes still count.
+        let pressure_pass_value = 0.16 * pressure_quality;
+        let overlap = a.progression_passes.min(a.pressure_passes_cmp);
+        let already_credited =
+            overlap as f32 * pressure_pass_value.min(progressing_pass_value * progression_scale);
+        let pressure = (a.pressure_passes_cmp as f32 * pressure_pass_value - already_credited)
+            .max(0.0)
             .min(75.0 * exposure);
+        parts.push((label("Club passing under pressure", "International passing under pressure"),
+            format!("min(max({} contested completions × 0.16 × clamp(({}/{}−0.50)/0.22,0,1) − {:.6} already credited on {} overlapping phase passes,0), 75 × exposure {:.6}); overlap = passes × min(pressure value {:.6}, progression value {:.6} × cap scale {:.6}); only incremental credit", a.pressure_passes_cmp, a.pressure_passes_cmp, a.pressure_passes_att.max(1), already_credited, overlap, exposure, pressure_pass_value, progressing_pass_value, progression_scale), pressure));
+        let routine_passes = r
+            .passes_cmp
+            .saturating_sub(a.pressure_passes_cmp.max(a.progression_passes));
+        let routine_take_ons = r.dribbles_cmp.saturating_sub(a.progression_carries);
+        let retention =
+            (routine_passes as f32 * 0.018 * ((pass_rate - 0.70) / 0.20).clamp(0.0, 1.0)
+                + routine_take_ons as f32 * 0.7 * dribble_rate)
+                .min(75.0 * exposure);
         parts.push((label("Club ball retention", "International ball retention"),
-            format!("min({} completed passes × 0.018 × clamp((pass completion {:.6}−0.70)/0.20,0,1) + {} successful take-ons × 0.7 × take-on success {:.6}, 75 × exposure {:.6})", r.passes_cmp, pass_rate, r.dribbles_cmp, dribble_rate, exposure), retention));
+            format!("min({} routine completions ({} total − max({} contested, {} phase passes)) × 0.018 × clamp((pass completion {:.6}−0.70)/0.20,0,1) + {} other successful take-ons ({} total − {} phase carries) × 0.7 × success {:.6}, 75 × exposure {:.6}); credited phase actions excluded", routine_passes, r.passes_cmp, a.pressure_passes_cmp, a.progression_passes, pass_rate, routine_take_ons, r.dribbles_cmp, a.progression_carries, dribble_rate, exposure), retention));
         let recovery = (r.ball_wins as f32 * 0.25).min(55.0 * exposure);
         parts.push((label("Club midfield recoveries", "International midfield recoveries"),
             format!("min({} tackles + interceptions × 0.25, 55 × exposure {:.6}); additional to shared ball-winning component", r.ball_wins, exposure), recovery));
@@ -140,15 +165,12 @@ pub fn role_components(
                 .min(115.0 * exposure);
         parts.push((label("Club defensive interventions", "International defensive interventions"),
             format!("min({} ball wins × 0.38 + {} blocks × 0.9 + {} set-piece clearances × 0.14, 115 × exposure {:.6}); clearance subset of aerial wins, not a separate duel", r.ball_wins, a.blocks, a.clearances, exposure), interventions));
-        let duel_rate = a
-            .take_on_challenges
-            .saturating_sub(a.dribbled_past + a.take_on_fouls) as f32
-            / a.take_on_challenges.max(1) as f32;
+        let duel_rate = a.duels_won as f32 / a.take_on_challenges.max(1) as f32;
         let duels =
             ((duel_rate - 0.30).max(0.0) * 220.0 * (a.take_on_challenges as f32 / 50.0).min(1.0))
                 .min(110.0 * exposure);
         parts.push((label("Club one-on-one defending", "International one-on-one defending"),
-            format!("min(max(({}−{} beaten−{} fouls)/{}−0.30,0) × 220 × min({}/50,1), 110 × exposure {:.6}); no challenges earns zero", a.take_on_challenges, a.dribbled_past, a.take_on_fouls, a.take_on_challenges.max(1), a.take_on_challenges, exposure), duels));
+            format!("min(max({} won / {} ground challenges − 0.30,0) × 220 × min({}/50,1), 110 × exposure {:.6}); successful dribbles and fouls are recorded separately; no challenges earns zero", a.duels_won, a.take_on_challenges.max(1), a.take_on_challenges, exposure), duels));
         let aerial_rate = a.aerial_won as f32 / a.aerial_contests.max(1) as f32;
         let aerials = (a.aerial_won as f32 * 0.3
             + (aerial_rate - 0.5).max(0.0) * 70.0 * (a.aerial_contests as f32 / 50.0).min(1.0))
@@ -162,15 +184,22 @@ pub fn role_components(
             format!("min({} phase-progressing passes × 0.08 + {} completed passes × 0.012 × completion {:.6}, 60 × exposure {:.6})", a.progression_passes, r.passes_cmp, pass_rate, exposure), distribution));
     }
     if position == Position::GK && a.shots_faced > 0 {
-        let prevented = (a.goals_prevented() * 20.0).clamp(-180.0 * exposure, 180.0 * exposure);
+        // Prevention and save rate describe the same saved shots, not two
+        // independent achievements. Share a 120-point full-season role budget.
+        // Compare the rate with the shot-quality model, not a flat save-rate
+        // threshold that rewards an easy/high-volume workload. More shots
+        // improve confidence only; they cannot linearly manufacture points.
+        let keeper_exposure = (r.minutes as f32 / 2700.0).min(1.0);
+        let prevented_per_shot = a.goals_prevented() / a.shots_faced as f32;
+        let quality = (prevented_per_shot / 0.10).tanh();
+        let confidence = (a.shots_faced as f32 / 100.0).min(1.0).sqrt();
+        let prevented = quality * 85.0 * keeper_exposure;
         parts.push((label("Club goalkeeper prevention", "International goalkeeper prevention"),
-            format!("clamp((simulation conditional goal threat {:.6} − {} conceded) × 20, ±180 × exposure {:.6}); model estimate, not FotMob/Opta post-shot xG", a.model_goal_threat, a.goals_conceded, exposure), prevented));
+            format!("tanh(((simulation conditional goal threat {:.6} − {} conceded) / {} shots faced) / 0.10) {:.6} × 85 × min(minutes/2700,1) {:.6}; shares a 120-point role budget with reliability; model estimate, not FotMob/Opta post-shot xG", a.model_goal_threat, a.goals_conceded, a.shots_faced, quality, keeper_exposure), prevented));
         let save_rate = r.saves as f32 / a.shots_faced as f32;
-        let save_quality = ((save_rate - 0.60) / 0.18).clamp(0.0, 1.0);
-        let reliable =
-            save_quality.powi(2) * 220.0 * exposure * (a.shots_faced as f32 / 100.0).min(1.0);
+        let reliable = quality.max(0.0) * 35.0 * keeper_exposure * confidence;
         parts.push((label("Club goalkeeper save reliability", "International goalkeeper save reliability"),
-            format!("clamp(({} saves / {} shots faced − 0.60)/0.18,0,1)² × 220 × exposure {:.6} × min({}/100,1); workload alone earns nothing", r.saves, a.shots_faced, exposure, a.shots_faced), reliable));
+            format!("max(model-adjusted stopping quality {:.6},0) × 35 × min(minutes/2700,1) {:.6} × sqrt(min({}/100,1)) {:.6}; observed save rate {:.6} is descriptive, not another award; shares the prevention role budget", quality, keeper_exposure, a.shots_faced, confidence, save_rate), reliable));
     }
     // xA measures the quality of shots actually supplied, not the team-mate's
     // finishing. The existing assist/big-chance components remain inspectable.
@@ -220,6 +249,59 @@ pub struct EuropeanEvidence {
     pub evidence: Vec<String>,
 }
 
+/// The winning side's goal that exceeds the loser's final goal total. This
+/// requires a complete scoring ticker and excludes level ties/shootout kicks.
+/// Callers decide whether this leg actually settles the competition tie.
+pub fn settling_goal(
+    outcome: &MatchOutcome,
+    aggregate_before: (u8, u8),
+) -> Option<&crate::matchsim::Event> {
+    let final_score = (
+        aggregate_before.0 as u16 + outcome.goals_a as u16,
+        aggregate_before.1 as u16 + outcome.goals_b as u16,
+    );
+    if final_score.0 == final_score.1 {
+        return None;
+    }
+    let mut events: Vec<_> = outcome
+        .events
+        .iter()
+        .filter(|e| {
+            matches!(
+                e.kind,
+                EventKind::Goal | EventKind::Penalty | EventKind::SetPiece
+            )
+        })
+        .collect();
+    if events.iter().filter(|e| e.side_a).count() != outcome.goals_a as usize
+        || events.iter().filter(|e| !e.side_a).count() != outcome.goals_b as usize
+    {
+        return None;
+    }
+    events.sort_by_key(|e| e.minute);
+    let winner_a = final_score.0 > final_score.1;
+    let threshold = if winner_a {
+        final_score.1
+    } else {
+        final_score.0
+    } + 1;
+    let mut scored = if winner_a {
+        aggregate_before.0 as u16
+    } else {
+        aggregate_before.1 as u16
+    };
+    for event in events {
+        if event.side_a != winner_a {
+            continue;
+        }
+        scored += 1;
+        if scored == threshold {
+            return Some(event);
+        }
+    }
+    None
+}
+
 /// `stage`: 0 league phase, 1 play-off/R16, 2 QF, 3 SF, 4 final.
 /// `settling`: only the second leg (or single-leg final) can settle a tie.
 /// Opponent strength discounts weaker opposition without erasing achievement.
@@ -241,19 +323,11 @@ pub fn european_lines(
         aggregate_before.0 as u16 + outcome.goals_a as u16,
         aggregate_before.1 as u16 + outcome.goals_b as u16,
     );
-    let mut goal_events: Vec<_> = outcome
-        .events
-        .iter()
-        .filter(|e| {
-            matches!(
-                e.kind,
-                EventKind::Goal | EventKind::Penalty | EventKind::SetPiece
-            )
-        })
-        .collect();
-    goal_events.sort_by_key(|e| e.minute);
-    let complete = goal_events.iter().filter(|e| e.side_a).count() == outcome.goals_a as usize
-        && goal_events.iter().filter(|e| !e.side_a).count() == outcome.goals_b as usize;
+    let decisive = if settling && stage > 0 {
+        settling_goal(outcome, aggregate_before)
+    } else {
+        None
+    };
     outcome.stats.iter().map(|s| {
         let quality = ((if s.side_a { opponent_strength.1 } else { opponent_strength.0 } - 50.0) / 35.0).clamp(0.65, 1.20);
         let mut e = EuropeanEvidence { apps: 1, minutes: s.minutes as u32,
@@ -264,17 +338,11 @@ pub fn european_lines(
             ..Default::default() };
         // Only the decisive aggregate goal; not every goal in a victory and
         // never an away-goals fiction. No claim from an incomplete event log.
-        if settling && stage > 0 && complete && final_score.0 != final_score.1 {
-            let winner_a = final_score.0 > final_score.1;
-            let threshold = if winner_a { final_score.1 } else { final_score.0 } + 1;
-            let mut scored = if winner_a { aggregate_before.0 as u16 } else { aggregate_before.1 as u16 };
-            for event in &goal_events {
-                if event.side_a != winner_a { continue; }
-                scored += 1;
-                if scored != threshold || s.side_a != winner_a { continue; }
+        if let Some(event) = decisive {
+            if s.side_a == event.side_a {
                 let factor = if event.actor == s.id { 1.0 }
                     else if event.assist == Some(s.id) { 0.65 } else { 0.0 };
-                if factor == 0.0 { continue; }
+                if factor > 0.0 {
                 let base = match stage { 4 => 70.0, 3 => 40.0, 2 => 32.0, _ => 18.0 };
                 let late = if event.minute >= 80 { 14.0 } else { 0.0 };
                 let points = (base + late) * factor * quality;
@@ -283,6 +351,7 @@ pub fn european_lines(
                     if factor == 1.0 { "goal" } else { "assist" }, event.minute,
                     if stage == 4 { "final" } else { "aggregate" }, final_score.0, final_score.1,
                     base, late, factor, quality, points));
+                }
             }
         }
         (s.id, e)
@@ -332,7 +401,12 @@ mod tests {
             xa: 7.0,
             ..Default::default()
         };
-        assert!(sum(Position::MID, &r) > 230.0);
+        // Each observed kind of work still contributes. An absolute old-score
+        // threshold would preserve the duplicate possession credit being fixed;
+        // the full award-score regression checks non-scoring competitiveness.
+        for (_, detail, points) in role_components(Position::MID, &r, false) {
+            assert!(points > 0.0, "strong observed work must count: {detail}");
+        }
         let mut empty = r.clone();
         empty.actions = Actions::default();
         empty.passes_cmp = 0;
@@ -391,6 +465,103 @@ mod tests {
     }
 
     #[test]
+    fn midfield_possession_actions_are_not_three_independent_achievements() {
+        // These counters describe the same 350 successful contested phase
+        // passes. Names, club standing and goals/assists play no part here.
+        let record = RoleRecord {
+            minutes: 2700,
+            passes_att: 1000,
+            passes_cmp: 750,
+            actions: Actions {
+                pressure_passes_att: 500,
+                pressure_passes_cmp: 350,
+                progression_passes: 350,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let possession_points: f32 = role_components(Position::MID, &record, false)
+            .iter()
+            .filter(|(label, _, _)| {
+                matches!(
+                    *label,
+                    "Club midfield progression"
+                        | "Club passing under pressure"
+                        | "Club ball retention"
+                )
+            })
+            .map(|(_, _, points)| *points)
+            .sum();
+        // Best observed per-pass signal (0.18 progression vs 0.16 pressure),
+        // plus retention on the 400 OTHER completed passes at 75% completion.
+        let unique_action_points = 350.0 * 0.18 + 400.0 * 0.018 * 0.25;
+        assert!((possession_points - unique_action_points).abs() < 0.001,
+            "the same phase passes earn {possession_points} points; distinct evidence supports {unique_action_points}");
+        let carrier = RoleRecord {
+            minutes: 2700,
+            dribbles_att: 50,
+            dribbles_cmp: 40,
+            actions: Actions {
+                progression_carries: 40,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        assert!(
+            (sum(Position::MID, &carrier) - 40.0 * 0.8 * 0.8).abs() < 0.001,
+            "successful phase carries must not earn full retention credit again"
+        );
+    }
+
+    #[test]
+    fn midfield_pressure_credit_is_incremental_and_caps_are_applied_before_overlap() {
+        let make_record = |minutes, passes, contested, progressed| RoleRecord {
+            minutes,
+            passes_att: passes,
+            passes_cmp: passes,
+            actions: Actions {
+                pressure_passes_att: contested,
+                pressure_passes_cmp: contested,
+                progression_passes: progressed,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let values = |record: &RoleRecord| {
+            role_components(Position::MID, record, false)
+                .iter()
+                .take(3)
+                .map(|part| part.2)
+                .collect::<Vec<_>>()
+        };
+        // 50 distinct pressure-only completions remain valuable. Retention
+        // covers only the 100 completions outside the contested-pass set.
+        let mixed = values(&make_record(2700, 250, 150, 100));
+        assert!((mixed[0] - 18.0).abs() < 0.001);
+        assert!((mixed[1] - 8.0).abs() < 0.001);
+        assert!((mixed[2] - 1.8).abs() < 0.001);
+        // If progression has used its full exposure budget, subtract the
+        // allocated 125, not the uncapped 180, from 160 pressure value.
+        let capped = values(&make_record(2700, 1000, 1000, 1000));
+        assert!((capped[0] - 125.0).abs() < 0.001);
+        assert!((capped[1] - 35.0).abs() < 0.001);
+        assert_eq!(capped[2], 0.0);
+        let cameo = values(&make_record(27, 1000, 1000, 1000));
+        assert!(cameo[0] <= 1.25 && cameo[1] <= 0.75 && cameo[2] == 0.0);
+        let mut international = make_record(2700, 250, 150, 100);
+        assert_eq!(values(&international), mixed);
+        let intl = role_components(Position::MID, &international, true);
+        assert!(intl.iter().all(|part| part.0.starts_with("International ")));
+        assert!(intl
+            .iter()
+            .take(3)
+            .zip(mixed)
+            .all(|(part, score)| (part.2 - score).abs() < 0.001));
+        international.minutes = 0;
+        assert!(role_components(Position::MID, &international, true).is_empty());
+    }
+
+    #[test]
     fn defender_needs_won_contests_not_absence_of_attempts() {
         let mut r = RoleRecord {
             apps: 42,
@@ -403,6 +574,7 @@ mod tests {
         r.actions = Actions {
             take_on_challenges: 65,
             dribbled_past: 3,
+            duels_won: 62,
             aerial_contests: 180,
             aerial_won: 140,
             clearances: 140,
@@ -413,15 +585,49 @@ mod tests {
         assert!(sum(Position::DEF, &r) > 235.0);
         let mut beaten = r.clone();
         beaten.actions.dribbled_past = 50;
+        beaten.actions.duels_won = 15;
         assert!(sum(Position::DEF, &r) > sum(Position::DEF, &beaten) + 50.0);
         let mut fouler = r.clone();
         fouler.actions.take_on_fouls = 50;
+        fouler.actions.duels_won = 15;
         assert!(sum(Position::DEF, &r) > sum(Position::DEF, &fouler) + 50.0);
         let empty = RoleRecord {
             minutes: 3600,
             ..Default::default()
         };
         assert_eq!(sum(Position::DEF, &empty), 0.0);
+    }
+
+    #[test]
+    fn keeper_correlated_shot_stopping_metrics_share_one_role_budget() {
+        // Recorded seed 17 / 2027 role-evidence case from
+        // data/audits/ucl-completion-final-awards.json. Names and club standing
+        // are intentionally absent: this must hold for every goalkeeper.
+        let record = RoleRecord {
+            apps: 38,
+            minutes: 3420,
+            saves: 107,
+            actions: Actions {
+                shots_faced: 135,
+                goals_conceded: 28,
+                model_goal_threat: 44.53693,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let stopping_points: f32 = role_components(Position::GK, &record, false)
+            .iter()
+            .filter(|(label, _, _)| label.contains("goalkeeper"))
+            .map(|(_, _, points)| *points)
+            .sum();
+        assert!(
+            stopping_points > 0.0,
+            "excellent shot stopping must still count"
+        );
+        assert!(
+            stopping_points <= 120.001,
+            "the same saved shots earn {stopping_points} points twice"
+        );
     }
 
     #[test]
@@ -446,7 +652,8 @@ mod tests {
             model_goal_threat: 106.0,
             ..Default::default()
         };
-        assert!(sum(Position::GK, &excellent) > 180.0);
+        assert!(sum(Position::GK, &excellent) > 80.0);
+        assert!(sum(Position::GK, &excellent) <= 120.0);
         assert!(sum(Position::GK, &busy) < 0.0);
         assert_eq!(
             sum(
@@ -457,6 +664,37 @@ mod tests {
                 }
             ),
             0.0
+        );
+    }
+
+    #[test]
+    fn easy_shots_and_raw_save_volume_do_not_create_keeper_award_points() {
+        let mut record = RoleRecord {
+            apps: 38,
+            minutes: 3420,
+            saves: 180,
+            actions: Actions {
+                shots_faced: 200,
+                goals_conceded: 20,
+                model_goal_threat: 20.0,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        assert_eq!(
+            sum(Position::GK, &record),
+            0.0,
+            "90% saves on easy shots is not above-model stopping"
+        );
+        record.actions.model_goal_threat = 40.0;
+        let first = sum(Position::GK, &record);
+        record.saves *= 2;
+        record.actions.shots_faced *= 2;
+        record.actions.goals_conceded *= 2;
+        record.actions.model_goal_threat *= 2.0;
+        assert!(
+            (sum(Position::GK, &record) - first).abs() < 0.001,
+            "doubling workload at the same quality must not double an award"
         );
     }
 

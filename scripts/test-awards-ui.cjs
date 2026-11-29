@@ -25,6 +25,25 @@ function renderers(cupData = {}) {
 }
 const ui = renderers();
 
+test('completed reference field discloses estimated attributes without inventing substitutes', async () => {
+  const cup=renderers({field_status:'verified_reference_identities',missing_rated_squads:[],
+    qualification:'Verified identities',field_entries:[{name:'Slovan',pot:4,association:'Slovakia',
+      qualification_route:'Verified entrant',seed_basis:'Published pot',estimated_attribute_players:30}]});
+  await cup.renderCupDetail(2026);
+  assert.match(cup.html(),/Real identities · estimated engine attributes/);
+  assert.match(cup.html(),/Slovan \(30 players\)/);
+  assert.doesNotMatch(cup.html(),/Provisional field/);
+  assert.ok(cup.html().indexOf('estimated engine attributes')<cup.html().indexOf('<details'));
+});
+
+test('bracket displays only recorded shootout scores and extra-time results', () => {
+  const tie={home:'North',away:'South',winner:'South',agg_home:1,agg_away:1,
+    leg1:{home_goals:1,away_goals:1},resolution:'penalties',shootout:{home:4,away:5}};
+  assert.match(ui.cupTieRow(tie),/penalties 4–5/);
+  assert.match(ui.cupTieRow({...tie,resolution:'extra_time',shootout:null,agg_away:2}),/two fifteen-minute/);
+  assert.doesNotMatch(ui.cupTieRow({...tie,resolution:undefined,shootout:null}),/penalties 4/);
+});
+
 test('UCL entry audit exposes roster gaps before the collapsed rules', async () => {
   const cup = renderers({ missing_rated_squads: ['Slovan', 'Sabah'],
     qualification: 'Reference identities, provisional coverage', field_entries: [{

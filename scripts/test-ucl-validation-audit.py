@@ -98,6 +98,29 @@ class UclAuditTests(unittest.TestCase):
                 module.summarize(['fixture.json'], expected_seasons=2)
             self.assertEqual(module.summarize(['fixture.json'], expected_seasons=1)['complete_seasons'], 1)
 
+    def test_shootout_goals_never_enter_the_match_or_player_total(self):
+        report=self.report()
+        tie=report['archive']['ucl']['detail']['knockout'][0]['teams'][-1]
+        tie.update(agg_home=1,agg_away=1,leg1={'home_goals':1,'away_goals':1},
+                   resolution='penalties',extra_time=True,shootout={'home':4,'away':5},winner_id=1)
+        report['micro']['players'][0]['totals'][0]=566
+        report['ucl_audit'].update(goals=566,shootouts=1,extra_time_matches=1)
+        result=module.season(report)
+        self.assertEqual(result['goals'],566)
+        self.assertEqual(result['shootouts'],1)
+        tie['winner_id']=0
+        with self.assertRaisesRegex(ValueError,'kick score'):
+            module.season(report)
+        tie['winner_id']=1
+        tie['shootout']['home']=5
+        with self.assertRaisesRegex(ValueError,'Invalid recorded'):
+            module.season(report)
+
+    def test_legacy_resolution_counts_remain_unknown(self):
+        result=module.season(self.report())
+        self.assertIsNone(result['shootouts'])
+        self.assertIsNone(result['extra_time_matches'])
+
     def test_total_played_does_not_hide_unbalanced_individual_schedules(self):
         report = self.report()
         table = report['archive']['ucl']['detail']['table']

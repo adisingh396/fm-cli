@@ -84,6 +84,10 @@
   const otherSide = side => side === 'home' ? 'away' : 'home';
   const goalEvent = e => ['goal', 'set piece', 'penalty'].includes(e.type);
   function cupResolution(t) {
+    if (t?.resolution === 'penalties' && Number.isFinite(t.shootout?.home) && Number.isFinite(t.shootout?.away)) {
+      return `After extra time; penalties ${t.shootout.home}–${t.shootout.away}. Shootout kicks are excluded from match goals and xG.`;
+    }
+    if (t?.resolution === 'extra_time') return 'Decided after two fifteen-minute extra-time periods.';
     if (!t?.winner || !Number.isFinite(t.agg_home) || !Number.isFinite(t.agg_away) || t.agg_home !== t.agg_away) return '';
     if (t.resolution === 'model_tiebreak') return 'Level score resolved by a strength-weighted model tiebreak. Extra time and penalty kicks were not simulated; no shootout score exists.';
     return 'Level score; the archive records the advancing club but no shootout score or resolution method. Neither penalties nor away goals can be verified.';

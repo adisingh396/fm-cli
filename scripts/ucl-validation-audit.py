@@ -97,7 +97,7 @@ def reference(source, scorer_source, player_sources=()):
             'FotMob and UEFA assist definitions may differ; no assist totals are merged.',
             'Shots per 90 and xG retain provider rounding; exact shot counts are not reconstructed.',
             'Absent player-metric rows remain null, not zero; team-goal share uses the full team season.',
-            'The simulation currently has no extra-time or shootout-kick ledger.']}
+            'Resolution metadata is not reconstructed for older simulations that did not record extra time or shootout kicks.']}
 
 
 def season(report):
@@ -138,6 +138,23 @@ def season(report):
         raise ValueError('UCL team-table/bracket goals do not reconcile with player goals')
     if 'goals' in audit and audit['goals'] != goals:
         raise ValueError('UCL player goals do not reconcile with match goals')
+    recorded_shootouts = []
+    for round in detail['knockout']:
+        for tie in round['teams']:
+            if tie.get('resolution') != 'penalties':
+                continue
+            kicks = tie.get('shootout')
+            if (not isinstance(kicks, dict) or any(type(kicks.get(k)) is not int or kicks[k] < 0
+                                                 for k in ('home', 'away'))
+                    or kicks['home'] == kicks['away'] or tie['agg_home'] != tie['agg_away']
+                    or tie.get('extra_time') is not True):
+                raise ValueError('Invalid recorded UCL shootout resolution')
+            winner = tie['home_id'] if kicks['home'] > kicks['away'] else tie['away_id']
+            if tie.get('winner_id') != winner:
+                raise ValueError('UCL shootout winner does not match the kick score')
+            recorded_shootouts.append(kicks)
+    if audit.get('shootouts') is not None and audit['shootouts'] != len(recorded_shootouts):
+        raise ValueError('UCL shootout match/bracket counts do not reconcile')
     ranking = report['archive'].get('awards', {}).get('ballon_dor', [])
     club_counts = Counter(p['club'] for p in ranking[:5])
     return {'seed': report['seed'], 'year': report['year'], 'matches': matches,
@@ -153,6 +170,8 @@ def season(report):
         'field_status': detail.get('field_status', 'not_recorded'),
         'missing_rated_squads': detail.get('missing_rated_squads'),
         'same_association_phase_matches': audit.get('same_association_phase_matches'),
+        'extra_time_matches': audit.get('extra_time_matches'),
+        'shootouts': audit.get('shootouts'),
         'six_plus_goal_matches': audit.get('six_plus_goal_matches'),
         'four_plus_goal_margin_matches': audit.get('four_plus_goal_margin_matches')}
 
@@ -186,7 +205,7 @@ def summarize(paths, expected_seasons=None):
         'mean_scorers_15_plus': statistics.fmean(s['scorers_15_plus'] for s in seasons),
         'mean_scorers_17_plus': statistics.fmean(s['scorers_17_plus'] for s in seasons),
         'seasons_with_multiple_17_plus': sum(s['scorers_17_plus'] > 1 for s in seasons),
-        **{key: optional_total(key) for key in ('six_plus_goal_matches', 'four_plus_goal_margin_matches', 'same_association_phase_matches')},
+        **{key: optional_total(key) for key in ('six_plus_goal_matches', 'four_plus_goal_margin_matches', 'same_association_phase_matches', 'extra_time_matches', 'shootouts')},
         'seasons': seasons}
 
 

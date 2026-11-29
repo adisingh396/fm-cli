@@ -147,6 +147,7 @@ pub fn normalize_league(csv_league: &str) -> Option<&'static str> {
         "Czech First League" => Some("Czech First League"),
         "Veikkausliiga" => Some("Veikkausliiga"),
         "Azerbaijan Premier League" => Some("Azerbaijan Premier League"),
+        "Slovak Superliga" => Some("Slovak Superliga"),
         "Bulgarian First League" => Some("Bulgarian First League"),
         "Allsvenskan" => Some("Allsvenskan"),
         _ => None,

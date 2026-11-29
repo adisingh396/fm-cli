@@ -124,7 +124,7 @@ pub fn select(
             let pot = club["source_pot"].as_u64()? as usize;
             if let Some(c) = candidates.iter().find(|c| c.name == name) {
                 seen.insert(c.team);
-                entries.push(Entry { team: c.team, route: "Verified FotMob 2026/27 league-phase entrant; existing rated database squad".into(),
+                entries.push(Entry { team: c.team, route: "Verified FotMob 2026/27 league-phase entrant; real-identity squad (attribute provenance disclosed separately)".into(),
                     pot, seed_basis: "UEFA 27 August 2026 published pot" });
             } else {
                 missing.push(club["name"].as_str()?.to_owned());

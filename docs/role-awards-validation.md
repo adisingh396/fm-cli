@@ -1,5 +1,97 @@
 # Role-based award evidence
 
+Latest measured checkpoint: v8 reduces shared UCL team-run credit after the archived
+ballots showed that the full team bonus crowded individual performances out of
+the top ten. The prior measured checkpoint is `docs/award-balance-v5-validation.md`
+(November 29, 2026), which records the unique-action midfield correction, ten
+normal/two separate prodigy seasons, full ballot/XI checks and unchanged match ledgers.
+The preceding `docs/award-balance-v4-validation.md` retains the keeper
+double-reward correction and verified World Cup decisive-event credit.
+Non-scoring shortlist/finishing problems remain open. Earlier populations below are
+historical evidence, not proof that the current balance passes.
+
+The current working tree adds v9 captain-proxy, underdog-leadership and
+three-front award factors. These are experimental until their seeded validation
+is recorded below; v8 remains the latest fully measured checkpoint.
+
+## UCL shared-credit crowding probe (2026-11-29)
+
+The v7 normal and holdout archives contained six seasons with at least five
+players from one club in the top ten. Counterfactual re-ranking of the ten
+retained normal/holdout top-30 lists, scaling only `UCL run` and `Underdog run`
+by 0.40, reduced mean largest-club representation from 4.30 to 3.50. The
+seed-17 2027 list changed from six Real Madrid players to four. This uses only
+players already retained in each top 30; it is a directional score test, not a
+new season simulation, and cannot account for players ranked below 30 entering.
+
+Applied in v8: the participation-weighted UCL team-run grant is 40% of its
+previous base (champion 90→36, finalist 35→14, semi-final 18→7.2,
+quarter-final 8→3.2); the underdog team-run grant is 38→15.2 before the same
+recorded-minutes factor. Individual goals, assists, decisive European events,
+role evidence, league-title credit, and the match engine are unchanged. The
+archive labels this as `role-and-decisive-evidence-v8`, and the scorecard shows
+the base, shared-credit multiplier, and minutes factor separately.
+
+Validation: `cargo test --release -- --test-threads 4` passed (228 passed, 0
+failed, 6 ignored); `python scripts/test-role-awards-audit.py` passed (22 tests).
+The complete v7 normal/holdout/prodigy cohorts remain the source for the
+counterfactual. A new seeded cohort under v8 has not been run yet, so this is a
+mechanism fix with measured archived-ballot evidence, not a claim that the
+entire award balance is now calibrated. Keeper presence in the top 30 remains
+an open issue.
+
+## Leadership and three-front award evidence (current working tree)
+
+The current v9 working tree extends the Ballon breakdown with previously
+disconnected award evidence:
+
+- `Domestic treble season` is emitted only when the same club wins its domestic
+  league, domestic cup and Champions League. The shared grant is exposure-scaled
+  by recorded league and UCL minutes; it is not a named-club or named-player
+  boost.
+- `Three-front season` covers the separate journalist narrative of a league and
+  Champions League winner whose national team reaches the World Cup final or
+  wins it. The grant uses the player's recorded league/UCL exposure and
+  `world_cup_influence`, so a squad-only medal does not receive the full credit.
+
+The simulation does not import official tournament armband records. Its
+leadership evidence is therefore an explicitly labelled *estimated captain
+proxy*: among the actual starters for each recorded match, a deterministic
+profile of composure, passing, stamina, vision, strength, maturity and career
+exposure selects one simulated leader. `captain_apps` and `captain_minutes` are
+retained, and the breakdown identifies the estimate as not sourced captaincy.
+The score includes a general deep-run leadership term and a stronger
+underdog-leadership interaction based on expected nation rank, mean opponent
+quality, tournament stage and tournament influence. No player or nation name
+is consulted.
+
+An initial six-season v8 replay (seeds 17, 42 and 91, two seasons each) exposed
+why the v9 scale was adjusted: its underdog-captain interaction was only about
+0.3–2.9 points for the inspected quarter-finalist-to-champion examples. That
+replay predates the stronger v9 leadership and three-front values and is not
+evidence that the revised weights are calibrated. A new v9 seeded cohort is
+required before accepting them.
+
+The nonlinear elite `wv()` experiment was rejected by the existing match probe:
+the maxed-attacker storm reached 86 goals in one seeded eight-season probe. The
+working tree therefore keeps the calibrated linear attribute conversion; elite
+defensive and attacking leverage must come from the existing contest/role
+mechanisms rather than a second scoring multiplier.
+
+Validation command for this pass:
+
+```powershell
+$env:CARGO_TARGET_DIR = "$env:LOCALAPPDATA\Temp\opencode\fm-cli-target-balance"
+cargo test --release --no-run
+& "$env:CARGO_TARGET_DIR\release\deps\fm-<test-harness>.exe" `
+  'season::web_api::validation_tests::complete_world_records_and_award_contenders' `
+  --exact --ignored --nocapture
+```
+
+The seeded v9 cohort result and role/crowding measurements must be added below
+before these scales are accepted as calibrated. Until then, v9 is an
+experimental mechanism change, not a claim of improved rankings.
+
 ## Research and scope (2026-11-28)
 
 This pass addresses the missing non-scoring path into the Ballon top 30 and the

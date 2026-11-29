@@ -1,0 +1,2943 @@
+{
+  "retrieved_at": "2026-11-29",
+  "team_id": 6019,
+  "source": "https://www.fotmob.com/api/data/teams?id=6019&ccode3=INT",
+  "players": [
+    {
+      "id": 1072191,
+      "name": "Aleksandar Popović",
+      "birthdate": "1999-09-27T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Serbia",
+      "market_value": 1077606,
+      "preferred_foot": null,
+      "height": 190,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 5
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 4
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.28
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 720
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_keepers",
+        "title": "Stats compared to other keepers",
+        "items": [
+          {
+            "key": "keeper_sweeper_actions",
+            "title": "Sweeper actions",
+            "value": 0.63
+          },
+          {
+            "key": "goals_conceded",
+            "title": "Goals conceded",
+            "value": 0.88
+          },
+          {
+            "key": "save_percentage",
+            "title": "Save percentage",
+            "value": 0.82
+          },
+          {
+            "key": "keeper_high_claim",
+            "title": "High claims",
+            "value": 0.21
+          },
+          {
+            "key": "clean_sheet",
+            "title": "Clean sheets",
+            "value": 0.91
+          },
+          {
+            "key": "long_ball_succeeeded_accuracy",
+            "title": "Long ball percentage",
+            "value": 0.92
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1072191"
+    },
+    {
+      "id": 2481970,
+      "name": "Daniel Gramblička",
+      "birthdate": "2008-12-22T00:00:00.000Z",
+      "team_id": 559151,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Slovakia",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 17,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=2481970"
+    },
+    {
+      "id": 657935,
+      "name": "Matús Macík",
+      "birthdate": "1993-05-19T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Slovakia",
+      "market_value": 71264,
+      "preferred_foot": null,
+      "height": 198,
+      "age": 33,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 1
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 5
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.86
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 4
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 360
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=657935"
+    },
+    {
+      "id": 862024,
+      "name": "Dominik Takác",
+      "birthdate": "1999-01-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Slovakia",
+      "market_value": 1533931,
+      "preferred_foot": "Left",
+      "height": 195,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Clean sheets",
+            "localizedTitleId": "clean_sheet_title",
+            "value": 2
+          },
+          {
+            "title": "Goals conceded",
+            "localizedTitleId": "goals_conceded",
+            "value": 11
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.18
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 720
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_keepers",
+        "title": "Stats compared to other keepers",
+        "items": [
+          {
+            "key": "keeper_sweeper_actions",
+            "title": "Sweeper actions",
+            "value": 0.05
+          },
+          {
+            "key": "goals_conceded",
+            "title": "Goals conceded",
+            "value": 0.54
+          },
+          {
+            "key": "save_percentage",
+            "title": "Save percentage",
+            "value": 0.27
+          },
+          {
+            "key": "keeper_high_claim",
+            "title": "High claims",
+            "value": 0.06
+          },
+          {
+            "key": "clean_sheet",
+            "title": "Clean sheets",
+            "value": 0.75
+          },
+          {
+            "key": "long_ball_succeeeded_accuracy",
+            "title": "Long ball percentage",
+            "value": 0.43
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=862024"
+    },
+    {
+      "id": 949877,
+      "name": "Samuel Kozlovský",
+      "birthdate": "1999-11-19T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Slovakia",
+      "market_value": 356148,
+      "preferred_foot": "Left",
+      "height": 182,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 8
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 664
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.23
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.44
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.86
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.69
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.59
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.26
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.84
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=949877"
+    },
+    {
+      "id": 264221,
+      "name": "Kevin Wimmer",
+      "birthdate": "1992-11-15T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Austria",
+      "market_value": 99732,
+      "preferred_foot": "Left",
+      "height": 187,
+      "age": 34,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 8
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 778
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.33
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.96
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.06
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.29
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.98
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=264221"
+    },
+    {
+      "id": 315814,
+      "name": "Kenan Bajrič",
+      "birthdate": "1994-12-20T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Slovenia",
+      "market_value": 998988,
+      "preferred_foot": "Right",
+      "height": 188,
+      "age": 31,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 12
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 995
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.51
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.9
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.12
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.07
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.6
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.65
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=315814"
+    },
+    {
+      "id": 922722,
+      "name": "Svetozar Marković",
+      "birthdate": "2000-03-24T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Serbia",
+      "market_value": 1641608,
+      "preferred_foot": "Right",
+      "height": 184,
+      "age": 26,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 940
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.14
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.18
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.19
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.06
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.82
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.1
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.29
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=922722"
+    },
+    {
+      "id": 1820841,
+      "name": "Matús Tomásko",
+      "birthdate": "2009-11-30T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "defender",
+        "key": null
+      },
+      "country": "Slovakia",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 16,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 1
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 28
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 5.84
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1820841"
+    },
+    {
+      "id": 888966,
+      "name": "César Blackman",
+      "birthdate": "1998-04-02T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Back",
+        "key": "rightback"
+      },
+      "country": "Panama",
+      "market_value": 1525823,
+      "preferred_foot": "Right",
+      "height": 174,
+      "age": 28,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 4
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 686
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.52
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.59
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.37
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.55
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.34
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.38
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=888966"
+    },
+    {
+      "id": 1513367,
+      "name": "Sahmkou Camara",
+      "birthdate": "2003-06-10T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Guinea",
+      "market_value": 679056,
+      "preferred_foot": "Right",
+      "height": 193,
+      "age": 23,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 1
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 2
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 161
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.62
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.43
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.72
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.04
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.77
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1513367"
+    },
+    {
+      "id": 1045565,
+      "name": "Sandro Cruz",
+      "birthdate": "2001-05-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Angola",
+      "market_value": 815008,
+      "preferred_foot": "Left",
+      "height": 181,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 9
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 770
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.42
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.5
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.62
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.52
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.58
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1045565"
+    },
+    {
+      "id": 951951,
+      "name": "Peter Pokorný",
+      "birthdate": "2001-08-08T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": 1108407,
+      "preferred_foot": "Right",
+      "height": 183,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 993
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.47
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.16
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.62
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.9
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.21
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.32
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.53
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=951951"
+    },
+    {
+      "id": 1239580,
+      "name": "Rahim Ibrahim",
+      "birthdate": "2001-06-10T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Ghana",
+      "market_value": 1102882,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 9
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 12
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 693
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.25
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.33
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.73
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.52
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.94
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.79
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.2
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1239580"
+    },
+    {
+      "id": 2093218,
+      "name": "Leo Hofstädter",
+      "birthdate": "2009-10-09T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 17,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 3
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 18
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.04
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=2093218"
+    },
+    {
+      "id": 1201843,
+      "name": "Artur Gajdoš",
+      "birthdate": "2004-01-20T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Slovakia",
+      "market_value": 966587,
+      "preferred_foot": null,
+      "height": 170,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 11
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 825
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.6
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.72
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.17
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.46
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.21
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.16
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.79
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1201843"
+    },
+    {
+      "id": 629539,
+      "name": "Jurij Medveděv",
+      "birthdate": "1996-06-18T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Czechia",
+      "market_value": 105834,
+      "preferred_foot": "Right",
+      "height": 180,
+      "age": 30,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 2
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 2
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 125
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.41
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.55
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.44
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.6
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.37
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.66
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=629539"
+    },
+    {
+      "id": 949092,
+      "name": "Alen Mustafić",
+      "birthdate": "1999-07-05T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Bosnia and Herzegovina",
+      "market_value": 107376,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 27,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 4
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 13
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 541
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.94
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.26
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.75
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.76
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.43
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.19
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.56
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=949092"
+    },
+    {
+      "id": 1064715,
+      "name": "Sharani Zuberu",
+      "birthdate": "2000-01-07T00:00:00.000Z",
+      "team_id": 459591,
+      "position": {
+        "label": "Right Midfielder",
+        "key": "rightmidfielder"
+      },
+      "country": "Togo",
+      "market_value": 217185,
+      "preferred_foot": null,
+      "height": 185,
+      "age": 26,
+      "league": {
+        "leagueId": 127,
+        "leagueName": "Ligat ha'Al",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 354
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.55
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.53
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.97
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.31
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.69
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.11
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1064715"
+    },
+    {
+      "id": 727101,
+      "name": "Cristian Martínez",
+      "birthdate": "1997-02-06T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Panama",
+      "market_value": 998988,
+      "preferred_foot": "Right",
+      "height": 170,
+      "age": 29,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 4
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 404
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.81
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.68
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.25
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.11
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.64
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.13
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.56
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=727101"
+    },
+    {
+      "id": 630472,
+      "name": "Danylo Ignatenko",
+      "birthdate": "1997-03-13T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Ukraine",
+      "market_value": 496869,
+      "preferred_foot": "Right",
+      "height": 189,
+      "age": 29,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 7
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 453
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.22
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 4
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.45
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.89
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.92
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.51
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.7
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.96
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=630472"
+    },
+    {
+      "id": 1023982,
+      "name": "Daiki Matsuoka",
+      "birthdate": "2001-06-01T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Japan",
+      "market_value": 873283,
+      "preferred_foot": "Right",
+      "height": 170,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 10
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 14
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 889
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.41
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.4
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.59
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.43
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.95
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.93
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.28
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1023982"
+    },
+    {
+      "id": 1178468,
+      "name": "Mykola Kukharevych",
+      "birthdate": "2001-07-01T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Ukraine",
+      "market_value": 1179091,
+      "preferred_foot": "Right",
+      "height": 193,
+      "age": 25,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 1
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 3
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 80
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.15
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.1
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.06
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.66
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.02
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.03
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1178468"
+    },
+    {
+      "id": 1449716,
+      "name": "Nino Marcelli",
+      "birthdate": "2005-05-29T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Slovakia",
+      "market_value": 7206353,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 21,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 13
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 528
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.01
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.86
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.12
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.3
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.13
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.85
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.54
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1449716"
+    },
+    {
+      "id": 552700,
+      "name": "Tigran Barseghyan",
+      "birthdate": "1993-09-22T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Armenia",
+      "market_value": 543745,
+      "preferred_foot": "Left",
+      "height": 180,
+      "age": 33,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 10
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 14
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 897
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.48
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.77
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.24
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.88
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.95
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.72
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=552700"
+    },
+    {
+      "id": 1338948,
+      "name": "Roman Čerepkai",
+      "birthdate": "2002-04-06T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovakia",
+      "market_value": 616874,
+      "preferred_foot": null,
+      "height": 190,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 6
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 243
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.1
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.99
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.49
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.4
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.8
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.82
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.99
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1338948"
+    },
+    {
+      "id": 1614857,
+      "name": "Alasana Yirajang",
+      "birthdate": "2004-11-12T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "The Gambia",
+      "market_value": 1471093,
+      "preferred_foot": null,
+      "height": 184,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 7
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 247
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.36
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.35
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.12
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.82
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.31
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.23
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1614857"
+    },
+    {
+      "id": 1959190,
+      "name": "Manasse Kianga",
+      "birthdate": "2002-03-18T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "England",
+      "market_value": null,
+      "preferred_foot": "Left",
+      "height": null,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 3
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 5
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 270
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.27
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1959190"
+    },
+    {
+      "id": 1206542,
+      "name": "Suleiman Camara",
+      "birthdate": "2001-12-07T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "The Gambia",
+      "market_value": 1204790,
+      "preferred_foot": "Right",
+      "height": null,
+      "age": 24,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 11
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 541
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.79
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.21
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.34
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.28
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.5
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.55
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.15
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1206542"
+    },
+    {
+      "id": 1557209,
+      "name": "Alexej Maroš",
+      "birthdate": "2005-01-03T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Slovakia",
+      "market_value": 304701,
+      "preferred_foot": null,
+      "height": null,
+      "age": 21,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 7
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 532
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.21
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.44
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.46
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.15
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.18
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.69
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.21
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1557209"
+    },
+    {
+      "id": 1174724,
+      "name": "Adam Griger",
+      "birthdate": "2004-03-16T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovakia",
+      "market_value": 234093,
+      "preferred_foot": "Right",
+      "height": 194,
+      "age": 22,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 6
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 497
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.68
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.17
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.46
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.26
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.14
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.17
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.04
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1174724"
+    },
+    {
+      "id": 338136,
+      "name": "Andraž Šporar",
+      "birthdate": "1994-02-27T00:00:00.000Z",
+      "team_id": 6019,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Slovenia",
+      "market_value": 1088376,
+      "preferred_foot": "Right",
+      "height": 186,
+      "age": 32,
+      "league": {
+        "leagueId": 176,
+        "leagueName": "1. Liga",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 8
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 10
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 736
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 7.29
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_forwards",
+        "title": "Stats compared to other forwards",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.63
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.37
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.08
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.94
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.86
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.48
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=338136"
+    }
+  ],
+  "club": "Slovan Bratislava",
+  "league_name": "Slovak Superliga"
+}

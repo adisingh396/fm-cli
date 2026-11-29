@@ -83,6 +83,36 @@ pub enum Venue {
     Neutral,
 }
 
+/// Internal probability diagnostics, not a provider xG/xGOT statistic. Recording
+/// these consumes no randomness and never changes how a shot is resolved.
+#[derive(Clone, Copy, Debug, Default, serde::Serialize)]
+pub struct ShotExecutionAudit {
+    pub attempts: u32,
+    pub goals: u32,
+    pub xg: f64,
+    pub conditional_goals: f64,
+    pub conditional_variance: f64,
+}
+
+impl ShotExecutionAudit {
+    pub fn add(&mut self, other: &Self) {
+        self.attempts += other.attempts;
+        self.goals += other.goals;
+        self.xg += other.xg;
+        self.conditional_goals += other.conditional_goals;
+        self.conditional_variance += other.conditional_variance;
+    }
+
+    fn record(&mut self, xg: f32, probability: f32, scored: bool) {
+        debug_assert!(probability.is_finite() && (0.0..=1.0).contains(&probability));
+        self.attempts += 1;
+        self.goals += u32::from(scored);
+        self.xg += xg as f64;
+        self.conditional_goals += probability as f64;
+        self.conditional_variance += probability as f64 * (1.0 - probability as f64);
+    }
+}
+
 /// Per-player match line. Every counter is accrued from real events.
 #[derive(Clone, Debug, Default)]
 pub struct MatchStats {
@@ -100,6 +130,9 @@ pub struct MatchStats {
     pub penalties: u8,
     /// Expected goals accumulated from this player's shots (chance quality).
     pub xg: f32,
+    /// Open play, penalty, delivered set piece, direct free kick. Shootout
+    /// kicks are excluded. Exposed only in the offline validation export.
+    pub shot_execution: [ShotExecutionAudit; 4],
     pub big_chances_created: u8,
     pub big_chances_missed: u8,
     pub key_passes: u8,
@@ -164,7 +197,7 @@ pub struct MatchOutcome {
     pub corners_b: u16,
     pub sp_goals_a: u8,
     pub sp_goals_b: u8,
-    /// Regulation plus the stoppage time played (no extra-time period).
+    /// Elapsed minutes, including regulation stoppage and any extra-time period.
     pub duration: u8,
     /// All 22 starters' lines (side_a flag distinguishes teams).
     pub stats: Vec<MatchStats>,
@@ -172,9 +205,34 @@ pub struct MatchOutcome {
     /// Final mentality each manager settled on (−3 very defensive .. 3 very attacking).
     pub end_mentality_a: i8,
     pub end_mentality_b: i8,
+    /// Scores after regulation, retained only when a real 30-minute period ran.
+    pub regulation_score: Option<(u8, u8)>,
+    /// Index separating regulation/stoppage events from extra-time events.
+    pub extra_time_event_start: Option<usize>,
+    /// Kicks are separate from match goals, shots, xG and player totals.
+    pub shootout: Option<Shootout>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ShootoutKick {
+    pub side_a: bool,
+    pub taker: usize,
+    pub keeper: usize,
+    pub scored: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct Shootout {
+    pub score_a: u16,
+    pub score_b: u16,
+    pub kicks: Vec<ShootoutKick>,
 }
 
 fn wv(v: u8) -> f32 {
+    // Keep the match-resolution scale aligned with the calibrated 1..99
+    // attribute scale. Elite attributes already gain leverage through the
+    // contest and role models; a second nonlinear multiplier here creates
+    // unrealistic scoring storms for maxed attackers.
     v as f32
 }
 
@@ -227,6 +285,8 @@ pub fn decide_mentality(
 /// Runtime state for one side. Static per-skill arrays are precomputed once;
 /// their *effective* value each contest folds in form and live fatigue.
 struct Rt {
+    match_minutes: u8,
+    substitute_limit: u8,
     p: Vec<MatchPlayer>,
     st: Vec<MatchStats>,
     fat: Vec<f32>,
@@ -349,6 +409,8 @@ impl Rt {
         let n = side.players.len();
         let shape = side.shape();
         let mut rt = Rt {
+            match_minutes: 90,
+            substitute_limit: 5,
             p: side.players.to_vec(),
             st: Vec::with_capacity(n),
             fat: vec![0.0; n],
@@ -635,13 +697,11 @@ impl Rt {
             })
     }
 
-    /// Who gets on the end of a chance: finishing × line × role tendency, so a
-    /// poacher leads, an advanced playmaker gambles his share, and a holding
-    /// midfielder stays home. Plus a mild hot hand: a man who has scored today
-    /// gets fed — braces happen. Against it, defensive attention: a defense
-    /// that has watched one man shoot all game keys on him (man-marking the
-    /// hot man is real), so each further shot comes harder. The two oppose —
-    /// stars still lead, nobody eats half his team's shots every week.
+    /// Who gets on the end of a chance: effective finishing × line × role
+    /// tendency, with skill used once at this selection stage. Chance quality
+    /// and execution reward the selected player's ability separately. Earlier
+    /// goals neither create a hot-hand supply bonus nor trigger a record cap.
+    /// Defensive attention responds to observed shots, not their lucky outcome.
     /// `marked`: this side's danger man, when the opponent assigned a shadow —
     /// his team looks elsewhere a little more, feeding the others instead.
     fn shoot_candidates(&self, marked: Option<usize>) -> Vec<(usize, f32)> {
@@ -649,38 +709,14 @@ impl Rt {
             .filter(|&i| !self.out[i] && self.shoot_tend[i] > 0.0)
             .map(|i| {
                 let finish_eff = self.eff(i, &self.finish).max(1.0);
-                // Star gravity: a genuinely elite finisher (say 84+ effective
-                // finishing) bends the team's shot share toward himself. The
-                // bend is real but bounded — teammates still take their share.
-                // Fatigue already reduces execution through finish_eff. The
-                // focal player's off-ball intent must not also disappear as
-                // soon as his effective finishing drops below a fixed bar.
-                let star = ((self.finish[i] - 84.0) / 15.0).clamp(0.0, 1.0);
-                let hot = 1.0 + 0.2 * (self.st[i].goals.min(2) as f32);
-                // Anti-spam valve: hats tricks are real but a fourth, fifth,
-                // sixth goal in one match is not a season-defining skill —
-                // the feed tapers hard after three, so perfect storms end
-                // where real football ends instead of snowballing to 80+.
-                let taper = match self.st[i].goals {
-                    0..=2 => 1.0,
-                    3 => 0.60,
-                    4 => 0.35,
-                    _ => 0.20,
-                };
-                // Defensive attention is real, but a 99 finisher is not
-                // quartered by it: the penalty itself fades as quality rises.
-                let attention_coeff = 0.42 * (1.0 - star * 0.25);
-                let attention = 1.0
-                    / (1.0 + attention_coeff * (self.st[i].shots.min(10) as f32 - 3.0).max(0.0));
+                let attention =
+                    1.0 / (1.0 + 0.42 * (self.st[i].shots.min(10) as f32 - 3.0).max(0.0));
                 let shadowed = if Some(i) == marked { 0.92 } else { 1.0 };
                 (
                     i,
-                    finish_eff.powf(1.5)
+                    finish_eff
                         * self.pos_w(i, 1.25, 0.95, 0.25, 0.0)
                         * self.shoot_tend[i]
-                        * (1.0 + star * 0.75)
-                        * hot
-                        * taper
                         * attention
                         * shadowed,
                 )
@@ -823,6 +859,31 @@ pub fn simulate_in_environment(
     venue: Venue,
     agg: (u8, u8),
     possession_rate: f32,
+    rng: &mut impl Rng,
+) -> MatchOutcome {
+    simulate_with_rules(a, b, venue, agg, possession_rate, false, rng)
+}
+
+/// A settling leg/final continues the same runtime state into extra time.
+/// Aggregate is in the CURRENT venue's orientation; first legs use normal play.
+pub fn simulate_knockout(
+    a: &Side,
+    b: &Side,
+    venue: Venue,
+    agg: (u8, u8),
+    possession_rate: f32,
+    rng: &mut impl Rng,
+) -> MatchOutcome {
+    simulate_with_rules(a, b, venue, agg, possession_rate, true, rng)
+}
+
+fn simulate_with_rules(
+    a: &Side,
+    b: &Side,
+    venue: Venue,
+    agg: (u8, u8),
+    possession_rate: f32,
+    must_resolve: bool,
     rng: &mut impl Rng,
 ) -> MatchOutcome {
     let mut ra = Rt::new(a, true);
@@ -1009,7 +1070,70 @@ pub fn simulate_in_environment(
             );
         }
     }
-    let total_drives = base_drives + extra;
+    let mut total_drives = base_drives + extra;
+    let mut regulation_score = None;
+    let mut extra_time_event_start = None;
+    let mut shootout = None;
+    if must_resolve && ra.goals as u16 + agg.0 as u16 == rb.goals as u16 + agg.1 as u16 {
+        regulation_score = Some((ra.goals, rb.goals));
+        extra_time_event_start = Some(events.len());
+        ra.match_minutes = 120;
+        rb.match_minutes = 120;
+        ra.substitute_limit = 6;
+        rb.substitute_limit = 6;
+        // Two fifteen-minute periods, preserving current players, dismissals,
+        // fatigue, bench use and all regulation statistics. ET clock is 91-120;
+        // its separate event boundary distinguishes 90+ stoppage events.
+        for half in 0..2 {
+            let drives = (base_drives as f32 / 6.0).round() as usize;
+            for d in 0..drives {
+                let minute = 91 + half * 15 + (d * 15 / drives) as u8;
+                let gd = ra.goals as i32 + agg.0 as i32 - rb.goals as i32 - agg.1 as i32;
+                ment_a = decide_mentality(ra.ambition, gd, minute, ra.quality, a.threat);
+                ment_b = decide_mentality(rb.ambition, -gd, minute, rb.quality, b.threat);
+                let ctrl = ((ra.control() - rb.control()) / 37.0
+                    + (ra.quality_index() - rb.quality_index()) / 38.0
+                    + home_bias_a
+                    + (ment_a - ment_b) as f32 * 0.05
+                    + (ra.quality - rb.quality) * 0.7)
+                    .clamp(-1.1, 1.1);
+                if rng.gen::<f32>() < logistic(ctrl) {
+                    poss_a += 1;
+                    drive(
+                        &mut ra,
+                        &mut rb,
+                        ment_a,
+                        ment_b,
+                        minute,
+                        true,
+                        &mut shots_a,
+                        &mut events,
+                        rng,
+                    );
+                } else {
+                    drive(
+                        &mut rb,
+                        &mut ra,
+                        ment_b,
+                        ment_a,
+                        minute,
+                        false,
+                        &mut shots_b,
+                        &mut events,
+                        rng,
+                    );
+                }
+                if d % 9 == 8 {
+                    maybe_substitute(&mut ra, minute, ment_a, gd, &mut events, rng);
+                    maybe_substitute(&mut rb, minute, ment_b, -gd, &mut events, rng);
+                }
+            }
+            total_drives += drives;
+        }
+        if ra.goals as u16 + agg.0 as u16 == rb.goals as u16 + agg.1 as u16 {
+            shootout = Some(take_shootout(&ra, &rb, rng));
+        }
+    }
 
     finalize_ratings(&mut ra, rb.goals);
     finalize_ratings(&mut rb, ra.goals);
@@ -1038,11 +1162,103 @@ pub fn simulate_in_environment(
         corners_b: rb.corners_won,
         sp_goals_a: ra.sp_goals,
         sp_goals_b: rb.sp_goals,
-        duration: 90 + added,
+        duration: if regulation_score.is_some() {
+            120 + added
+        } else {
+            90 + added
+        },
         stats,
         events,
         end_mentality_a: ment_a,
         end_mentality_b: ment_b,
+        regulation_score,
+        extra_time_event_start,
+        shootout,
+    }
+}
+
+fn take_shootout(ra: &Rt, rb: &Rt, rng: &mut impl Rng) -> Shootout {
+    let eligible = |rt: &Rt| {
+        let mut slots: Vec<_> = (0..rt.p.len()).filter(|&i| !rt.out[i]).collect();
+        slots.sort_by(|&i, &j| {
+            let skill = |k: usize| rt.p[k].attrs.composure as u16 + rt.p[k].attrs.shooting as u16;
+            skill(j).cmp(&skill(i)).then(rt.p[i].id.cmp(&rt.p[j].id))
+        });
+        slots
+    };
+    let mut aa = eligible(ra);
+    let mut bb = eligible(rb);
+    let n = aa.len().min(bb.len());
+    assert!(n > 0, "shootout requires eligible players");
+    // Reduce to equate. Keep the goalkeeper; exclude weakest outfield takers.
+    let reduce = |v: &mut Vec<usize>, rt: &Rt| {
+        while v.len() > n {
+            let i = v.iter().rposition(|&i| !rt.is_gk(i)).unwrap_or(v.len() - 1);
+            v.remove(i);
+        }
+    };
+    reduce(&mut aa, ra);
+    reduce(&mut bb, rb);
+    let keeper = |rt: &Rt, v: &[usize]| {
+        rt.gk_index().filter(|i| v.contains(i)).unwrap_or_else(|| {
+            *v.iter()
+                .max_by_key(|&&i| rt.p[i].attrs.goalkeeping)
+                .unwrap()
+        })
+    };
+    let ka = keeper(ra, &aa);
+    let kb = keeper(rb, &bb);
+    let first_a = rng.gen::<bool>();
+    let mut out = Shootout {
+        score_a: 0,
+        score_b: 0,
+        kicks: Vec::new(),
+    };
+    let mut taken = [0usize; 2];
+    loop {
+        let side_a = if out.kicks.len() % 2 == 0 {
+            first_a
+        } else {
+            !first_a
+        };
+        let (rt, slots, opp, gk, idx) = if side_a {
+            (ra, &aa, rb, kb, 0)
+        } else {
+            (rb, &bb, ra, ka, 1)
+        };
+        let slot = slots[taken[idx] % n];
+        let p = &rt.p[slot];
+        let skill = 0.65 * p.attrs.shooting as f32 + 0.35 * p.attrs.composure as f32;
+        let chance = (0.76 + (skill - 75.0) / 500.0
+            - (opp.p[gk].attrs.goalkeeping as f32 - 75.0) / 1000.0
+            - rt.fat[slot] * 0.015)
+            .clamp(0.55, 0.90);
+        let scored = rng.gen::<f32>() < chance;
+        taken[idx] += 1;
+        if scored {
+            if side_a {
+                out.score_a += 1;
+            } else {
+                out.score_b += 1;
+            }
+        }
+        out.kicks.push(ShootoutKick {
+            side_a,
+            taker: p.id,
+            keeper: opp.p[gk].id,
+            scored,
+        });
+        let remaining_a = 5usize.saturating_sub(taken[0]);
+        let remaining_b = 5usize.saturating_sub(taken[1]);
+        let decided = if taken[0] <= 5 && taken[1] <= 5 {
+            out.score_a as usize > out.score_b as usize + remaining_b
+                || out.score_b as usize > out.score_a as usize + remaining_a
+        } else {
+            taken[0] == taken[1] && out.score_a != out.score_b
+        };
+        if decided {
+            return out;
+        }
     }
 }
 
@@ -1089,7 +1305,7 @@ fn maybe_substitute(
     events: &mut Vec<Event>,
     rng: &mut impl Rng,
 ) {
-    if rt.subs_made >= 5 || rt.bench.is_empty() {
+    if rt.subs_made >= rt.substitute_limit || rt.bench.is_empty() {
         return;
     }
     // Cover ignores the clock: a first-half red card gets plugged right away.
@@ -1244,7 +1460,10 @@ fn maybe_substitute(
     rt.bench_used[b] = true;
     let mut dep = std::mem::take(&mut rt.st[out_i]);
     if !rt.out[out_i] {
-        dep.minutes = minute.min(90).saturating_sub(rt.entry[out_i]).max(1);
+        dep.minutes = minute
+            .min(rt.match_minutes)
+            .saturating_sub(rt.entry[out_i])
+            .max(1);
     }
     rt.departed_pos.push(rt.p[out_i].pos);
     rt.departed.push(dep);
@@ -1275,7 +1494,7 @@ fn maybe_substitute(
                          // departed man's fade profile).
     let h = (incoming_id as u32).wrapping_mul(2654435761) >> 16;
     rt.fat_rate[out_i] = 0.85 + (h % 40) as f32 / 100.0;
-    rt.entry[out_i] = minute.min(90);
+    rt.entry[out_i] = minute.min(rt.match_minutes);
     rt.subs_made += 1;
     rt.subs_pending_cover = false;
     rt.danger = rt.danger_man();
@@ -1480,6 +1699,8 @@ fn drive(
             resolve_turnover(def, pd, atk, pa, minute, !atk_is_a, events, rng);
             if def.st[pd].fouls > fouls_before {
                 def.st[pd].evidence.take_on_fouls += 1;
+            } else {
+                def.st[pd].evidence.duels_won += 1;
             }
             return;
         }
@@ -1630,8 +1851,10 @@ fn drive(
                 if def.st[recipient].yellows >= 2 {
                     // Second yellow: off he goes.
                     def.st[recipient].sent_off = true;
-                    def.st[recipient].minutes =
-                        minute.min(90).saturating_sub(def.entry[recipient]).max(1);
+                    def.st[recipient].minutes = minute
+                        .min(def.match_minutes)
+                        .saturating_sub(def.entry[recipient])
+                        .max(1);
                     def.out[recipient] = true;
                     def.subs_pending_cover = true;
                     events.push(Event {
@@ -1664,7 +1887,10 @@ fn drive(
         {
             // Denying a clear goal-scoring opportunity: straight red.
             def.st[cd].sent_off = true;
-            def.st[cd].minutes = minute.min(90).saturating_sub(def.entry[cd]).max(1);
+            def.st[cd].minutes = minute
+                .min(def.match_minutes)
+                .saturating_sub(def.entry[cd])
+                .max(1);
             def.out[cd] = true;
             def.subs_pending_cover = true;
             events.push(Event {
@@ -1858,6 +2084,7 @@ fn drive(
         reference_p *= factor;
     }
     let scored = rng.gen::<f32>() < scored_p;
+    atk.st[sh].shot_execution[usize::from(penalty)].record(xg, scored_p, scored);
     if scored {
         on_target = true;
     } else {
@@ -2013,6 +2240,11 @@ fn header_attempt(
     atk.st[taker].evidence.xa += xg * (1.0 - logistic(10.0 / 40.0) * 0.3);
     let scoring_p = xg * (1.0 - gk_stop * 0.3);
     let scored = rng.gen::<f32>() < scoring_p;
+    atk.st[target].shot_execution[2].record(
+        xg * (1.0 - logistic(10.0 / 40.0) * 0.3),
+        scoring_p,
+        scored,
+    );
     let on_target = scored || rng.gen::<f32>() < 0.28;
     if on_target {
         atk.st[target].shots_on_target += 1;
@@ -2114,6 +2346,11 @@ fn take_free_kick(
         atk.st[taker].xg += xg * (1.0 - logistic(12.0 / 30.0) * 0.4);
         let scoring_p = xg * (1.0 - gk_stop * 0.4);
         let scored = rng.gen::<f32>() < scoring_p;
+        atk.st[taker].shot_execution[3].record(
+            xg * (1.0 - logistic(12.0 / 30.0) * 0.4),
+            scoring_p,
+            scored,
+        );
         let on_target = scored || rng.gen::<f32>() < 0.28;
         if on_target {
             atk.st[taker].shots_on_target += 1;
@@ -2200,7 +2437,10 @@ fn resolve_turnover(
         let days = (sev + rng.gen::<f32>() * sev) as u16;
         atk.st[victim].injury_days = days;
         atk.out[victim] = true;
-        atk.st[victim].minutes = minute.min(90).saturating_sub(atk.entry[victim]).max(1);
+        atk.st[victim].minutes = minute
+            .min(atk.match_minutes)
+            .saturating_sub(atk.entry[victim])
+            .max(1);
         atk.subs_pending_cover = true;
         events.push(Event {
             minute,
@@ -2228,7 +2468,7 @@ fn finalize_ratings(rt: &mut Rt, conceded: u8) {
     // injured and sent-off players retain the minutes banked at their exit.
     for i in 0..rt.p.len() {
         if !rt.out[i] {
-            rt.st[i].minutes = 90u8.saturating_sub(rt.entry[i]).max(1);
+            rt.st[i].minutes = rt.match_minutes.saturating_sub(rt.entry[i]).max(1);
         }
     }
     for i in 0..rt.p.len() {
@@ -2274,6 +2514,7 @@ fn rating_for(s: &MatchStats, pos: Position, clean: bool, conceded: u8) -> (f32,
     } else if pos == Position::DEF {
         r += s.evidence.aerial_won as f32 * 0.035;
         r += s.evidence.blocks as f32 * 0.06;
+        r += s.evidence.duels_won as f32 * 0.12;
         r -= s.evidence.dribbled_past as f32 * 0.06;
     } else if is_gk && s.evidence.shots_faced > 0 {
         r += s.evidence.goals_prevented().clamp(-2.0, 2.0) * 0.22;
@@ -2393,7 +2634,7 @@ mod tests {
         );
     }
 
-    fn side(players: &[MatchPlayer]) -> Side {
+    fn side(players: &[MatchPlayer]) -> Side<'_> {
         Side {
             players,
             ambition: 1.0,
@@ -2404,6 +2645,252 @@ mod tests {
             defensive_line: 50,
             bench: &[],
             crowd: 1.0,
+        }
+    }
+
+    #[test]
+    fn shot_execution_audit_reconciles_every_kind_without_shootout_goals() {
+        let a = team(0, 90);
+        let b = team(20, 65);
+        let mut kinds = [ShotExecutionAudit::default(); 4];
+        for seed in 0..160 {
+            let outcome = simulate_knockout(
+                &side(&a),
+                &side(&b),
+                Venue::Neutral,
+                (0, 0),
+                1.0,
+                &mut Pcg64Mcg::new(seed),
+            );
+            for line in &outcome.stats {
+                assert_eq!(
+                    line.shot_execution.iter().map(|e| e.attempts).sum::<u32>(),
+                    line.shots as u32
+                );
+                assert_eq!(
+                    line.shot_execution.iter().map(|e| e.goals).sum::<u32>(),
+                    line.goals as u32
+                );
+                assert!(
+                    (line.shot_execution.iter().map(|e| e.xg).sum::<f64>() - line.xg as f64).abs()
+                        < 0.0001
+                );
+                for (total, shot) in kinds.iter_mut().zip(&line.shot_execution) {
+                    assert!(
+                        shot.conditional_goals >= 0.0
+                            && shot.conditional_goals <= shot.attempts as f64
+                    );
+                    assert!(
+                        shot.conditional_variance >= 0.0
+                            && shot.conditional_variance <= shot.attempts as f64 * 0.25
+                    );
+                    total.add(shot);
+                }
+            }
+        }
+        assert!(
+            kinds.iter().all(|k| k.attempts > 0),
+            "all four actual shot paths must be covered: {kinds:?}"
+        );
+    }
+
+    #[test]
+    fn knockout_extra_time_preserves_regulation_and_reconciles_the_ledger() {
+        let a = team(0, 74);
+        let b = team(20, 74);
+        let mut extra_time_games = 0;
+        let mut shootouts = 0;
+        for seed in 0..160 {
+            let regular = simulate(
+                &side(&a),
+                &side(&b),
+                Venue::Neutral,
+                (0, 0),
+                &mut Pcg64Mcg::new(seed),
+            );
+            let settled = simulate_knockout(
+                &side(&a),
+                &side(&b),
+                Venue::Neutral,
+                (0, 0),
+                1.0,
+                &mut Pcg64Mcg::new(seed),
+            );
+            if regular.goals_a != regular.goals_b {
+                assert!(settled.regulation_score.is_none());
+                assert!(settled.shootout.is_none());
+                assert_eq!(
+                    (regular.goals_a, regular.goals_b),
+                    (settled.goals_a, settled.goals_b)
+                );
+                assert_eq!(regular.duration, settled.duration);
+            } else {
+                extra_time_games += 1;
+                assert_eq!(
+                    settled.regulation_score,
+                    Some((regular.goals_a, regular.goals_b))
+                );
+                assert_eq!(settled.extra_time_event_start, Some(regular.events.len()));
+                assert_eq!(settled.duration, regular.duration + 30);
+                assert_eq!(
+                    settled.shootout.is_some(),
+                    settled.goals_a == settled.goals_b
+                );
+            }
+            for side_a in [true, false] {
+                let stats: Vec<_> = settled
+                    .stats
+                    .iter()
+                    .filter(|s| s.side_a == side_a)
+                    .collect();
+                assert!(stats.iter().all(|s| s.minutes
+                    <= if settled.regulation_score.is_some() {
+                        120
+                    } else {
+                        90
+                    }));
+                let goals: usize = stats.iter().map(|s| s.goals as usize).sum();
+                let events = settled
+                    .events
+                    .iter()
+                    .filter(|e| {
+                        e.side_a == side_a
+                            && matches!(
+                                e.kind,
+                                EventKind::Goal | EventKind::SetPiece | EventKind::Penalty
+                            )
+                    })
+                    .count();
+                assert_eq!(goals, events);
+                assert_eq!(
+                    goals,
+                    if side_a {
+                        settled.goals_a
+                    } else {
+                        settled.goals_b
+                    } as usize
+                );
+                assert_eq!(
+                    stats.iter().map(|s| s.shots as u16).sum::<u16>(),
+                    if side_a {
+                        settled.shots_a
+                    } else {
+                        settled.shots_b
+                    } as u16
+                );
+            }
+            if let Some(s) = &settled.shootout {
+                shootouts += 1;
+                assert_ne!(s.score_a, s.score_b);
+                assert_eq!(
+                    s.score_a as usize,
+                    s.kicks.iter().filter(|k| k.side_a && k.scored).count()
+                );
+                assert_eq!(
+                    s.score_b as usize,
+                    s.kicks.iter().filter(|k| !k.side_a && k.scored).count()
+                );
+                assert!(s.kicks.windows(2).all(|w| w[0].side_a != w[1].side_a));
+                for kick in &s.kicks {
+                    let line = settled.stats.iter().find(|p| p.id == kick.taker).unwrap();
+                    assert_eq!(line.side_a, kick.side_a);
+                    assert!(!line.sent_off);
+                    assert!(!settled
+                        .events
+                        .iter()
+                        .any(|e| e.actor == kick.taker && e.kind == EventKind::SubOff));
+                }
+            }
+        }
+        assert!(
+            extra_time_games > 10 && shootouts > 5,
+            "probe must exercise both continuations"
+        );
+    }
+
+    #[test]
+    fn shootouts_reduce_to_equate_and_never_reuse_a_taker_early() {
+        let a = team(0, 74);
+        let b = team(20, 74);
+        let mut ra = Rt::new(&side(&a), true);
+        let rb = Rt::new(&side(&b), false);
+        ra.out[3] = true;
+        for seed in 0..120 {
+            let s = take_shootout(&ra, &rb, &mut Pcg64Mcg::new(seed));
+            assert!(!s.kicks.iter().any(|k| k.taker == a[3].id));
+            for side_a in [true, false] {
+                let kicks: Vec<_> = s.kicks.iter().filter(|k| k.side_a == side_a).collect();
+                let first: std::collections::HashSet<_> =
+                    kicks.iter().take(10).map(|k| k.taker).collect();
+                assert_eq!(first.len(), kicks.len().min(10));
+                for k in kicks {
+                    assert_eq!(k.keeper, if side_a { b[0].id } else { a[0].id });
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn second_leg_settles_aggregate_not_the_single_match_score() {
+        let a = team(0, 74);
+        let b = team(20, 74);
+        let mut continuations = 0;
+        for seed in 0..100 {
+            let o = simulate_knockout(
+                &side(&a),
+                &side(&b),
+                Venue::HomeA,
+                (0, 2),
+                1.0,
+                &mut Pcg64Mcg::new(seed),
+            );
+            if let Some((h, g)) = o.regulation_score {
+                continuations += 1;
+                assert_eq!(h as u16, g as u16 + 2);
+            }
+            assert_eq!(
+                o.shootout.is_some(),
+                o.goals_a as u16 == o.goals_b as u16 + 2
+            );
+        }
+        assert!(continuations > 0);
+    }
+
+    #[test]
+    fn shot_allocation_does_not_compound_finishing_ability() {
+        // Same position, role, fatigue and defensive attention: selection may
+        // use finishing once, not a power plus another threshold-based bonus.
+        // Execution and the quality of the eventual chance are scored later.
+        let mut players = team(0, 75);
+        players[8] = mp(8, Position::FWD, Role::Poacher, 80);
+        players[9] = mp(9, Position::FWD, Role::Poacher, 95);
+        let rt = Rt::new(&side(&players), true);
+        let weights = rt.shoot_candidates(None);
+        let weight = |id| weights.iter().find(|(i, _)| *i == id).unwrap().1;
+        let ability_ratio = rt.eff(9, &rt.finish) / rt.eff(8, &rt.finish);
+        assert!(
+            (weight(9) / weight(8) - ability_ratio).abs() < 0.0001,
+            "equivalent roles compound an ability ratio {ability_ratio} into {}",
+            weight(9) / weight(8)
+        );
+    }
+
+    #[test]
+    fn shot_allocation_has_no_goal_triggered_boost_or_record_ceiling() {
+        // Hold the actual shot workload and tactical/physical state fixed.
+        // Changing whether earlier shots happened to go in must neither feed
+        // a hot hand nor turn off the supply at an arbitrary goal count.
+        let players = team(0, 85);
+        let mut rt = Rt::new(&side(&players), true);
+        rt.st[8].shots = 6;
+        let before = rt.shoot_candidates(None);
+        for goals in 1..=6 {
+            rt.st[8].goals = goals;
+            assert_eq!(
+                before,
+                rt.shoot_candidates(None),
+                "goal count {goals} changes allocation without a tactical change"
+            );
         }
     }
 
@@ -2462,7 +2949,7 @@ mod tests {
         // never a name or a league label, and bank independent seeded seasons.
         // This exposes a star who gets many shots but cannot create better
         // openings against much weaker opponents.
-        let mut previous_xg_per_shot = f32::INFINITY;
+        let mut previous_xg_per_90 = f32::INFINITY;
         for opposition in [52, 65, 78, 88] {
             let mut home = team(0, 52);
             home[8].attrs = base_attrs(99);
@@ -2502,11 +2989,16 @@ mod tests {
             }
             println!("MISMATCH_LADDER opponent={opposition} role={:?}: goals={goals} xg={xg:.3} shots={shots} minutes={minutes} goals90={:.3} xg_per_shot={:.3} team_goals={team_goals}", home[8].role, goals as f32 * 90.0 / minutes as f32, xg / shots as f32);
             assert!(goals > 0 && shots > goals && minutes > 0);
+            // Stronger defending can remove speculative attempts as well as
+            // good chances. Conditioning on the few shots that survive can
+            // therefore raise xG/shot even as total threat falls. Compare the
+            // unconditional chance supply over the same playing-time exposure.
+            let xg_per_90 = xg * 90.0 / minutes as f32;
             assert!(
-                xg / (shots as f32) < previous_xg_per_shot,
-                "stronger opposition must reduce chance quality over independent seasons"
+                xg_per_90 < previous_xg_per_90,
+                "stronger opposition must reduce expected threat per 90 over independent seasons"
             );
-            previous_xg_per_shot = xg / shots as f32;
+            previous_xg_per_90 = xg_per_90;
         }
     }
 

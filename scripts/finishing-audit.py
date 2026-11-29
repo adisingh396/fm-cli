@@ -44,6 +44,83 @@ def summarize(rows):
     return totals
 
 
+def opportunity_tails(reports, targets):
+    """Describe league tails from all retained players, not an elite selection.
+
+    A transfer between leagues does not make either league own the entire
+    combined season. Keep those records separate until match-level splits are
+    available. Missing penalties also remain missing, never assumed zero.
+    """
+    seasons, missing, unsplit = [], [], []
+    required = {"apps", "minutes", "goals", "assists", "shots", "xg", "key_passes"}
+    seen = set()
+    for report in reports:
+        key = {"seed": report["seed"], "year": report["year"]}
+        pair = key["seed"], key["year"]
+        if pair in seen:
+            raise ValueError(f"Duplicate tail ledger season: {pair}")
+        seen.add(pair)
+        micro = report.get("micro", {})
+        columns = micro.get("player_columns", [])
+        if not required.issubset(columns) or not micro.get("players"):
+            missing.append(key)
+            continue
+        names = {league["league_idx"]: league["name"] for league in report["archive"]["leagues"]}
+        by_league, player_ids = defaultdict(list), set()
+        for player in micro["players"]:
+            if player.get("scope") != "league":
+                continue
+            totals = player.get("totals", [])
+            if (len(totals) != len(columns) or len(set(columns)) != len(columns)
+                    or player["id"] in player_ids):
+                raise ValueError(f"Malformed or duplicate tail ledger: {pair}, {player.get('id')}")
+            player_ids.add(player["id"])
+            stats = dict(zip(columns, totals))
+            if any(isinstance(stats[k], bool) or not isinstance(stats[k], (int, float))
+                   or not math.isfinite(stats[k]) or stats[k] < 0 for k in required):
+                raise ValueError(f"Invalid tail ledger totals: {pair}, {player['id']}")
+            if stats["apps"] == 0:
+                continue
+            leagues = [names.get(i) for i in player.get("league_ids") or []]
+            if not any(name in LEAGUES for name in leagues):
+                continue
+            record = {"id": player["id"], "name": player.get("name"),
+                      "position": player.get("position"),
+                      **{k: stats[k] for k in sorted(required)},
+                      "penalties": stats.get("penalties"),
+                      "club_ids": player.get("club_ids"), "observed_leagues": leagues,
+                      "goals_per_xg": stats["goals"] / stats["xg"] if stats["xg"] else None,
+                      "shots_per_90": stats["shots"] * 90 / stats["minutes"] if stats["minutes"] else None,
+                      "xg_per_shot": stats["xg"] / stats["shots"] if stats["shots"] else None,
+                      "minutes_per_appearance": stats["minutes"] / stats["apps"],
+                      "full_team_season_goals": player.get("full_team_season_goals"),
+                      "goals_over_full_team_season_goals": stats["goals"] / player["full_team_season_goals"]
+                          if player.get("full_team_season_goals") else None}
+            if len(leagues) != 1:
+                unsplit.append({**key, **record})
+                continue
+            by_league[leagues[0]].append(record)
+        for league, records in sorted(by_league.items()):
+            seasons.append({**key, "league": league, "observed_single_league_players": len(records),
+                            "top_scorers": sorted(records, key=lambda row: (-row["goals"], row["id"]))[:5],
+                            "top_creators": sorted(records, key=lambda row: (-row["assists"], row["id"]))[:5]})
+    references = {}
+    for source in targets["leagues"]:
+        name = source["league"]["name"]
+        if name not in LEAGUES.values():
+            continue
+        metrics = source.get("player_metrics", {})
+        references[name] = {"season": source["season"], **{
+            metric: {"leader": data.get("leaders", [None])[0] if data.get("leaders") else None,
+                     "title": data.get("title"), "format": data.get("format"),
+                     "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"}
+            for metric in ("goals", "goal_assist") if (data := metrics.get(metric))}}
+    return {"scope": "Big Five league-only goals/assists from all retained player ledgers, five leaders per season and metric",
+            "seasons": seasons, "missing_ledger_seasons": missing,
+            "unsplit_multi_league_cases": unsplit, "references": references,
+            "limits": "Absent penalties are null. Multi-league totals are not assigned to either league. Goals/team goals uses the represented club's full season, not time on pitch. Leader tails are descriptive, not record ceilings or a population-wide distribution."}
+
+
 def audit(reports, targets):
     seen = set()
     player_rows = defaultdict(list)
@@ -130,6 +207,7 @@ def audit(reports, targets):
         "cohort": summarize(all_rows),
         "players": {name: {**summarize(rows), "seasons": rows} for name, rows in sorted(player_rows.items())},
         "leagues": leagues,
+        "opportunity_tails": opportunity_tails(reports, targets),
         "caveat": "Ratios use summed goals / summed xG, not mean season ratios. No season is forced into a band. Rounded provider team rates are a reference, not exact league totals. Observed leagues come from match ledgers; multi-league totals are not split. Team-goal denominator, when available, covers the represented club's full season, not only the player's minutes or tenure.",
     }
 
@@ -147,8 +225,13 @@ def main():
     if args.output:
         args.output.write_text(text + "\n", encoding="utf-8")
     compact = {**result, "players": {k: {x: y for x, y in v.items() if x != "seasons"}
-                                     for k, v in result["players"].items()}}
-    print(json.dumps(compact, indent=2, ensure_ascii=False))
+                                     for k, v in result["players"].items()},
+               "opportunity_tails": {"league_seasons": len(result["opportunity_tails"]["seasons"]),
+                   "missing_ledger_seasons": result["opportunity_tails"]["missing_ledger_seasons"],
+                   "unsplit_multi_league_cases": len(result["opportunity_tails"]["unsplit_multi_league_cases"])}}
+    # Saved JSON retains Unicode names; stdout also works under legacy Windows
+    # code pages when redirected by the validation runner.
+    print(json.dumps(compact, indent=2, ensure_ascii=True))
 
 
 if __name__ == "__main__":

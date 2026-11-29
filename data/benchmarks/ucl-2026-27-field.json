@@ -6,6 +6,7 @@
   "pot_source": "https://www.uefa.com/uefachampionsleague/news/02a8-21717d0c6cb5-03a9a5ff1552-1000--champions-league-league-phase-draw-pots-confirmed/",
   "scope": "League-phase identities only; not qualifiers, match results or game attributes",
   "rated_squad_coverage": 34,
+  "real_identity_squad_coverage": 36,
   "clubs": [
     {
       "fotmob_id": 6019,
@@ -13,8 +14,11 @@
       "database_name": "Slovan Bratislava",
       "source_profile_count": 0,
       "synthetic_profile_count": 18,
-      "coverage": "missing_rated_squad",
+      "coverage": "real_identity_squad_with_estimated_attributes",
+      "fotmob_identity_supplement_count": 30,
       "source_pot": 4,
+      "attribute_provenance": "User-approved engine estimates, NOT published FotMob attributes; existing matched rated profiles are retained at runtime.",
+      "estimate_source": "data/benchmarks/fotmob-squad-estimates.json",
       "squad_source": "https://www.fotmob.com/api/data/teams?id=6019&ccode3=INT",
       "squad_route_status": "available",
       "observed_squad": [
@@ -251,6 +255,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -260,6 +265,7 @@
       "source_profile_count": 30,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -269,6 +275,7 @@
       "source_profile_count": 25,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -278,6 +285,7 @@
       "source_profile_count": 30,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -287,6 +295,7 @@
       "source_profile_count": 30,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -296,6 +305,7 @@
       "source_profile_count": 26,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -305,6 +315,7 @@
       "source_profile_count": 27,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -314,6 +325,7 @@
       "source_profile_count": 27,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -323,6 +335,7 @@
       "source_profile_count": 32,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -332,6 +345,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -341,6 +355,7 @@
       "source_profile_count": 27,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -350,6 +365,7 @@
       "source_profile_count": 26,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -359,6 +375,7 @@
       "source_profile_count": 27,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -368,6 +385,7 @@
       "source_profile_count": 30,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -377,6 +395,7 @@
       "source_profile_count": 32,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -386,6 +405,7 @@
       "source_profile_count": 26,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -395,6 +415,7 @@
       "source_profile_count": 33,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -404,6 +425,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -413,6 +435,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -422,6 +445,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -431,6 +455,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -440,6 +465,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -449,6 +475,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -458,6 +485,7 @@
       "source_profile_count": 29,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -467,6 +495,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -476,6 +505,7 @@
       "source_profile_count": 31,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 1
     },
     {
@@ -485,6 +515,7 @@
       "source_profile_count": 23,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -494,6 +525,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -503,6 +535,7 @@
       "source_profile_count": 24,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -512,6 +545,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -521,6 +555,7 @@
       "source_profile_count": 33,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -530,6 +565,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 2
     },
     {
@@ -539,6 +575,7 @@
       "source_profile_count": 34,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 4
     },
     {
@@ -548,6 +585,7 @@
       "source_profile_count": 32,
       "synthetic_profile_count": 0,
       "coverage": "rated_database_squad",
+      "fotmob_identity_supplement_count": 0,
       "source_pot": 3
     },
     {
@@ -556,8 +594,11 @@
       "database_name": "Sabah",
       "source_profile_count": 0,
       "synthetic_profile_count": 18,
-      "coverage": "missing_rated_squad",
+      "coverage": "real_identity_squad_with_estimated_attributes",
+      "fotmob_identity_supplement_count": 23,
       "source_pot": 4,
+      "attribute_provenance": "User-approved engine estimates, NOT published FotMob attributes; existing matched rated profiles are retained at runtime.",
+      "estimate_source": "data/benchmarks/fotmob-squad-estimates.json",
       "squad_source": "https://www.fotmob.com/api/data/teams?id=951893&ccode3=INT",
       "squad_route_status": "missing",
       "observed_squad": []
@@ -565,7 +606,7 @@
   ],
   "limitations": [
     "Database attributes remain the existing FC-style snapshot, not FotMob attributes.",
-    "Sourced roster identities without rated profiles are not fabricated into playable players.",
+    "Verified roster identities may use the separately labelled, user-approved engine estimate supplement; those attributes are not claimed as published FotMob ratings.",
     "Missing squad routes remain missing; synthetic database rows do not close a coverage gap."
   ]
 }
