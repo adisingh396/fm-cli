@@ -1,18 +1,21 @@
 # Role-based award evidence
 
-Latest measured checkpoint: v8 reduces shared UCL team-run credit after the archived
-ballots showed that the full team bonus crowded individual performances out of
-the top ten. The prior measured checkpoint is `docs/award-balance-v5-validation.md`
-(November 29, 2026), which records the unique-action midfield correction, ten
-normal/two separate prodigy seasons, full ballot/XI checks and unchanged match ledgers.
+Latest multi-season role-balance checkpoint: v8 reduces shared UCL team-run
+credit after the archived ballots showed that the full team bonus crowded
+individual performances out of the top ten. The prior measured checkpoint is
+`docs/award-balance-v5-validation.md` (November 29, 2026), which records the
+unique-action midfield correction, ten normal/two separate prodigy seasons, full
+ballot/XI checks and unchanged match ledgers. A first three-seed measurement of
+the later v9 award model is recorded below; it is not yet a multi-season
+acceptance result.
 The preceding `docs/award-balance-v4-validation.md` retains the keeper
 double-reward correction and verified World Cup decisive-event credit.
 Non-scoring shortlist/finishing problems remain open. Earlier populations below are
 historical evidence, not proof that the current balance passes.
 
 The current working tree adds v9 captain-proxy, underdog-leadership and
-three-front award factors. These are experimental until their seeded validation
-is recorded below; v8 remains the latest fully measured checkpoint.
+three-front award factors. They remain experimental pending broader role and
+career validation.
 
 ## UCL shared-credit crowding probe (2026-11-29)
 
@@ -88,9 +91,67 @@ cargo test --release --no-run
   --exact --ignored --nocapture
 ```
 
-The seeded v9 cohort result and role/crowding measurements must be added below
-before these scales are accepted as calibrated. Until then, v9 is an
-experimental mechanism change, not a claim of improved rankings.
+## v9 seeded profile and current-engine replay (2026-11-30)
+
+The complete-world v9 ballot was replayed on the current match engine for seeds
+17, 42 and 91, one 2026 season per seed. Each records 9,839 complete matches
+(9,006 domestic-league fixtures). Separate repeats of seeds 42 and 91 were
+run as repeatability checks only, not counted as additional independent seeds.
+The seed-42 report was identical. The seed-91 report differed only in the order
+of two tied international scorers (each 4 goals, 2 assists in 6 apps); the
+season ledgers, awards and team records matched.
+
+Observed mean top-30 positions were GK 0, DEF 2.67, MID 15.67, FWD 11.67;
+mean largest-club representation in the top ten was 2.67. All 90 top-30 ballot entries
+reconciled to their printed factors with maximum error 0.000174 points, and 33
+Best XI rows were checked. No goalkeeper entered the top 30, so the keeper path
+remains unresolved. The one-year role mix is descriptive, not a positional quota
+or a substitute for the prior multi-season validation.
+
+Across six tracked elite profiles and the three seasons, league-only output
+pooled to 436 goals / 382.912 xG = 1.13864 goals/xG. That mean conceals two high
+tails: Messi was 1.26224 and Aditya 1.26231; the other four profiles ranged from
+0.98207 to 1.12333. Finishing is not accepted on the pooled mean alone. The five
+Big-Five league rates were within 5.99% of their saved 2025/26 FotMob targets
+(Premier League +1.18%, LaLiga +0.88%, Serie A +1.23%, Bundesliga +5.99%, Ligue 1
+-0.12%). This is a three-seed, single-start-year sample, not a multi-season
+league-calibration verdict. UCL rates ranged from 3.582 to 3.926 goals/match,
+above the saved 2025/26 reference of 3.466.
+
+Exact reports and metadata are retained under
+`%USERPROFILE%\Documents\fm-cli\validation\awards-v10-profile-20261130T154118Z`
+and `awards-v10-holdout-20261130T154118Z`. The three-seed report SHA-256 is
+`0B0C44C8FC7202EEC5D8E4F6761DA9AEE16C1EDBE795FEEE9355C2434E5AE8F6`; the
+repeat report SHA-256 is
+`639F1CB0C7E20BE7308314D6859BA4747453AEA7BFD89C7326E70BF6377C2C65`. Both
+used test binary SHA-256
+`2CCEE21FF9198936340E79FC97A3DBA7F9770D6E719E630F5C5B4F9C6018A279`. The
+compact audit is `data/audits/set-pieces-20261130-summary.json`, SHA-256
+`0195A826599A006053B08B72510D8025AAF022FD780B2538BC76194E0C447B18`.
+
+Reproduce with a fresh output directory; the script refuses to overwrite
+existing evidence:
+
+```powershell
+$env:CARGO_TARGET_DIR = "$env:LOCALAPPDATA\Temp\opencode\fm-cli-set-pieces"
+$env:CARGO_PROFILE_RELEASE_OPT_LEVEL = '2'
+$env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '16'
+$env:CARGO_PROFILE_RELEASE_LTO = 'false'
+cargo test --release --no-run
+$testBinary = (Get-ChildItem "$env:CARGO_TARGET_DIR\release\deps\fm-*.exe" |
+  Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
+& .\scripts\run-award-cohort.ps1 -TestBinary $testBinary `
+  -ArtifactDirectory "$env:USERPROFILE\Documents\fm-cli\validation\awards-v9-replay-$(Get-Date -Format yyyyMMddTHHmmss)" `
+  -SeedList '17,42,91' -Years 1
+```
+
+The v9 factors now have an initial seeded measurement, but they are not fully
+calibrated: only three single-start-year normal seasons were assessed, the
+overlapping repeat seeds are not a holdout, and no goalkeeper entered the
+shortlist. The domestic-treble factor did not activate; the three-front factor
+activated once in the retained top 30 (Bernardo Silva, seed 91, 9.04485 points
+after recorded participation and World Cup influence). One case is not enough
+to accept that scale. Do not describe v9 as a solved award balance.
 
 ## Research and scope (2026-11-28)
 

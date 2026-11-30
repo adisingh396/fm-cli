@@ -292,6 +292,12 @@ fn watch_match(db: &Database, rng: &mut Pcg64Mcg) {
                     assist
                 );
             }
+            EventKind::PenaltyMiss => println!(
+                "  {:>2}'  ⚽ PENALTY MISSED — {} ({})",
+                e.minute,
+                clip(&name_of(e.actor), 18),
+                clip(if e.side_a { &home.name } else { &away.name }, 14)
+            ),
             EventKind::Injury => {
                 let side = if e.side_a { &home.name } else { &away.name };
                 println!(

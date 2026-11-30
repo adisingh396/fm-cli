@@ -1,5 +1,103 @@
 # Shared simulation fixes and validation
 
+## Dead-ball taker and penalty-miss validation (2026-11-30)
+
+Penalty, direct-free-kick and corner takers now use stable attribute/role
+rankings among players still on the pitch, instead of random weighted draws.
+Penalties favor shooting and composure, with a modest forward/role preference;
+free kicks weigh shooting, passing and composure; corners weigh delivery and
+vision while preferring providers over removing a central finisher from the box.
+The ranking uses base attributes, not fatigue, so a designated taker does not
+change simply because the match clock advances. An injury or dismissal permits
+an eligible fallback. `Tactic.takers` remains a future customization surface;
+this change implements automatic assignment, not a manual set-piece editor.
+
+The existing 1% per-shot penalty opportunity probability and skill/keeper-based
+conversion calculation were preserved. Missed in-play kicks were already
+possible in the scoring roll but had no event record; they now produce a
+`penalty missed` event in the API, CLI match log and observer. A miss stays a
+shot with its penalty xG, does not increment the score, and does not generate a
+corner. On-target misses still count as keeper saves.
+
+The exact match-engine regression first failed before the fix at seed 26: a
+randomly selected player took a penalty despite the designated specialist being
+available. After the fix, 180 seeded matches validate active-taker assignment,
+900 additional seeded matches reconcile penalty attempts to scored/missed event
+records, and the full match-simulator set passes. UI coverage verifies that a
+miss is shown as an event rather than a goal.
+
+```powershell
+$env:CARGO_TARGET_DIR = "$env:LOCALAPPDATA\Temp\opencode\fm-cli-set-pieces"
+cargo test matchsim::tests:: -- --nocapture
+node --test scripts/test-live-refresh.cjs scripts/test-player-history.cjs `
+  scripts/test-calibration-ui.cjs scripts/test-editorial.cjs `
+  scripts/test-match-ui.cjs scripts/test-awards-ui.cjs `
+  scripts/test-player-status.cjs
+cargo test
+cargo fmt -- --check
+```
+
+Results: 43 matchsim tests passed (one ignored); **232 Rust tests passed, six
+ignored** overall; **101 Node tests passed**; formatting and `git diff --check`
+passed. A seeded complete-world smoke run used seed 17 for one season (2026),
+checked 9,839 matches and exported complete player/team records. Its 85 domestic
+leagues contained 2,041 penalty attempts in 9,006 league fixtures (0.227 per
+match); UCL, World Cup and other international scopes recorded 44, 22 and 114
+attempts respectively. That initial one-seed report was kept in a transient
+directory and was removed on restart; its values remain a smoke result, not a
+multi-seed rate claim. A durable replay now records three 2026 seasons (seeds
+17, 42, 91), each with 9,006 domestic-league fixtures: 6,037 penalties, 4,594
+goals and 1,443 misses in total (0.223 attempts per league match; 76.1%
+conversion). The repeat runs for seeds 42 and 91 are repeatability checks and
+overlap the main cohort, not additional independent seeds. The seed-91 export
+differs only in the ordering of two tied international scorers; complete match,
+award and team records match. UCL scoring was 3.582–3.926 goals/match in these
+three initial seasons versus the saved reference 3.466, so this short window is
+not accepted as UCL calibration.
+
+Reports and metadata are retained in
+`%USERPROFILE%\Documents\fm-cli\validation\awards-v10-profile-20261130T154118Z`
+and `awards-v10-holdout-20261130T154118Z`. The three-seed JSON SHA-256 is
+`0B0C44C8FC7202EEC5D8E4F6761DA9AEE16C1EDBE795FEEE9355C2434E5AE8F6`; repeat
+JSON SHA-256 is
+`639F1CB0C7E20BE7308314D6859BA4747453AEA7BFD89C7326E70BF6377C2C65`. Both use
+test binary SHA-256
+`2CCEE21FF9198936340E79FC97A3DBA7F9770D6E719E630F5C5B4F9C6018A279`. The
+compact measurement and v9 comparison is
+`data/audits/set-pieces-20261130-summary.json` (SHA-256
+`0195A826599A006053B08B72510D8025AAF022FD780B2538BC76194E0C447B18`).
+
+## In-place dashboard refresh (2026-11-30)
+
+After a simulation advance, the dashboard retains the current route and refreshes
+its live data without reloading the page. League, UCL and international views
+update their stable content containers; player refreshes patch the hero and
+statistic panels while preserving the history panel, its open state, filters,
+and scroll. The match centre selects the new live week, adding its option before
+selection so a week beyond the original page load cannot silently revert to
+“All weeks.” Failed or stale reads do not replace the last complete page with a
+loading or empty-world placeholder. `scripts/test-live-refresh.cjs` covers the
+new-week selector regression; player pager behavior remains covered by
+`scripts/test-player-history.cjs`.
+
+Browser verification on disposable preview seed `2026113003` advanced the
+player page from week 15 to 16: the live API and visible hero changed from 18
+apps / 22 goals to 19 / 24, while the same hero and history nodes remained,
+history stayed open on the League filter at scroll position 100, and no loading
+placeholder appeared. On the match centre, week 18 advanced to 19; the selector
+contained and selected week 19, the same results node updated, and the previous
+all-weeks result length (181,922 characters) was avoided. An international
+view also retained its mounted content container without a loading flash when
+that advance produced no new international fixtures. The disposable preview
+was separate from the user's saved worlds.
+
+Validation for this checkpoint: all 102 Node tests, 232 Rust tests (six
+ignored), 84 Python tests across ten runnable scripts, `cargo fmt -- --check`,
+and `git diff --check` passed. The network-dependent FotMob squad-build test
+was not included.
+
+## Current award/history checkpoint (2026-11-29)
+
 ## Current award/history checkpoint (2026-11-29)
 
 See `docs/award-balance-v5-validation.md` for the latest unique-action midfield

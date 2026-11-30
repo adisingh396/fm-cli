@@ -1158,6 +1158,11 @@ fn simulate_match(state: &mut GameState, fixture: &Fixture) {
                 if home_side { &home_name } else { &away_name },
                 name_of(e.actor)
             ),
+            matchsim::EventKind::PenaltyMiss => format!(
+                "Penalty missed — {} ({})",
+                name_of(e.actor),
+                if home_side { &home_name } else { &away_name }
+            ),
             matchsim::EventKind::Injury => format!(
                 "Injury — {} ({}) forced off",
                 name_of(e.actor),

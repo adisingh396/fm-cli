@@ -165,6 +165,9 @@ pub enum EventKind {
     SetPiece,
     Injury,
     Penalty,
+    /// A spot kick was taken and missed; unlike a penalty goal this does not
+    /// change the score or imply that the goalkeeper made a save.
+    PenaltyMiss,
     RedCard,
     YellowCard,
     /// A player going off; `assist` carries his replacement.
@@ -835,6 +838,71 @@ fn wpick(cands: &[(usize, f32)], rng: &mut impl Rng) -> Option<usize> {
         r -= w;
     }
     cands.last().map(|&(i, _)| i)
+}
+
+/// Designated dead-ball takers are selected from the players actually on the
+/// pitch. Attribute quality leads; position/role only breaks the common case
+/// where a forward and defender happen to have similar raw scores.
+fn penalty_taker(rt: &Rt) -> Option<usize> {
+    (0..rt.p.len())
+        .filter(|&i| !rt.out[i] && !rt.is_gk(i))
+        .max_by(|&i, &j| {
+            let skill = |k: usize| {
+                let p = &rt.p[k];
+                let role = match (p.pos, p.role) {
+                    (Position::FWD, Role::Poacher | Role::TargetMan | Role::FalseNine) => 15.0,
+                    (Position::FWD, _) => 12.0,
+                    (Position::MID, Role::AdvancedPlaymaker | Role::ShadowStriker) => 8.0,
+                    (Position::MID, _) => 4.0,
+                    _ => 0.0,
+                };
+                0.60 * p.attrs.shooting as f32 + 0.40 * p.attrs.composure as f32 + role
+            };
+            skill(i)
+                .total_cmp(&skill(j))
+                .then_with(|| rt.p[j].id.cmp(&rt.p[i].id))
+        })
+}
+
+fn free_kick_taker(rt: &Rt) -> Option<usize> {
+    (0..rt.p.len())
+        .filter(|&i| !rt.out[i] && !rt.is_gk(i))
+        .max_by(|&i, &j| {
+            let skill = |k: usize| {
+                let p = &rt.p[k];
+                0.45 * p.attrs.shooting as f32
+                    + 0.35 * p.attrs.passing as f32
+                    + 0.20 * p.attrs.composure as f32
+                    + if p.pos == Position::MID { 3.0 } else { 0.0 }
+            };
+            skill(i)
+                .total_cmp(&skill(j))
+                .then_with(|| rt.p[j].id.cmp(&rt.p[i].id))
+        })
+}
+
+fn corner_taker(rt: &Rt) -> Option<usize> {
+    (0..rt.p.len())
+        .filter(|&i| !rt.out[i] && !rt.is_gk(i))
+        .max_by(|&i, &j| {
+            let skill = |k: usize| {
+                let p = &rt.p[k];
+                // Prefer a provider over removing an equally capable central
+                // forward from the box, but never exclude a better winger.
+                let role = match p.role {
+                    Role::Winger | Role::AdvancedPlaymaker | Role::DeepLyingPlaymaker => 3.0,
+                    Role::Poacher | Role::TargetMan => -5.0,
+                    _ => 0.0,
+                };
+                0.65 * p.attrs.passing as f32
+                    + 0.25 * p.attrs.vision as f32
+                    + 0.10 * p.attrs.composure as f32
+                    + role
+            };
+            skill(i)
+                .total_cmp(&skill(j))
+                .then_with(|| rt.p[j].id.cmp(&rt.p[i].id))
+        })
 }
 
 /// Simulate one match. `agg` is the aggregate carried in from a previous leg
@@ -1918,7 +1986,7 @@ fn drive(
     // set pieces and distance — so one talisman takes ~22%, not ~60%, of his
     // side's shots. Conversion still rewards finishing, so the elite lead the
     // charts on merit, just never 70-goal merit.
-    let Some(sh) = wpick(
+    let Some(mut sh) = wpick(
         &atk.shoot_candidates(if def.marker.is_some() {
             atk.danger
         } else {
@@ -1928,6 +1996,13 @@ fn drive(
     ) else {
         return;
     };
+    // Winning the penalty and taking it are different jobs. Keep the same
+    // chance frequency, but assign the kick before crediting shots/xG/fatigue.
+    let chance_roll = rng.gen::<f32>();
+    let penalty = chance_roll < 0.01;
+    if penalty {
+        sh = penalty_taker(atk).unwrap_or(sh);
+    }
     atk.st[sh].shots += 1;
     *shots += 1;
     // A player who keeps shooting tires from the effort: the fatigue cost of
@@ -1972,8 +2047,6 @@ fn drive(
     // A creative mismatch improves open-play looks; it must not manufacture
     // penalties by shifting a uniform roll below the penalty threshold. The
     // old shifted/clamped roll made up to 16% of all shots penalty-sized.
-    let chance_roll = rng.gen::<f32>();
-    let penalty = chance_roll < 0.01;
     if penalty {
         atk.st[sh].penalties += 1;
     } else if ca != sh {
@@ -2093,6 +2166,15 @@ fn drive(
         // are still more likely to make the keeper work when they do not score.
         on_target = rng.gen::<f32>() < (0.20 + 0.20 * xg);
     }
+    if penalty && !scored {
+        events.push(Event {
+            minute,
+            side_a: atk_is_a,
+            kind: EventKind::PenaltyMiss,
+            actor: atk.st[sh].id,
+            assist: None,
+        });
+    }
     if on_target {
         atk.st[sh].shots_on_target += 1;
         record_keeper_exposure(def, scored, reference_p, scored_p, 0.20 + 0.20 * xg);
@@ -2102,11 +2184,11 @@ fn drive(
             if let Some(g) = def.gk_index() {
                 def.st[g].saves += 1;
             }
-            if rng.gen::<f32>() < 0.60 {
+            if !penalty && rng.gen::<f32>() < 0.60 {
                 take_corner(atk, def, minute, atk_is_a, shots, events, rng);
             }
         }
-    } else if !scored && rng.gen::<f32>() < 0.44 {
+    } else if !scored && !penalty && rng.gen::<f32>() < 0.44 {
         // Blocked behind — corner.
         let blocker = if Some(sh) == atk.danger {
             def.marker
@@ -2287,20 +2369,9 @@ fn take_corner(
     events: &mut Vec<Event>,
     rng: &mut impl Rng,
 ) {
-    let cands: Vec<(usize, f32)> = (0..atk.p.len())
-        .filter(|&i| !atk.out[i] && atk.p[i].pos == Position::MID)
-        .map(|i| (i, atk.eff(i, &atk.passing)))
-        .collect();
-    let taker = wpick(&cands, rng).or_else(|| {
-        wpick(
-            &(0..atk.p.len())
-                .filter(|&i| !atk.out[i] && !atk.is_gk(i))
-                .map(|i| (i, atk.eff(i, &atk.passing)))
-                .collect::<Vec<_>>(),
-            rng,
-        )
-    });
-    let Some(taker) = taker else { return };
+    let Some(taker) = corner_taker(atk) else {
+        return;
+    };
     atk.corners_won += 1;
     header_attempt(atk, def, taker, minute, atk_is_a, shots, events, rng);
 }
@@ -2318,17 +2389,7 @@ fn take_free_kick(
     events: &mut Vec<Event>,
     rng: &mut impl Rng,
 ) {
-    let cands: Vec<(usize, f32)> = (0..atk.p.len())
-        .filter(|&i| !atk.out[i] && !atk.is_gk(i))
-        .map(|i| {
-            let a = &atk.p[i].attrs;
-            (
-                i,
-                wv(a.shooting) * 0.5 + wv(a.passing) * 0.3 + wv(a.composure) * 0.2,
-            )
-        })
-        .collect();
-    let Some(taker) = wpick(&cands, rng) else {
+    let Some(taker) = free_kick_taker(atk) else {
         return;
     };
     if atk.p[taker].attrs.shooting >= 78 {
@@ -2646,6 +2707,119 @@ mod tests {
             bench: &[],
             crowd: 1.0,
         }
+    }
+
+    fn expected_penalty_taker(
+        players: &[MatchPlayer],
+        events_before: &[Event],
+        side_a: bool,
+    ) -> usize {
+        let mut rt = Rt::new(&side(players), side_a);
+        for event in events_before.iter().filter(|e| e.side_a == side_a) {
+            if matches!(event.kind, EventKind::RedCard | EventKind::Injury) {
+                if let Some(i) = rt.p.iter().position(|p| p.id == event.actor) {
+                    rt.out[i] = true;
+                }
+            }
+        }
+        rt.p[penalty_taker(&rt).expect("team has an eligible outfielder")].id
+    }
+
+    #[test]
+    fn penalties_belong_to_the_available_specialist_not_the_random_shooter() {
+        let mut a = team(0, 65);
+        a[8].attrs.shooting = 95;
+        a[8].attrs.composure = 95;
+        let b = team(20, 65);
+        let mut attempts = 0;
+        for seed in 0..180 {
+            let o = simulate(
+                &side(&a),
+                &side(&b),
+                Venue::Neutral,
+                (0, 0),
+                &mut Pcg64Mcg::new(seed),
+            );
+            for (event_index, event) in o.events.iter().enumerate().filter(|(_, e)| {
+                e.side_a && matches!(e.kind, EventKind::Penalty | EventKind::PenaltyMiss)
+            }) {
+                let taker = expected_penalty_taker(&a, &o.events[..event_index], true);
+                assert_eq!(
+                    event.actor, taker,
+                    "seed {seed}: wrong player took the penalty"
+                );
+                attempts += 1;
+            }
+        }
+        assert!(attempts > 10, "probe must exercise spot kicks");
+    }
+
+    #[test]
+    fn dead_ball_jobs_follow_skills_and_fallback_when_specialists_are_unavailable() {
+        let mut players = team(0, 65);
+        players[8].attrs.shooting = 95;
+        players[8].attrs.composure = 95;
+        players[7].attrs.passing = 96;
+        players[7].attrs.vision = 95;
+        players[6].attrs.shooting = 94;
+        players[6].attrs.passing = 93;
+        players[6].attrs.composure = 94;
+        let mut rt = Rt::new(&side(&players), true);
+        assert_eq!(penalty_taker(&rt), Some(8));
+        assert_eq!(corner_taker(&rt), Some(7));
+        assert_eq!(free_kick_taker(&rt), Some(6));
+        rt.out[8] = true;
+        assert_ne!(penalty_taker(&rt), Some(8));
+    }
+
+    #[test]
+    fn penalty_misses_name_the_correct_taker_and_reconcile_attempts() {
+        let mut a = team(0, 65);
+        a[8].attrs.shooting = 95;
+        a[8].attrs.composure = 95;
+        let b = team(20, 65);
+        let mut misses = 0;
+        for seed in 0..900 {
+            let o = simulate(
+                &side(&a),
+                &side(&b),
+                Venue::Neutral,
+                (0, 0),
+                &mut Pcg64Mcg::new(seed),
+            );
+            for side_a in [true, false] {
+                let attempts: u32 = o
+                    .stats
+                    .iter()
+                    .filter(|s| s.side_a == side_a)
+                    .map(|s| s.penalties as u32)
+                    .sum();
+                let goals = o
+                    .events
+                    .iter()
+                    .filter(|e| e.side_a == side_a && e.kind == EventKind::Penalty)
+                    .count() as u32;
+                let misses = o
+                    .events
+                    .iter()
+                    .filter(|e| e.side_a == side_a && e.kind == EventKind::PenaltyMiss)
+                    .count() as u32;
+                assert_eq!(attempts, goals + misses);
+            }
+            for (event_index, e) in o
+                .events
+                .iter()
+                .enumerate()
+                .filter(|(_, e)| e.kind == EventKind::PenaltyMiss)
+            {
+                misses += 1;
+                let players = if e.side_a { &a } else { &b };
+                let taker = expected_penalty_taker(players, &o.events[..event_index], e.side_a);
+                assert_eq!(e.actor, taker, "miss actor is not the active taker");
+                assert!(o.stats.iter().find(|s| s.id == e.actor).unwrap().penalties >= 1);
+            }
+        }
+        assert!(misses > 0, "seeded probe must exercise spot-kick misses");
     }
 
     #[test]

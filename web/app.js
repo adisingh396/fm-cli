@@ -19,6 +19,10 @@
     return location.origin && location.origin !== 'null' ? location.origin : DEFAULT_API;
   }
   let API = storedApi();
+  let refreshRequest = 0;
+  let playerRequest = 0;
+  const refreshPromises = new Map();
+  let homeRefreshRequest = 0;
   let state = {
     overview: null, leagues: [], fixtures: null, players: { players: [], total: 0 },
     page: 'home', mode: localStorage.getItem('fm-mode') || 'simulate',
@@ -30,7 +34,7 @@
     homeWeek: 0, homeMatches: [], homeFixtures: [],
     managerTeam: Number(localStorage.getItem('fm-manager-team') || 0), manager: null, managerClubs: [],
     clockDays: 0, lastNewsWeek: -1, news: [], newsIndex: 0,
-    transferLog: [], lastTransferHeadline: '',
+    transferLog: [], lastTransferHeadline: '', refreshPlayerHistory: null,
     auto: { running: false, inFlight: false, timer: null, speed: 'week', dayOffset: 0, token: 0 } 
   };
 
@@ -53,10 +57,22 @@
   }
   function toast(message, error = false) {
     const el = $('toast');
+    if (!el) return;
     el.textContent = message;
     el.className = error ? 'error show' : 'show';
     clearTimeout(el._timer);
     el._timer = setTimeout(() => el.className = '', 3400);
+  }
+  function beginAppLoad() {
+    const app = $('app');
+    if (!app) return;
+    app.classList?.add('is-loading');
+    // Keep the last complete page visible during a refresh. Only the first
+    // boot, when there is no useful content to preserve, gets a placeholder.
+    if (!app.innerHTML.trim()) app.innerHTML = SPINNER;
+  }
+  function finishAppLoad() {
+    $('app')?.classList?.remove('is-loading');
   }
   async function api(path, options = {}) {
     const timeoutSignal = AbortSignal.timeout(options.timeout || 180000);
@@ -69,7 +85,12 @@
     });
     const text = await res.text();
     let json;
-    try { json = JSON.parse(text); } catch { json = { raw: text }; }
+    try { json = JSON.parse(text); } catch {
+      throw new Error(`API returned a non-JSON response for ${path}`);
+    }
+    if (!json || typeof json !== 'object' || Array.isArray(json)) {
+      throw new Error(`API returned an invalid response for ${path}`);
+    }
     if (!res.ok || json.error) throw new Error(json.error || json.raw || `HTTP ${res.status}`);
     return json;
   }
@@ -177,30 +198,67 @@
   async function renderHome() {
     const w = state.overview?.world || {};
     const week = state.homeWeek || w.week || 0;
-    let html = `<div class="page-head">
-      <div><span class="pill">${week ? 'Latest results' : 'Upcoming fixtures'}</span><h1 style="margin:10px 0 4px">${esc(fmtDate(week * 7))}</h1><p class="small" style="margin:0">${week ? `Round ${week} across all leagues.` : 'Round 1 is scheduled. Press Play or Step week.'}</p></div>
-      <div class="date-nav"><button id="date-prev" aria-label="Previous week">‹</button><strong>${esc(fmtDate(week * 7))}</strong><button id="date-next" aria-label="Next week">›</button></div>
-    </div>`;
+    let results = '';
     if (week === 0) {
       const fixtures = state.fixtures?.fixtures || [];
       const groups = groupedMatches(fixtures.map((f, i) => ({ ...f, id: `f${i}`, home_goals: null, away_goals: null })));
       for (const [, g] of groups.slice(0, 12)) {
-        html += `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(fixtureRow).join('')}</div>`;
+        results += `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(fixtureRow).join('')}</div>`;
       }
-      if (!fixtures.length) html += `<div class="empty">No fixtures left this season.</div>`;
+      if (!fixtures.length) results += `<div class="empty">No fixtures left this season.</div>`;
     } else {
       if (!state.homeMatches.length || state.homeMatchesWeek !== week) {
         try { const data = await api(`/api/matches?week=${week}`); state.homeMatches = data.matches || []; state.homeMatchesWeek = week; } catch { state.homeMatches = state.overview?.recent_matches || []; }
       }
       const groups = groupedMatches(state.homeMatches);
       for (const [, g] of groups) {
-        html += `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(matchRow).join('')}</div>`;
+        results += `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(matchRow).join('')}</div>`;
       }
-      if (!state.homeMatches.length) html += `<div class="empty">No matches recorded for this week yet.</div>`;
+      if (!state.homeMatches.length) results += `<div class="empty">No matches recorded for this week yet.</div>`;
     }
-    $('app').innerHTML = html;
+    $('app').innerHTML = `<div class="page-head">
+      <div><span id="home-results-label" class="pill">${week ? 'Latest results' : 'Upcoming fixtures'}</span><h1 id="home-results-date" style="margin:10px 0 4px">${esc(fmtDate(week * 7))}</h1><p id="home-results-round" class="small" style="margin:0">${week ? `Round ${week} across all leagues.` : 'Round 1 is scheduled. Press Play or Step week.'}</p></div>
+      <div class="date-nav"><button id="date-prev" aria-label="Previous week">‹</button><strong id="home-results-date-nav">${esc(fmtDate(week * 7))}</strong><button id="date-next" aria-label="Next week">›</button></div>
+    </div><div id="home-results">${results}</div>`;
     $('date-prev')?.addEventListener('click', () => { state.homeWeek = Math.max(0, (state.homeWeek || w.week || 0) - 1); renderHome(); });
     $('date-next')?.addEventListener('click', () => { state.homeWeek = Math.min(w.total_rounds ?? 38, (state.homeWeek || w.week || 0) + 1); renderHome(); });
+  }
+
+  async function refreshHomeResults() {
+    const w = state.overview?.world || {};
+    const week = w.week || 0;
+    const request = ++homeRefreshRequest;
+    let matches = [];
+    try {
+      if (week) {
+        const data = await api(`/api/matches?week=${week}`);
+        if (!Array.isArray(data.matches)) throw new Error('API returned no match list for this week');
+        matches = data.matches;
+      }
+      if (request !== homeRefreshRequest || state.page !== 'home'
+          || Number(state.overview?.world?.week || 0) !== week) return;
+      const target = $('home-results');
+      if (!target) return;
+      state.homeWeek = week;
+      state.homeMatches = matches;
+      state.homeMatchesWeek = week;
+      const dates = [$('home-results-date'), $('home-results-date-nav')];
+      for (const date of dates) if (date) date.textContent = fmtDate(week * 7);
+      const label = $('home-results-label');
+      if (label) label.textContent = week ? 'Latest results' : 'Upcoming fixtures';
+      const round = $('home-results-round');
+      if (round) round.textContent = week ? `Round ${week} across all leagues.` : 'Round 1 is scheduled. Press Play or Step week.';
+      if (!week) {
+        const fixtures = state.fixtures?.fixtures || [];
+        const groups = groupedMatches(fixtures.map((f, i) => ({ ...f, id: `f${i}`, home_goals: null, away_goals: null })));
+        target.innerHTML = groups.slice(0, 12).map(([, g]) => `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(fixtureRow).join('')}</div>`).join('') || '<div class="empty">No fixtures left this season.</div>';
+      } else {
+        const groups = groupedMatches(state.homeMatches);
+        target.innerHTML = groups.map(([, g]) => `<div class="league-group"><button class="league-group-head" data-league="${g.items[0].league_idx}"><span class="league-dot" style="background:hsl(${hue(g.name)} 55% 68%)">${esc(initials(g.name))}</span><strong>${esc(g.name)}</strong><span class="chev">›</span></button>${g.items.map(matchRow).join('')}</div>`).join('') || '<div class="empty">No matches recorded for this week yet.</div>';
+      }
+    } catch (error) {
+      toast(`Results could not be refreshed: ${error.message}`, true);
+    }
   }
 
   function renderLeagues() {
@@ -232,10 +290,10 @@
     return `<div class="row" style="flex-wrap:wrap;justify-content:space-between">${detail ? `<div class="small" style="flex-basis:100%;text-align:center">${detail}</div>` : ''}<span><button class="linklike" data-team="${t.home_id}">${esc(t.home)}</button></span><strong class="numeric" style="font-size:18px">${big}</strong><span style="text-align:right"><button class="linklike" data-team="${t.away_id}">${esc(t.away)}</button></span></div>`;
   }
 
-  async function renderCupDetail(season) {
+  async function renderCupDetail(season, targeted = false) {
     state.page = 'cup';
     state.uclYear = season || state.uclYear || state.overview?.world?.year;
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const seasons = await api('/api/seasons').catch(() => ({ seasons: [] }));
     const year = state.uclYear;
     const data = await api(`/api/league/${UCL_ID}${year ? `?season=${year}` : ''}`);
@@ -255,10 +313,17 @@
     }
     const opts = (seasons.seasons || []).slice().reverse().map((s) => `<option value="${s.year}" ${Number(s.year) === Number(year) ? 'selected' : ''}>${esc(s.season)}${s.current ? ' (live)' : ''}${s.ucl_winner ? ` · ${esc(s.ucl_winner)}` : ''}</option>`).join('');
     const wlabel = data.week ? `${data.week} weeks played` : 'season archive';
-    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">UEFA · Europe</div><h1 style="margin:8px 0 4px">UEFA Champions League</h1><p class="small" style="margin:0">${wlabel} · season ${year}</p></div><select id="ucl-season">${opts}</select></div>
+    const content = `<div class="tabs">${tabs.map(([id, label]) => `<button data-cup-tab="${id}" class="${state.cupTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
+    if (targeted && $('ucl-live-content')) {
+      $('ucl-live-content').innerHTML = content;
+      const meta = $('ucl-live-meta');
+      if (meta) meta.textContent = `${wlabel} · season ${year}`;
+      return;
+    }
+    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">UEFA · Europe</div><h1 style="margin:8px 0 4px">UEFA Champions League</h1><p id="ucl-live-meta" class="small" style="margin:0">${wlabel} · season ${year}</p></div><select id="ucl-season">${opts}</select></div>
     ${data.missing_rated_squads?.length ? `<div class="card"><strong>Provisional field: missing rated squads</strong><p>${esc(data.missing_rated_squads.join(', '))} lack rated source squads. The entry audit below identifies every provisional substitute. This is not the exact 36-club reference field.</p></div>` : ''}
     ${estimatedSquads.length ? `<section class="card"><strong>Real identities · estimated engine attributes</strong><p>${estimatedSquads.map(e => `${esc(e.name)} (${e.estimated_attribute_players} players)`).join(', ')}. FotMob supplies identities and observations, not the full engine attribute set. Estimates are labelled on the player cards; these are not substitute clubs.</p></section>` : ''}
-    <details class="card"><summary>Simulation rules and entry audit</summary>${['qualification', 'draw_rules', 'tiebreak_rules'].filter(k => data[k]).map(k => `<p class="small">${esc(data[k])}</p>`).join('') || '<p class="small">This older archive did not record the draw or tiebreak rules. A level score alone does not prove a penalty shootout.</p>'}${data.field_entries?.length ? `<div class="table-wrap"><table><thead><tr><th>Club</th><th>Pot</th><th>Entry route</th><th>Seeding evidence</th></tr></thead><tbody>${data.field_entries.map(e => `<tr><td>${esc(e.name)}<div class="small">${esc(e.association)}</div></td><td>${esc(e.pot)}</td><td>${esc(e.qualification_route)}</td><td>${esc(e.seed_basis)}</td></tr>`).join('')}</tbody></table></div>` : ''}</details><div class="tabs">${tabs.map(([id, label]) => `<button data-cup-tab="${id}" class="${state.cupTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
+    <details class="card"><summary>Simulation rules and entry audit</summary>${['qualification', 'draw_rules', 'tiebreak_rules'].filter(k => data[k]).map(k => `<p class="small">${esc(data[k])}</p>`).join('') || '<p class="small">This older archive did not record the draw or tiebreak rules. A level score alone does not prove a penalty shootout.</p>'}${data.field_entries?.length ? `<div class="table-wrap"><table><thead><tr><th>Club</th><th>Pot</th><th>Entry route</th><th>Seeding evidence</th></tr></thead><tbody>${data.field_entries.map(e => `<tr><td>${esc(e.name)}<div class="small">${esc(e.association)}</div></td><td>${esc(e.pot)}</td><td>${esc(e.qualification_route)}</td><td>${esc(e.seed_basis)}</td></tr>`).join('')}</tbody></table></div>` : ''}</details><div id="ucl-live-content">${content}</div>`;
     $('ucl-season')?.addEventListener('change', (e) => navigate(`/ucl/${Number(e.target.value)}`));
   }
 
@@ -271,10 +336,10 @@
 
   // International football: the current or selected season's tournament and
   // friendly windows, with the history of past tournaments.
-  async function renderInternationals(season) {
+  async function renderInternationals(season, targeted = false) {
     state.page = 'internationals';
     state.intlSeason = season ?? state.intlSeason;
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const year = state.intlSeason ?? state.overview?.world?.year;
     const data = await api(`/api/league/${INTL_ID}${year ? `?season=${year}` : ''}`);
     state.intlData = data;
@@ -284,13 +349,20 @@
     const groups = (data.groups || []).map((g) => `<div class="card cup-group-card"><h4 style="margin:0 0 8px">${esc(g.name)}</h4><div class="table-wrap cup-group-table"><table><thead><tr><th>#</th><th>Nation</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${(g.teams || []).map((r, i) => `<tr class="${i < 2 ? 'advancing' : (i === 2 ? 'playoff' : '')}"><td class="numeric">${i + 1}</td><td><strong>${esc(r.name)}</strong></td><td class="numeric">${r.played}</td><td class="numeric">${r.won}</td><td class="numeric">${r.drawn}</td><td class="numeric">${r.lost}</td><td class="numeric">${r.gd > 0 ? '+' : ''}${r.gd}</td><td class="numeric"><strong>${r.pts}</strong></td></tr>`).join('')}</tbody></table></div></div>`).join('');
     const stages = (data.stages || []).filter((st) => !st.name.endsWith('Group Stage')).map((st) => `<div class="card"><h3>${esc(st.name)}</h3><div class="row-list">${(st.matches || []).map(matchRow).join('') || '<div class="empty">Nothing played yet.</div>'}</div></div>`).join('');
     const scorers = (data.top_scorers || []).map((p) => `<div class="row"><span><button class="linklike" data-player="wp:${p.id}">${esc(p.name)}</button><div class="small">${esc(p.nation)} · ${esc(p.club)}</div></span><span class="badge">${p.apps} apps · ${p.goals} G · ${p.assists} A</span></div>`).join('');
-    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">International football</div><h1 style="margin:8px 0 4px">${esc(data.kind || 'Internationals')} ${data.year}</h1><p class="small" style="margin:0">${data.winner ? `Champions: <strong>${esc(data.winner)}</strong>` : data.archived ? 'Tournament outcome unrecorded' : 'Tournament played after the club season ends'}</p></div><div class="toolbar"><select id="intl-season">${opts}</select></div></div>
-    <div class="grid cols-2">
+    const winnerText = data.winner ? `Champions: ${data.winner}` : data.archived ? 'Tournament outcome unrecorded' : 'Tournament played after the club season ends';
+    const content = `<div class="grid cols-2">
       <div class="card"><h3>Leading scorers · tournament only</h3><div class="row-list">${scorers || '<div class="empty">No internationals played yet.</div>'}</div></div>
       <div class="card"><h3>Past tournaments</h3><div class="row-list">${(data.history || []).slice().reverse().map((h) => `<button class="row" style="width:100%;text-align:left" data-intl-year="${h.year}"><span><strong>${esc(h.kind || '')} ${h.year}</strong><span class="small">Open full field, knockout and statistics</span></span><span class="badge">${esc(h.winner || '—')}</span></button>`).join('') || '<div class="empty">No completed tournaments yet.</div>'}</div></div>
     </div>
     ${groups ? `<div class="card" style="margin-bottom:14px"><h3>Tournament field — group stage</h3><div class="grid cols-3" style="gap:10px">${groups}</div></div>` : ''}
     ${stages || '<div class="empty">No international fixtures recorded for this season yet.</div>'}`;
+    if (targeted && $('intl-live-content')) {
+      $('intl-live-content').innerHTML = content;
+      const title = $('intl-live-title'); if (title) title.textContent = `${data.kind || 'Internationals'} ${data.year}`;
+      const winner = $('intl-live-winner'); if (winner) winner.textContent = winnerText;
+      return;
+    }
+    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">International football</div><h1 id="intl-live-title" style="margin:8px 0 4px">${esc(data.kind || 'Internationals')} ${data.year}</h1><p id="intl-live-winner" class="small" style="margin:0">${esc(winnerText)}</p></div><div class="toolbar"><select id="intl-season">${opts}</select></div></div><div id="intl-live-content">${content}</div>`;
     $('intl-season')?.addEventListener('change', (e) => navigate(`/internationals/${Number(e.target.value)}`));
     document.querySelectorAll('[data-intl-year]').forEach((b) => b.addEventListener('click', () => navigate(`/internationals/${Number(b.dataset.intlYear)}`)));
   }
@@ -300,7 +372,7 @@
   async function renderSeasonReview(year) {
     state.page = 'season';
     state.seasonReview = year;
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const data = await api(`/api/seasons/${year}`);
     if (data.error) { $('app').innerHTML = `<div class="empty">No archive for ${esc(String(year))}.</div>`; return; }
     const champions = (data.leagues || []).map((l) => `<div class="card"><h3>${esc(l.name)}</h3><div class="row-list">
@@ -326,11 +398,11 @@
     <div class="grid cols-3">${champions}</div>`;
   }
 
-  async function renderLeagueDetail(index = state.leagueIndex) {    if (index === UCL_ID) return renderCupDetail();
-    if (index === INTL_ID) return renderInternationals();
+  async function renderLeagueDetail(index = state.leagueIndex, targeted = false) {    if (index === UCL_ID) return renderCupDetail(undefined, targeted);
+    if (index === INTL_ID) return renderInternationals(undefined, targeted);
     state.leagueIndex = index;
     state.page = 'league';
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const data = await api(`/api/league/${index}`);
     state.leagueData = data;
     const fixtures = (state.fixtures?.fixtures || []).filter((f) => f.league_idx === index);
@@ -376,8 +448,14 @@
       const scoring = FMEditorial.leagueScoringSummary(data), ref = scoring.reference;
       body = `<section class="card scoring-reference"><h3>League scoring · simulation and reference</h3><div class="grid cols-3"><div><span class="small">Current domestic league</span><h2>${scoring.observed == null ? 'Not played yet' : number(scoring.observed, 2)}</h2><p class="small">${scoring.matches} matches · goals per match · cups excluded</p></div><div><span class="small">Saved FotMob ${esc(ref?.reference_season || '')}</span><h2>${ref ? number(ref.reference_goals_per_match, 2) : 'No measured reference'}</h2><p class="small">${ref ? `${ref.reference_matches} final-table matches · goals per match` : 'Neutral opportunity rate; no reference invented.'}</p></div><div><span class="small">Difference from reference</span><h2>${scoring.difference == null ? '—' : `${scoring.difference >= 0 ? '+' : ''}${number(scoring.difference * 100, 1)}%`}</h2><p class="small">A partial season is not a completed-season calibration verdict.</p></div></div>${ref ? `<details><summary>How this reference is used</summary><p>Possession opportunities run at ${number(ref.possession_rate, 3)}× the neutral rate, derived offline from twelve seasons across six seeds. Player attributes, tactics, shots and finishing still decide results; no match or season score is forced.</p><p class="small">Reference file: ${esc(ref.source_file)} · frozen baseline ${number(ref.baseline_goals_per_match, 3)} goals/match from ${ref.baseline_matches} matches.</p></details>` : ''}</section>${body}`;
     }
-    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(data.confederation || '')} · ${esc(data.league || '')}</div><h1 style="margin:8px 0 4px">${esc(data.league || 'League')}</h1><p class="small" style="margin:0">${data.week || 0} weeks played · ${esc(fmtDate((data.week || 0) * 7))}</p></div><div style="display:flex;gap:8px"><button id="follow-league">Follow</button><button id="sync-calendar" class="secondary">Sync to calendar</button></div></div>
-    <div class="tabs">${tabs.map(([id, label]) => `<button data-league-tab="${id}" class="${state.leagueTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>${body}`;
+    if (targeted && $('league-live-content')) {
+      $('league-live-content').innerHTML = body;
+      const meta = $('league-live-meta');
+      if (meta) meta.textContent = `${data.week || 0} weeks played · ${fmtDate((data.week || 0) * 7)}`;
+      return;
+    }
+    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(data.confederation || '')} · ${esc(data.league || '')}</div><h1 style="margin:8px 0 4px">${esc(data.league || 'League')}</h1><p id="league-live-meta" class="small" style="margin:0">${data.week || 0} weeks played · ${esc(fmtDate((data.week || 0) * 7))}</p></div><div style="display:flex;gap:8px"><button id="follow-league">Follow</button><button id="sync-calendar" class="secondary">Sync to calendar</button></div></div>
+    <div class="tabs">${tabs.map(([id, label]) => `<button data-league-tab="${id}" class="${state.leagueTab === id ? 'active' : ''}">${label}</button>`).join('')}</div><div id="league-live-content">${body}</div>`;
     $('follow-league')?.addEventListener('click', () => toast('League added to your followed list.'));
     $('sync-calendar')?.addEventListener('click', () => toast('Calendar sync prepared for this league.'));
   }
@@ -436,6 +514,7 @@
       let icon = '';
       let detail = `${esc(e.type)} · ${e.side === 'home' ? esc(m.match.home) : esc(m.match.away)}`;
       if (e.type === 'goal' || e.type === 'set piece' || e.type === 'penalty') icon = '⚽';
+      else if (e.type === 'penalty missed') icon = '❌';
       else if (e.type === 'yellow card') icon = '🟨';
       else if (e.type === 'red card') icon = '🟥';
       else if (e.type === 'injury') icon = '🚑';
@@ -491,12 +570,16 @@
   async function renderMatch(id = state.matchId) {
     state.matchId = id;
     state.page = 'match';
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     let m;
     try {
       m = await api(`/api/match/${id}`);
     } catch (error) {
-      $('app').innerHTML = `<div class="card"><h2>Match unavailable</h2><p>${esc(error.message)}</p><p class="small">This result may belong to a previous world. Open Matches to choose a current result.</p><button data-page="matches">Open matches</button></div>`;
+      const app = $('app');
+      const hasCurrentMatch = Number(state.matchData?.match?.id) === Number(id);
+      if (app && (!hasCurrentMatch || !app.innerHTML.trim() || app.innerHTML.includes(SPINNER))) {
+        app.innerHTML = `<div class="card"><h2>Match unavailable</h2><p>${esc(error.message)}</p><p class="small">This result may belong to a previous world. Open Matches to choose a current result.</p><button data-page="matches">Open matches</button></div>`;
+      } else toast(`Match view kept; refresh failed: ${error.message}`, true);
       return;
     }
     state.matchData = m;
@@ -567,7 +650,7 @@
   async function renderTeam(idx = state.teamIndex) {
     state.teamIndex = idx;
     state.page = 'team';
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const [recentData, managerData] = await Promise.all([
       api(`/api/team/${idx}/recent`),
       api(`/api/manager/team?team=${idx}`).catch(() => null),
@@ -687,7 +770,7 @@
   async function renderBallon(year) {
     const request = ++editorialRequest;
     state.page = 'ballon';
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const seasons = await api('/api/seasons');
     const completed = (seasons.seasons || []).filter((s) => !s.current).map((s) => Number(s.year)).sort((a, b) => b - a);
     const y = year || completed[0];
@@ -820,9 +903,11 @@
       $('player-history-refresh').disabled = loading || reset;
     };
     const load = async (mode = 'more') => {
-      if (!details.open || reset || (loading && mode === 'more')) return;
+      if ((!details.open && mode !== 'latest') || reset || (loading && mode === 'more')) return;
+      const previousScroll = mode === 'latest' ? [snapshot.scrollTop, snapshot.scrollLeft] : null;
       loading = true; error = ''; const token = ++generation;
-      const active = () => token === generation && details.open && details.isConnected && state.page === 'player' && state.playerHandle === handle;
+      const active = () => token === generation && (details.open || mode === 'latest')
+        && details.isConnected && state.page === 'player' && state.playerHandle === handle;
       draw();
       try {
         if (mode === 'latest') {
@@ -841,7 +926,13 @@
             throw new Error('The live world changed. Reload this player profile before reading its matches.');
           }
         }
-        if (active()) snapshot = result;
+        if (active()) {
+          snapshot = result;
+          if (previousScroll) {
+            [snapshot.scrollTop, snapshot.scrollLeft] = previousScroll;
+            pager.rememberScroll(...previousScroll);
+          }
+        }
       } catch (e) { if (active()) {
         error = e.message;
         if (/live world changed/.test(error)) { reset = true; snapshot.matches = []; snapshot.loaded = false; }
@@ -852,6 +943,10 @@
       if (details.open) return load('latest');
       else { generation++; loading = false; }
     });
+    state.refreshPlayerHistory = async () => {
+      await load('latest');
+      return pager.snapshot();
+    };
     $('player-history-retry').addEventListener('click', () => load('more'));
     $('player-history-refresh').addEventListener('click', () => load('latest'));
     for (const key of ['season', 'competition']) $(`player-history-${key}`).addEventListener('change', () => {
@@ -865,13 +960,17 @@
     });
   }
 
-  async function renderPlayer(handle = state.playerHandle) {
-    state.playerHandle = handle;
-    state.page = 'player';
-    $('app').innerHTML = SPINNER;
+  async function renderPlayer(handle = state.playerHandle, options = {}) {
+    const request = ++playerRequest;
+    if (!options.target) {
+      state.playerHandle = handle;
+      state.page = 'player';
+      beginAppLoad();
+    }
     const [p, profileRuntime] = await Promise.all([api(`/api/player/${encodeURIComponent(handle)}`), api('/api/status')]);
-    state.playerData = p;
+    if (request !== playerRequest || state.page !== 'player' || state.playerHandle !== handle) return;
     const live = p.live || p;
+    if (typeof live.name !== 'string') throw new Error('API returned an incomplete player profile');
     const profile = p.profile || {};
     const attributeProvenance = live.attribute_provenance || profile.attribute_provenance;
     const career = live.career || {};
@@ -929,11 +1028,15 @@
       : '<div class="card"><h3>Career</h3><p class="small">Career totals are unavailable from this server version. Current-season simulated stats remain available above.</p></div>';
     let playerMatches = [], historyPager;
     if (p.world_id != null) {
-      historyPager = makePlayerHistoryPager(p, profileRuntime);
-      try {
-        const cached = historyPager.snapshot();
-        playerMatches = (cached.loaded ? cached : await historyPager.loadMore()).matches;
-      } catch {}
+      if (options.historySnapshot) {
+        playerMatches = options.historySnapshot.matches || [];
+      } else if (!options.skipHistory) {
+        historyPager = makePlayerHistoryPager(p, profileRuntime);
+        try {
+          const cached = historyPager.snapshot();
+          playerMatches = (cached.loaded ? cached : await historyPager.loadMore()).matches;
+        } catch {}
+      }
     }
     // The API retains the full career ledger. A retired player can therefore
     // still have recent-looking matches from his final season; those must not
@@ -970,7 +1073,9 @@
     const listedPosition = profile.listed_position || live.listed_position || live.position;
     const formLevel = live.current_ovr != null && Number(live.current_ovr) !== Number(attributeOverall)
       ? ` <span class="badge" title="Temporary level including sustained form and morale; does not rewrite attributes">Form level ${live.current_ovr}</span>` : '';
-    $('app').innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(live.nation)} · ${esc(live.club)} · ${p.in_active_world === false ? 'Source-only' : 'Live world'}</div></div><button id="follow-player" class="secondary">Follow</button></div>
+    if (request !== playerRequest || state.page !== 'player' || state.playerHandle !== handle) return;
+    const appTarget = options.target || $('app');
+    appTarget.innerHTML = `<div class="page-head"><div><button class="back-btn" data-history-back>‹ Back</button><div class="pill" style="margin-top:10px">${esc(live.nation)} · ${esc(live.club)} · ${p.in_active_world === false ? 'Source-only' : 'Live world'}</div></div><button id="follow-player" class="secondary">Follow</button></div>
       <div class="card player-hero"><div class="player-head"><div class="avatar">${esc(initials(live.name))}</div><div><h2>${esc(live.name)}</h2><div class="small">${esc(live.club)} · ${esc(live.league || '')}</div><div style="margin-top:8px"><span class="badge green" title="Overall calculated from position-weighted attributes">OVR ${attributeOverall}</span>${formLevel} <span class="badge">POT ${live.pot}</span> <span class="badge" title="Listed position from the player database; the simulation groups wide attackers in the forward line">${esc(listedPosition)}</span>${live.on_loan ? ` <span class="badge" style="background:var(--red);color:#fff">ON LOAN${live.loaned_to ? ` · ${esc(live.loaned_to)}` : ''}</span>` : ''}</div></div></div>
       <div class="hero-stats">
          <div class="stat"><span class="kpi-label">Age</span><strong>${live.age}</strong><span class="small">${esc(listedPosition)} · ${esc(live.nation)}</span></div>
@@ -1005,13 +1110,18 @@
        ${careerCard}
       ${source}
     </div>`;
-    $('follow-player')?.addEventListener('click', () => toast('Player added to your followed list.'));
-    bindPlayerMatchHistory(p, playerMatches, profileRuntime, handle, historyPager);
+    if (!options.target) {
+      state.playerData = p;
+      $('follow-player')?.addEventListener('click', () => toast('Player added to your followed list.'));
+      state.refreshPlayerHistory = null;
+      bindPlayerMatchHistory(p, playerMatches, profileRuntime, handle, historyPager);
+    }
+    return p;
   }
 
   async function renderTransfers() {
     state.page = 'transfers';
-    $('app').innerHTML = SPINNER;
+    beginAppLoad();
     const data = await api('/api/transfers/log');
     if (Array.isArray(data.events)) {
       const insightData = await api('/api/transfers/insights').catch(() => ({ signals: [] }));
@@ -1359,34 +1469,139 @@
     if (r.page === 'player') state.playerHandle = r.handle;
     if (r.page === 'season') state.seasonReview = r.year;
     document.querySelectorAll('[data-page]').forEach((btn) => btn.classList.toggle('active', btn.dataset.page === r.page));
+    let pending;
     switch (r.page) {
-      case 'home': renderHome(); break;
-      case 'leagues': renderLeagues(); break;
-      case 'league': renderLeagueDetail(r.id); break;
-      case 'cup': renderCupDetail(r.year); break;
-      case 'internationals': renderInternationals(r.year); break;
-      case 'season': renderSeasonReview(r.year); break;
-      case 'fixtures': renderFixtures(); break;
-      case 'matches': renderMatches(); break;
-      case 'match': renderMatch(r.id); break;
-      case 'team': renderTeam(r.id); break;
-      case 'search': renderSearchResults(); break;
-      case 'players': renderPlayers(); break;
-      case 'transfers': renderTransfers(); break;
-      case 'newspaper': renderNewspaper(); break;
-      case 'player': renderPlayer(r.handle); break;
-      case 'ballon': renderBallon(r.year); break;
-      case 'calendar': renderCalendar(); break;
-      case 'manager': renderManager(); break;
-      default: renderHome();
+      case 'home': pending = renderHome(); break;
+      case 'leagues': pending = renderLeagues(); break;
+      case 'league': pending = renderLeagueDetail(r.id); break;
+      case 'cup': pending = renderCupDetail(r.year); break;
+      case 'internationals': pending = renderInternationals(r.year); break;
+      case 'season': pending = renderSeasonReview(r.year); break;
+      case 'fixtures': pending = renderFixtures(); break;
+      case 'matches': pending = renderMatches(); break;
+      case 'match': pending = renderMatch(r.id); break;
+      case 'team': pending = renderTeam(r.id); break;
+      case 'search': pending = renderSearchResults(); break;
+      case 'players': pending = renderPlayers(); break;
+      case 'transfers': pending = renderTransfers(); break;
+      case 'newspaper': pending = renderNewspaper(); break;
+      case 'player': pending = renderPlayer(r.handle); break;
+      case 'ballon': pending = renderBallon(r.year); break;
+      case 'calendar': pending = renderCalendar(); break;
+      case 'manager': pending = renderManager(); break;
+      default: pending = renderHome();
+    }
+    Promise.resolve(pending).catch((error) => toast(error.message || 'Page update failed', true)).finally(finishAppLoad);
+  }
+
+  async function refreshPlayerPage() {
+    const handle = state.playerHandle;
+    const refreshHistory = state.refreshPlayerHistory;
+    // Reuse the renderer off-screen, but patch only changed data panels. The
+    // history panel and follow/back controls must retain their DOM and bindings.
+    const target = document.createElement('div');
+    const historySnapshot = refreshHistory ? await refreshHistory() : undefined;
+    if (state.page !== 'player' || state.playerHandle !== handle) return;
+    const p = await renderPlayer(handle, { target, skipHistory: true, historySnapshot });
+    if (!p || state.page !== 'player' || state.playerHandle !== handle) return;
+    const app = $('app');
+    const patch = (current, updated) => {
+      if (!current || !updated || current.innerHTML === updated.innerHTML) return;
+      const scroll = [...current.querySelectorAll('.table-wrap')].map(el => [el.scrollTop, el.scrollLeft]);
+      current.innerHTML = updated.innerHTML;
+      current.querySelectorAll('.table-wrap').forEach((el, i) => {
+        if (scroll[i]) [el.scrollTop, el.scrollLeft] = scroll[i];
+      });
+    };
+    const panels = root => new Map([...root.querySelectorAll('.card')]
+      .map(card => [card.querySelector(':scope > h3')?.textContent, card])
+      .filter(([heading]) => heading));
+    const currentPanels = panels(app);
+    for (const [heading, updated] of panels(target)) {
+      patch(currentPanels.get(heading), updated);
+    }
+    patch(app.querySelector('.player-hero'), target.querySelector('.player-hero'));
+    patch(app.querySelector('.page-head .pill'), target.querySelector('.page-head .pill'));
+    state.playerData = p;
+  }
+
+  async function refreshVisiblePage() {
+    try {
+      switch (state.page) {
+        case 'home':
+          await refreshHomeResults();
+          break;
+        case 'league':
+          await renderLeagueDetail(state.leagueIndex, true);
+          break;
+        case 'cup':
+          await renderCupDetail(state.uclYear, true);
+          break;
+        case 'internationals':
+          await renderInternationals(state.intlSeason, true);
+          break;
+        case 'player':
+          await refreshPlayerPage();
+          break;
+        case 'match':
+          // A match report is an immutable historical record. Advancing the
+          // world must not replace the selected match with a different one.
+          break;
+        case 'matches': {
+          const week = $('match-week');
+          // The match page's default blank value means “all weeks.” After an
+          // advance, move it to the new live week rather than refetching and
+          // rebuilding the entire season's match ledger on every tick.
+          if (week) {
+            const currentWeek = Number(state.overview?.world?.week || 0);
+            const lastOption = Math.max(0, ...Array.from(week.options, option => Number(option.value) || 0));
+            for (let value = lastOption + 1; value <= currentWeek; value++) {
+              const option = document.createElement('option');
+              option.value = String(value);
+              option.textContent = `Week ${value}`;
+              week.appendChild(option);
+            }
+            week.value = currentWeek ? String(currentWeek) : '';
+          }
+          await loadMatches();
+          break;
+        }
+        default:
+          // Pages without a focused live updater are reloaded only after the
+          // new snapshot has arrived; beginAppLoad preserves their current DOM
+          // while their API reads are pending.
+          renderRoute();
+          break;
+      }
+    } catch (error) {
+      toast(`Live view update failed: ${error.message}`, true);
+    } finally {
+      finishAppLoad();
     }
   }
   window.addEventListener('popstate', renderRoute);
 
-  async function refreshAll() {
+  function refreshAll(options = {}) {
+    const key = options.renderPage === false ? 'quiet' : 'render';
+    if (refreshPromises.has(key)) return refreshPromises.get(key);
+    const pending = refreshAllSnapshot(options);
+    const tracked = pending.finally(() => {
+      if (refreshPromises.get(key) === tracked) refreshPromises.delete(key);
+    });
+    refreshPromises.set(key, tracked);
+    return tracked;
+  }
+
+  async function refreshAllSnapshot({ renderPage = true } = {}) {
+    const request = ++refreshRequest;
     const [overview, leagues, fixtures, runtime] = await Promise.all([
       api('/api/overview'), api('/api/leagues'), api('/api/fixtures'), api('/api/status')
     ]);
+    if (!overview?.world || !Array.isArray(leagues?.leagues) || !Array.isArray(fixtures?.fixtures)
+        || !Number.isFinite(Number(runtime?.year))) {
+      throw new Error('API returned an incomplete world snapshot');
+    }
+    if (request !== refreshRequest) return false;
     state.overview = overview;
     state.leagues = leagues.leagues || [];
     state.fixtures = fixtures;
@@ -1408,7 +1623,9 @@
         sel.innerHTML = '<option value="">Season review…</option>' + (seasons.seasons || []).slice().reverse().map((s) => `<option value="${s.year}">${esc(s.season || String(s.year))}${s.ucl_winner ? ` · UCL ${esc(s.ucl_winner)}` : ''}${s.international?.winner ? ` · ${esc(s.international.kind)} ${esc(s.international.winner)}` : ''}${s.current ? ' (in play)' : ''}</option>`).join('');
       }
     } catch {}
-    renderRoute();
+    if (renderPage) renderRoute();
+    else await refreshVisiblePage();
+    return true;
   }
 
   async function simulate(weeks = 1, token) {
@@ -1420,11 +1637,9 @@
     state.auto.abort = new AbortController();
     try {
       const res = await api('/api/simulate/week', { method: 'POST', body: { weeks }, timeout: 300000, signal: state.auto.abort.signal });
-      if (runToken !== state.auto.token) return;
       toast(`Simulated ${res.matches_played} matches — now week ${res.week}.`);
-      await refreshAll();
+      await refreshAll({ renderPage: false });
       if (runToken !== state.auto.token) return;
-      if (state.page === 'matches') loadMatches();
     } catch (e) {
       if (e?.name === 'AbortError' || runToken !== state.auto.token) return;
       toast(e.message, true);
@@ -1437,8 +1652,10 @@
   function setPlaying(running) {
     if (!running) {
       state.auto.token += 1;
-      if (state.auto.abort) { state.auto.abort.abort(); state.auto.abort = null; }
-      state.auto.inFlight = false;
+      // The request may already be inside the Rust backend's mutex. Aborting
+      // only the browser side leaves the backend advanced while the page keeps
+      // stale counters, which looks like a reset. Let the accepted request
+      // finish; inFlight prevents a second write meanwhile.
     }
     state.auto.running = running;
     const pp = $('play-pause');
@@ -1556,5 +1773,11 @@
     // Only the player laboratory needs its own fetch; booting straight into
     // it made the app open on Players while the Home tab stayed highlighted.
     if (state.page === 'players') await loadPlayers();
-  }).catch((e) => { setStatus(`Could not connect — ${e.message}`, false); $('app').innerHTML = `<div class="alert"><strong>Simulation API is unreachable.</strong><p>The frontend is loaded, but the Rust backend did not answer at <code>${esc(API)}</code>. Start it with <code>cargo run --release -- serve</code>, check that the tunnel/process is still running, or enter a different endpoint in the left rail.</p><p><a href="${esc(API)}" target="_blank" rel="noreferrer">Open backend dashboard</a> · <a href="/api/health" target="_blank" rel="noreferrer">Health check</a></p><p>${esc(e.message)}</p></div>`; });
+  }).catch((e) => {
+    setStatus(`Could not connect — ${e.message}`, false);
+    // An intermittent poll/refresh failure must never replace a rendered
+    // world with the startup error panel. Show that panel only before the
+    // first successful world snapshot exists.
+    if (!state.overview) $('app').innerHTML = `<div class="alert"><strong>Simulation API is unreachable.</strong><p>The frontend is loaded, but the Rust backend did not answer at <code>${esc(API)}</code>. Start it with <code>cargo run --release -- serve</code>, check that the tunnel/process is still running, or enter a different endpoint in the left rail.</p><p><a href="${esc(API)}" target="_blank" rel="noreferrer">Open backend dashboard</a> · <a href="/api/health" target="_blank" rel="noreferrer">Health check</a></p><p>${esc(e.message)}</p></div>`;
+  });
 })();

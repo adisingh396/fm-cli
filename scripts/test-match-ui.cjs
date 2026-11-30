@@ -14,13 +14,13 @@ const lineup = [player('Goalkeeper', 'GK'),
       goals: i === 5 ? 2 : 0, assists: i > 3 ? 1 : 0, yellows: i === 5 ? 1 : 0 })),
   player('Morata', 'FWD'), player('Tasos Douvikas', 'FWD')];
 
-async function render({ tab = 'lineup', match = {}, stats = lineup, matches = [], failHistory = false, search = '', homeStats = stats, awayStats = stats } = {}) {
+async function render({ tab = 'lineup', match = {}, stats = lineup, matches = [], events = [], failHistory = false, search = '', homeStats = stats, awayStats = stats } = {}) {
   const app = { innerHTML: '' };
   const context = vm.createContext({ URLSearchParams, Intl, Map, Set, console, setInterval: () => 0,
     location: { search, origin: 'http://fixture.local' },
     localStorage: { getItem: () => null }, window: { addEventListener() {} },
     document: { getElementById: id => id === 'app' ? app : null },
-    fixture: { tab, match, stats, matches, failHistory, homeStats, awayStats } });
+    fixture: { tab, match, stats, matches, events, failHistory, homeStats, awayStats } });
   const source = fs.readFileSync(path.join(__dirname, '../web/app.js'), 'utf8');
   const boundary = source.indexOf('\n  document.addEventListener(');
   assert.ok(boundary > 0, 'dashboard bootstrap boundary must exist');
@@ -37,7 +37,7 @@ async function render({ tab = 'lineup', match = {}, stats = lineup, matches = []
       home_goals: 4, away_goals: 2, duration: 120, extra_time: true,
       regulation_score: [4, 2], xg: [2, 1], shots: [12, 8], corners: [4, 3],
       possession: 55, ...fixture.match }, home_lineup: fixture.stats,
-      away_lineup: fixture.stats, home_stats: fixture.homeStats, away_stats: fixture.awayStats, events: [] };
+      away_lineup: fixture.stats, home_stats: fixture.homeStats, away_stats: fixture.awayStats, events: fixture.events };
     };
     globalThis.renderFixture = () => renderMatch(2);
   })();`, context);
@@ -77,6 +77,15 @@ if (process.argv.includes('--serve-fixture')) {
     assert.match(html, /First leg[^<]*Como 3–1 Real Betis/);
     assert.match(html, /Real Betis won 4–3 on penalties/);
     assert.match(html, /This leg/);
+  });
+  test('missed in-play penalties are visible without being rendered as goals', async () => {
+    const html = await render({ tab: 'events', events: [
+      { minute: 98, type: 'penalty missed', side: 'home', player: 'Dean Huijsen' }
+    ] });
+    assert.match(html, /❌ 98'/);
+    assert.match(html, /Dean Huijsen/);
+    assert.match(html, /penalty missed · Real Betis/);
+    assert.doesNotMatch(html, /<strong>Dean Huijsen <span class="small">assist/);
   });
   test('archived match date uses its recorded season, not the live season', async () => {
     const html = await render({ tab: 'facts' });

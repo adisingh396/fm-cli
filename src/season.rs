@@ -17325,6 +17325,7 @@ pub mod web_api {
             matchsim::EventKind::SetPiece => "set piece",
             matchsim::EventKind::Injury => "injury",
             matchsim::EventKind::Penalty => "penalty",
+            matchsim::EventKind::PenaltyMiss => "penalty missed",
             matchsim::EventKind::RedCard => "red card",
             matchsim::EventKind::YellowCard => "yellow card",
             matchsim::EventKind::SubOff => "substitution off",
