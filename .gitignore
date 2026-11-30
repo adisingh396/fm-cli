@@ -15,6 +15,7 @@ in1.txt
 
 # Local agent/runtime metadata
 /AGENTS.md
+/.opencode/
 
 # Generated simulation transcripts and benchmark output
 /sim*.md
