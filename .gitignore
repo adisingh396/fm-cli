@@ -12,3 +12,18 @@ in1.txt
 
 # agent scratch notes
 .agent-notes/
+
+# Local agent/runtime metadata
+/AGENTS.md
+
+# Generated simulation transcripts and benchmark output
+/sim*.md
+/season_*.md
+/sim_dump/*.log
+
+# Local validation artifacts and Python bytecode
+/data/audits/*
+/scripts/__pycache__/
+
+# Legacy benchmark requiring an external temporary executable
+/scripts/classico-bench.ps1
