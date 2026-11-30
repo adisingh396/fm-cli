@@ -174,3 +174,55 @@ passing stat line, Galatasaray with Osimhen) fielded in Europe.
 - `cargo test --release` — 99/99 passed.
 - Headless season sim (menu 3 → 1 season) — report sane, generated
   `season_1yr.md`.
+
+## Branch multi-net-decisions-gpu
+
+Added a small auditable multi-model layer:
+
+- `src/net.rs`: `SmallMlp` plus dedicated player, manager, scout, finance, and legacy transfer signers.
+- `src/season.rs`: player contract renewal uses the player model over 12 features; budgets are modulated by the finance/manager model; scouting asks use the scout model.
+- `src/tune.rs`: optional new model weight vectors, defaults, clamping, and ES mutation updates.
+- `src/net.rs`: `DecisionAudit` JSON records with model inputs and first-layer feature contribution.
+- `sim_dump/ml_models.json`: exported weight matrices and feature schema for offline/GPU-friendly training.
+- Audit logging is gated by FM_AUDIT_LOG=1 and writes `sim_dump/ml_decisions.jsonl`.
+
+The models remain decision scorers. Money, wage caps, release clauses, budgets, transfers, loans, retirement rules, and bookkeeping stay deterministic wrappers.
+
+## Multi-net decisions live (branch multi-net-decisions-gpu)
+
+- `src/net.rs`: `SmallMlp` with named features, forward batching, audit records, serialization, and output stats.
+- `src/tune.rs`: optional policy vectors for player/manager/scout/finance models, defaulting, clamping, mutation, and holdout validation metrics.
+- `src/season.rs`:
+  - contract offers run through PlayerNet
+  - budgets use FinanceNet
+  - prospect asks use ScoutNet
+  - transfer attempts use ManagerNet
+- `src/main.rs`: calibration saves tuned_params.json, exports `ml_export/ml_models.json`, and runs unseen-seed holdout validation.
+- `src/season.rs`: simulate_decade writes `sim_dump/ml_models.json`; audit records are optional but feature-complete.
+
+Validation gates:
+- cargo test/build green.
+- holdout metrics printed after calibration; exported weight matrices can be consumed by an external GPU trainer without importing the game.
+
+## Global-era development + award/market correction
+
+- Golden Boot is now a Big-Five-only award. Non-Big-Five goals remain in all-comps/career tables.
+- Outlier scoring is not capped: restored the scorer exponent, talisman protection, and original marked-man floor.
+- Ballon d'Or league factors made much harsher for non-Big-Five leagues (UEFA outsider 0.68, CONMEBOL 0.50, CONCACAF 0.44, AFC 0.38).
+- 35+ goal non-Big-Five seasons now trigger a transfer request/repriced clause and a dedicated Big-Five breakout auction.
+- National regen supply no longer follows raw CSV population counts. Nation tickets are weighted by football infrastructure/ranking.
+- Federation development priors: Japan > China PR > India. Academy/player ceilings are constrained by current infrastructure, with rare individual exceptions and slow wealth-driven breakthroughs.
+- Pseudo-nationality `South America` is rejected from international pools.
+- World Cup logs now include every nation, XI names/OVRs, group match scores and group standings.
+- National match programme edge now includes federation infrastructure and squad depth. Defending-champion drag multiplies rather than overwrites these edges.
+
+Old 2034 China route: Netherlands 1-0, France 2-1, Canada 1-1 (shootout), Venezuela 1-0. Old 2070 India route: Holland 0-0 (shootout), Saudi Arabia 2-0, Turkey 1-1 (shootout), England 2-0. Both were assisted by population-weighted regens and a self-reinforcing federation bonus; corrected structurally.
+
+### 20-year global-era validation
+- World Cups: Portugal 2026, Argentina 2030, Spain 2034, Germany 2038 and 2042.
+- China ranked 29-40 with XI strength 63-68; India ranked 40-42 with XI 58-64. No early WC wins.
+- Japan won Asian Cups 2027 and 2031. Added federation-backed export pathway floor because J-League is absent from the source DB.
+- Golden Boot is Big-Five-only. Non-Big-Five outliers stay in overall/career boards.
+- Breakout auction examples: 50-goal River Plate striker to Arsenal (177m), 43-goal Al Nassr striker to Roma (121m), 42-goal LDU Quito striker to Milano (118m), 35-goal Toluca striker to OM (95m).
+- Ballon winners remained top-level: Dembele, Yamal, Kvaratskhelia, Saka, Isak and later Big-Five stars.
+- 107 tests pass.

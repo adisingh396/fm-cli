@@ -1,0 +1,203 @@
+{
+  "collected_utc": "2026-11-29T09:36:26.760817+00:00",
+  "scope": "Provenance for completed isolated validation runs; no server advanced",
+  "limitation": "Historical execution manifests are preserved verbatim. Missing execution-time binary/source hashes remain missing; hashes are never backdated from current artifacts.",
+  "reference": {
+    "path": "data/benchmarks/fotmob-2025-26-targets.json",
+    "sha256_at_collection": "80b721f3280231f8430be90de83512c50161c15ba0103a2e7206c41dd1c2f7d9"
+  },
+  "runs": [
+    {
+      "run": "awards-v5-normal",
+      "execution_manifest": {
+        "prodigy": "0",
+        "seconds": 1128.5356394,
+        "binary_sha256": "694A56F892D323A483B55550089FEA95B556BD989B859DDB6C5686153EB5EF1A",
+        "source_at_run_start": {
+          "award_evidence": "FF11E193DA5C0912BB9DCFBA75E68CB97A62EEF51D52C053EE2C1523A41E0E59",
+          "season": "954E35A6E7CB0FDA23435B8DDF3B93FC587D29470D7243680C86D0E651536682"
+        },
+        "exit": 0,
+        "reference": {
+          "sha256": "80B721F3280231F8430BE90DE83512C50161C15BA0103A2E7206C41DD1C2F7D9",
+          "path": "data/benchmarks/fotmob-2025-26-targets.json"
+        },
+        "output": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-normal\\complete-seasons.json",
+        "output_sha256": "399D5A08626BC3AB47F8627EF2B9A55C1FB8BA177CC19B6B0DF3B7C0FCE3CD0D",
+        "years": 2,
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-engine\\fm-tests.exe",
+        "started_utc": "2026-11-29T09:15:36.1140601Z",
+        "seeds": "17,42,91",
+        "isolated": true,
+        "modifies_existing_server": false
+      },
+      "execution_manifest_sha256": "c4ec0fa5bd13d4ff01a4f77d4606374eed8b1a581ad88ec7c07a86d4f2dc5714",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-normal\\complete-seasons.json",
+      "report_sha256": "399d5a08626bc3ab47f8627ef2b9a55c1fb8ba177cc19b6b0df3b7c0fce3cd0d",
+      "report_bytes": 130714866,
+      "models": [
+        "role-and-decisive-evidence-v5"
+      ],
+      "completed_seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ],
+        [
+          42,
+          2026
+        ],
+        [
+          42,
+          2027
+        ],
+        [
+          91,
+          2026
+        ],
+        [
+          91,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 58877
+    },
+    {
+      "run": "awards-v5-holdout",
+      "execution_manifest": {
+        "prodigy": "0",
+        "seconds": 836.4441026999999,
+        "binary_sha256": "694A56F892D323A483B55550089FEA95B556BD989B859DDB6C5686153EB5EF1A",
+        "source_at_run_start": {
+          "award_evidence": "FF11E193DA5C0912BB9DCFBA75E68CB97A62EEF51D52C053EE2C1523A41E0E59",
+          "season": "954E35A6E7CB0FDA23435B8DDF3B93FC587D29470D7243680C86D0E651536682"
+        },
+        "exit": 0,
+        "reference": {
+          "sha256": "80B721F3280231F8430BE90DE83512C50161C15BA0103A2E7206C41DD1C2F7D9",
+          "path": "data/benchmarks/fotmob-2025-26-targets.json"
+        },
+        "output": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-holdout\\complete-seasons.json",
+        "output_sha256": "8B93ACD30089DDD12CBB72DAF0FDFF5E6C421E71B081737AB0F178529B5C998B",
+        "years": 2,
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-engine\\fm-tests.exe",
+        "started_utc": "2026-11-29T09:15:41.6533216Z",
+        "seeds": "31337,8675309",
+        "isolated": true,
+        "modifies_existing_server": false
+      },
+      "execution_manifest_sha256": "561a349ca8279ff7d321a3b2721e8b7a21e83f6941d2eb35945e831a2e852b94",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-holdout\\complete-seasons.json",
+      "report_sha256": "8b93acd30089ddd12cbb72daf0fdff5e6c421e71b081737ab0f178529b5c998b",
+      "report_bytes": 87158829,
+      "models": [
+        "role-and-decisive-evidence-v5"
+      ],
+      "completed_seed_years": [
+        [
+          31337,
+          2026
+        ],
+        [
+          31337,
+          2027
+        ],
+        [
+          8675309,
+          2026
+        ],
+        [
+          8675309,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 39278
+    },
+    {
+      "run": "awards-v5-prodigy",
+      "execution_manifest": {
+        "prodigy": "1",
+        "seconds": 377.72418919999996,
+        "binary_sha256": "694A56F892D323A483B55550089FEA95B556BD989B859DDB6C5686153EB5EF1A",
+        "source_at_run_start": {
+          "award_evidence": "FF11E193DA5C0912BB9DCFBA75E68CB97A62EEF51D52C053EE2C1523A41E0E59",
+          "season": "954E35A6E7CB0FDA23435B8DDF3B93FC587D29470D7243680C86D0E651536682"
+        },
+        "exit": 0,
+        "reference": {
+          "sha256": "80B721F3280231F8430BE90DE83512C50161C15BA0103A2E7206C41DD1C2F7D9",
+          "path": "data/benchmarks/fotmob-2025-26-targets.json"
+        },
+        "output": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-prodigy\\complete-seasons.json",
+        "output_sha256": "107BD57FB7F753BCD695992DBA8BFDED98C9C20CEF212176ECBA0C1BCFA006F3",
+        "years": 2,
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-engine\\fm-tests.exe",
+        "started_utc": "2026-11-29T09:15:51.5419850Z",
+        "seeds": "17",
+        "isolated": true,
+        "modifies_existing_server": false
+      },
+      "execution_manifest_sha256": "9f69b8429d5d5e9a3ee85a03715b60da9b3c471096656bbbb84e277a13a6e00f",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-prodigy\\complete-seasons.json",
+      "report_sha256": "107bd57fb7f753bcd695992dba8bfded98c9c20cef212176ecba0c1bcfa006f3",
+      "report_bytes": 43507396,
+      "models": [
+        "role-and-decisive-evidence-v5"
+      ],
+      "completed_seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 19629
+    },
+    {
+      "run": "awards-v5-user-case",
+      "execution_manifest": {
+        "prodigy": "0",
+        "seconds": 142.32225409999998,
+        "binary_sha256": "694A56F892D323A483B55550089FEA95B556BD989B859DDB6C5686153EB5EF1A",
+        "source_at_run_start": {
+          "award_evidence": "FF11E193DA5C0912BB9DCFBA75E68CB97A62EEF51D52C053EE2C1523A41E0E59",
+          "season": "954E35A6E7CB0FDA23435B8DDF3B93FC587D29470D7243680C86D0E651536682"
+        },
+        "exit": 0,
+        "reference": {
+          "sha256": "80B721F3280231F8430BE90DE83512C50161C15BA0103A2E7206C41DD1C2F7D9",
+          "path": "data/benchmarks/fotmob-2025-26-targets.json"
+        },
+        "output": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-user-case\\complete-seasons.json",
+        "output_sha256": "8500970F9D06D66E141D316422AAFF7DF6BC92D546ED57A737EEED07E281A07A",
+        "years": 1,
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-engine\\fm-tests.exe",
+        "started_utc": "2026-11-29T09:22:10.7298141Z",
+        "seeds": "1795937544038",
+        "isolated": true,
+        "modifies_existing_server": false
+      },
+      "execution_manifest_sha256": "bd736dbd53bdba37be0447c1c776e1451dee2a7b555e8894c580d67a0f638a05",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v5-user-case\\complete-seasons.json",
+      "report_sha256": "8500970f9d06d66e141d316422aaff7df6bc92d546ed57a737eeed07e281a07a",
+      "report_bytes": 21645171,
+      "models": [
+        "role-and-decisive-evidence-v5"
+      ],
+      "completed_seed_years": [
+        [
+          1795937544038,
+          2026
+        ]
+      ],
+      "checked_match_ledgers": 9839
+    }
+  ]
+}

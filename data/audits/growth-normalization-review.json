@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28",
+  "verdict": "Rejected as sufficient balance fix: attribute inflation reduced, replacement quality decayed, late assist outliers persisted.",
+  "inputs": [
+    {
+      "name": "growth-baseline-17-42-10y.json",
+      "directory": "%LOCALAPPDATA%/Temp/opencode/fm-validation",
+      "sha256": "0fbd6bc08ee3a1075b34f372229a086bbd15d70875af854432a5da0656aea99d",
+      "seeds": [17, 42],
+      "season_years": [2026, 2035],
+      "world_seasons": 20,
+      "checked_matches": 141443
+    },
+    {
+      "name": "growth-normalized-17-42-20y.json",
+      "directory": "%LOCALAPPDATA%/Temp/opencode/fm-validation",
+      "sha256": "5f88edc9fa6cc47aa5eb28e86a44ff3b94addf6a9eed84026d63dfccb7514d8b",
+      "seeds": [17, 42],
+      "season_years": [2026, 2045],
+      "world_seasons": 40,
+      "checked_matches": 284608
+    }
+  ],
+  "normalized_year20": [
+    {"seed": 17, "active": 14211, "maximum_ovr": 84, "ovr_90_plus": 0},
+    {"seed": 42, "active": 14173, "maximum_ovr": 86, "ovr_90_plus": 0}
+  ],
+  "normalized_flag_counts": [
+    {"years": [2026, 2035], "world_seasons": 20, "ucl_17_plus_goals": 6, "top5_league_21_plus_assists_review": 21, "top5_league_50_plus_goals": 0},
+    {"years": [2036, 2045], "world_seasons": 20, "ucl_17_plus_goals": 6, "top5_league_21_plus_assists_review": 139, "top5_league_50_plus_goals": 3}
+  ],
+  "largest_league_assist_outlier": {
+    "seed": 42, "year": 2044, "player": "Thijs Peters", "scope": "Bundesliga league only",
+    "apps": 34, "minutes": 3060, "goals": 1, "assists": 48, "shots": 15,
+    "xg": 1.5292504355311394, "key_passes": 234, "big_chances": 42,
+    "team_league_goals": 100, "assist_team_goal_share": 0.48, "award_rank": 13
+  },
+  "notes": [
+    "Record flags are diagnostics and never caps on simulation output.",
+    "Baseline and normalized versions share only 2026-2035; there is no old 20-year baseline.",
+    "The narrower frontier follow-up is a separate version with results pending."
+  ]
+}

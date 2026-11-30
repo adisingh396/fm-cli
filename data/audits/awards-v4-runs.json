@@ -1,0 +1,147 @@
+{
+  "collected_utc": "2026-11-29T09:35:57.785891+00:00",
+  "scope": "Provenance for completed isolated validation runs; no server advanced",
+  "limitation": "Historical execution manifests are preserved verbatim. Missing execution-time binary/source hashes remain missing; hashes are never backdated from current artifacts.",
+  "reference": {
+    "path": "data/benchmarks/fotmob-2025-26-targets.json",
+    "sha256_at_collection": "80b721f3280231f8430be90de83512c50161c15ba0103a2e7206c41dd1c2f7d9"
+  },
+  "runs": [
+    {
+      "run": "awards-v4-normal",
+      "execution_manifest": {
+        "run": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-normal",
+        "prodigy": "0",
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-cli-target-balance\\release\\deps\\fm-644f4fdff406ea4a.exe",
+        "exit": 0,
+        "seeds": "17,42,91",
+        "seconds": 874.0794262999999
+      },
+      "execution_manifest_sha256": "1ab668cb514342fec4e3fce6d4ba7c43c4036c7d38fd7c94d3da7003ef7e2c37",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-normal\\complete-seasons.json",
+      "report_sha256": "263d1d52c21b38072b6a8bfc4b44895c8b86c989dfdaa5ac125e127aab0889e6",
+      "report_bytes": 130657805,
+      "models": [
+        "role-and-decisive-evidence-v4"
+      ],
+      "completed_seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ],
+        [
+          42,
+          2026
+        ],
+        [
+          42,
+          2027
+        ],
+        [
+          91,
+          2026
+        ],
+        [
+          91,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 58877
+    },
+    {
+      "run": "awards-v4-holdout",
+      "execution_manifest": {
+        "run": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-holdout",
+        "prodigy": "0",
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-cli-target-balance\\release\\deps\\fm-644f4fdff406ea4a.exe",
+        "exit": 0,
+        "seeds": "31337,8675309",
+        "seconds": 462.25561919999996
+      },
+      "execution_manifest_sha256": "f54fcd950c5a11f92ea3a5c55319bfe2af61d2b31a69a337b072bd8e8d058277",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-holdout\\complete-seasons.json",
+      "report_sha256": "ec8967c1ab872deb8e30d1a4cb6e067806883fc92c07905798d5cec085f91bb9",
+      "report_bytes": 87123475,
+      "models": [
+        "role-and-decisive-evidence-v4"
+      ],
+      "completed_seed_years": [
+        [
+          31337,
+          2026
+        ],
+        [
+          31337,
+          2027
+        ],
+        [
+          8675309,
+          2026
+        ],
+        [
+          8675309,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 39278
+    },
+    {
+      "run": "awards-v4-prodigy",
+      "execution_manifest": {
+        "run": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-prodigy",
+        "prodigy": "1",
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-cli-target-balance\\release\\deps\\fm-644f4fdff406ea4a.exe",
+        "exit": 0,
+        "seeds": "17",
+        "seconds": 243.56228679999998
+      },
+      "execution_manifest_sha256": "8d13ad534c312e2f797a60e4a20acd3e93bed0234771e9eef88fcdc9995915c1",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\awards-v4-prodigy\\complete-seasons.json",
+      "report_sha256": "45040c1c009b98674f51221ae66b6bbae1cb57d0869873c45b5b1ea22067109b",
+      "report_bytes": 43493142,
+      "models": [
+        "role-and-decisive-evidence-v4"
+      ],
+      "completed_seed_years": [
+        [
+          17,
+          2026
+        ],
+        [
+          17,
+          2027
+        ]
+      ],
+      "checked_match_ledgers": 19629
+    },
+    {
+      "run": "user-case-v4",
+      "execution_manifest": {
+        "prodigy": 0,
+        "binary": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-cli-target-history\\release\\deps\\fm-644f4fdff406ea4a.exe",
+        "years": 1,
+        "exit": 0,
+        "seeds": "1795937544038",
+        "seconds": 117.2662574
+      },
+      "execution_manifest_sha256": "79ca7ee60aec1d704739456d4e1061c880499d92fb72fc4e4ae8ec94cc38e44e",
+      "report": "C:\\Users\\adity\\AppData\\Local\\Temp\\opencode\\fm-balance\\user-case-v4\\complete-seasons.json",
+      "report_sha256": "18525b799f4b125fd16a52906ef10f98fec4d50d18b2435b241afdd4f76b8fc7",
+      "report_bytes": 21638891,
+      "models": [
+        "role-and-decisive-evidence-v4"
+      ],
+      "completed_seed_years": [
+        [
+          1795937544038,
+          2026
+        ]
+      ],
+      "checked_match_ledgers": 9839
+    }
+  ]
+}

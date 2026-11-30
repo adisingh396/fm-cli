@@ -1,0 +1,815 @@
+{
+  "scope": "Completed v4/v5 compact audit comparisons. Normal includes main and holdout only; prodigy is separate.",
+  "comparisons": {
+    "normal": {
+      "paired_complete_seasons": 10,
+      "before_only": [],
+      "after_only": [],
+      "paired_assessment_scale": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "before_mean_top30_points": 584.41728515625,
+          "after_mean_top30_points": 556.1831237792969,
+          "relative_change": -0.048311646650568196
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "before_mean_top30_points": 557.2088002522786,
+          "after_mean_top30_points": 532.1131561279296,
+          "relative_change": -0.0450381331252967
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "before_mean_top30_points": 586.8430541992187,
+          "after_mean_top30_points": 565.8641021728515,
+          "relative_change": -0.03574882905446364
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "before_mean_top30_points": 556.6558430989584,
+          "after_mean_top30_points": 535.1087290445963,
+          "relative_change": -0.038708143139946416
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "before_mean_top30_points": 570.987592569987,
+          "after_mean_top30_points": 547.3016591389974,
+          "relative_change": -0.04148239600860748
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "before_mean_top30_points": 484.54827575683595,
+          "after_mean_top30_points": 462.13564046223956,
+          "relative_change": -0.04625470033834944
+        },
+        {
+          "seed": 31337,
+          "year": 2026,
+          "before_mean_top30_points": 558.1661997477214,
+          "after_mean_top30_points": 539.2859100341797,
+          "relative_change": -0.03382556973545725
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "before_mean_top30_points": 518.6723307291667,
+          "after_mean_top30_points": 498.7173634847005,
+          "relative_change": -0.03847316708877224
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "before_mean_top30_points": 614.5616658528646,
+          "after_mean_top30_points": 594.5785074869792,
+          "relative_change": -0.03251611591841408
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "before_mean_top30_points": 575.6290242513021,
+          "after_mean_top30_points": 545.3082834879557,
+          "relative_change": -0.05267409996009742
+        }
+      ],
+      "paired_aggregate_ledgers": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "identical": true
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "identical": true
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "identical": true
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "identical": true
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "identical": true
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "identical": true
+        },
+        {
+          "seed": 31337,
+          "year": 2026,
+          "identical": true
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "identical": true
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "identical": true
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "identical": true
+        }
+      ],
+      "comparison_limit": "Matched seed/year cohorts, not fixed-player ballots. Where available, fingerprints compare all retained league/player aggregate ledgers, not individual event tickers; missing data is null, not a match. No point total is a real journalist vote or a calibration target.",
+      "paired_position_deltas": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 0,
+            "MID": 0,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 3,
+            "MID": -5,
+            "FWD": 2
+          }
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -4,
+            "FWD": 2
+          }
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -5,
+            "FWD": 3
+          }
+        },
+        {
+          "seed": 31337,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 3,
+            "MID": -3,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -1,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -2,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 0,
+            "MID": -1,
+            "FWD": 1
+          }
+        }
+      ]
+    },
+    "main": {
+      "paired_complete_seasons": 6,
+      "before_only": [],
+      "after_only": [],
+      "paired_assessment_scale": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "before_mean_top30_points": 584.41728515625,
+          "after_mean_top30_points": 556.1831237792969,
+          "relative_change": -0.048311646650568196
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "before_mean_top30_points": 557.2088002522786,
+          "after_mean_top30_points": 532.1131561279296,
+          "relative_change": -0.0450381331252967
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "before_mean_top30_points": 586.8430541992187,
+          "after_mean_top30_points": 565.8641021728515,
+          "relative_change": -0.03574882905446364
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "before_mean_top30_points": 556.6558430989584,
+          "after_mean_top30_points": 535.1087290445963,
+          "relative_change": -0.038708143139946416
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "before_mean_top30_points": 570.987592569987,
+          "after_mean_top30_points": 547.3016591389974,
+          "relative_change": -0.04148239600860748
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "before_mean_top30_points": 484.54827575683595,
+          "after_mean_top30_points": 462.13564046223956,
+          "relative_change": -0.04625470033834944
+        }
+      ],
+      "paired_aggregate_ledgers": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "identical": null
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "identical": null
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "identical": null
+        }
+      ],
+      "comparison_limit": "Matched seed/year cohorts, not fixed-player ballots. Where available, fingerprints compare all retained league/player aggregate ledgers, not individual event tickers; missing data is null, not a match. No point total is a real journalist vote or a calibration target.",
+      "paired_position_deltas": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 0,
+            "MID": 0,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        },
+        {
+          "seed": 42,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 3,
+            "MID": -5,
+            "FWD": 2
+          }
+        },
+        {
+          "seed": 42,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        },
+        {
+          "seed": 91,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -4,
+            "FWD": 2
+          }
+        },
+        {
+          "seed": 91,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -5,
+            "FWD": 3
+          }
+        }
+      ]
+    },
+    "holdout": {
+      "paired_complete_seasons": 4,
+      "before_only": [],
+      "after_only": [],
+      "paired_assessment_scale": [
+        {
+          "seed": 31337,
+          "year": 2026,
+          "before_mean_top30_points": 558.1661997477214,
+          "after_mean_top30_points": 539.2859100341797,
+          "relative_change": -0.03382556973545725
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "before_mean_top30_points": 518.6723307291667,
+          "after_mean_top30_points": 498.7173634847005,
+          "relative_change": -0.03847316708877224
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "before_mean_top30_points": 614.5616658528646,
+          "after_mean_top30_points": 594.5785074869792,
+          "relative_change": -0.03251611591841408
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "before_mean_top30_points": 575.6290242513021,
+          "after_mean_top30_points": 545.3082834879557,
+          "relative_change": -0.05267409996009742
+        }
+      ],
+      "paired_aggregate_ledgers": [
+        {
+          "seed": 31337,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "identical": null
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "identical": null
+        }
+      ],
+      "comparison_limit": "Matched seed/year cohorts, not fixed-player ballots. Where available, fingerprints compare all retained league/player aggregate ledgers, not individual event tickers; missing data is null, not a match. No point total is a real journalist vote or a calibration target.",
+      "paired_position_deltas": [
+        {
+          "seed": 31337,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 3,
+            "MID": -3,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 31337,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -1,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 8675309,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 2,
+            "MID": -2,
+            "FWD": 0
+          }
+        },
+        {
+          "seed": 8675309,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 0,
+            "MID": -1,
+            "FWD": 1
+          }
+        }
+      ]
+    },
+    "prodigy": {
+      "paired_complete_seasons": 2,
+      "before_only": [],
+      "after_only": [],
+      "paired_assessment_scale": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "before_mean_top30_points": 615.1993103027344,
+          "after_mean_top30_points": 594.6179117838542,
+          "relative_change": -0.03345484654193165
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "before_mean_top30_points": 580.6609608968099,
+          "after_mean_top30_points": 556.0873667399088,
+          "relative_change": -0.0423200383902993
+        }
+      ],
+      "paired_aggregate_ledgers": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "identical": null
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "identical": null
+        }
+      ],
+      "comparison_limit": "Matched seed/year cohorts, not fixed-player ballots. Where available, fingerprints compare all retained league/player aggregate ledgers, not individual event tickers; missing data is null, not a match. No point total is a real journalist vote or a calibration target.",
+      "paired_position_deltas": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "after_minus_before": {
+            "GK": 0,
+            "DEF": 1,
+            "MID": -2,
+            "FWD": 1
+          }
+        }
+      ]
+    }
+  },
+  "league_tails": {
+    "Premier League": {
+      "seasons": 10,
+      "leading_scorer_goals": {
+        "min": 23.0,
+        "median": 28.5,
+        "max": 31.0
+      },
+      "leading_creator_assists": {
+        "min": 12.0,
+        "median": 13.0,
+        "max": 21.0
+      },
+      "highest_scorer_cases": [
+        {
+          "id": 6,
+          "name": "Viktor Gy\u00f6keres",
+          "position": "FWD",
+          "apps": 34.0,
+          "assists": 2.0,
+          "goals": 31.0,
+          "key_passes": 17.0,
+          "minutes": 2632.0,
+          "shots": 123.0,
+          "xg": 19.69547737017274,
+          "penalties": null,
+          "club_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "goals_per_xg": 1.573965404207317,
+          "shots_per_90": 4.205927051671733,
+          "xg_per_shot": 0.16012583227782715,
+          "minutes_per_appearance": 77.41176470588235,
+          "full_team_season_goals": 91,
+          "goals_over_full_team_season_goals": 0.34065934065934067
+        },
+        {
+          "id": 1528,
+          "name": "Harry Kane",
+          "position": "FWD",
+          "apps": 38.0,
+          "assists": 1.0,
+          "goals": 31.0,
+          "key_passes": 34.0,
+          "minutes": 3233.0,
+          "shots": 228.0,
+          "xg": 30.104066014289856,
+          "penalties": null,
+          "club_ids": [
+            5
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "goals_per_xg": 1.0297612284428574,
+          "shots_per_90": 6.347046087225487,
+          "xg_per_shot": 0.13203537725565725,
+          "minutes_per_appearance": 85.07894736842105,
+          "full_team_season_goals": 67,
+          "goals_over_full_team_season_goals": 0.4626865671641791
+        }
+      ]
+    },
+    "La Liga": {
+      "seasons": 10,
+      "leading_scorer_goals": {
+        "min": 21.0,
+        "median": 28.5,
+        "max": 35.0
+      },
+      "leading_creator_assists": {
+        "min": 12.0,
+        "median": 13.5,
+        "max": 15.0
+      },
+      "highest_scorer_cases": [
+        {
+          "id": 540,
+          "name": "Raphinha",
+          "position": "FWD",
+          "apps": 37.0,
+          "assists": 8.0,
+          "goals": 35.0,
+          "key_passes": 57.0,
+          "minutes": 2943.0,
+          "shots": 183.0,
+          "xg": 25.557547494769096,
+          "penalties": null,
+          "club_ids": [
+            21
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "goals_per_xg": 1.369458474337708,
+          "shots_per_90": 5.5963302752293576,
+          "xg_per_shot": 0.13965872947961255,
+          "minutes_per_appearance": 79.54054054054055,
+          "full_team_season_goals": 102,
+          "goals_over_full_team_season_goals": 0.3431372549019608
+        }
+      ]
+    },
+    "Serie A": {
+      "seasons": 10,
+      "leading_scorer_goals": {
+        "min": 22.0,
+        "median": 29.5,
+        "max": 35.0
+      },
+      "leading_creator_assists": {
+        "min": 10.0,
+        "median": 12.5,
+        "max": 17.0
+      },
+      "highest_scorer_cases": [
+        {
+          "id": 1553,
+          "name": "Serhou Guirassy",
+          "position": "FWD",
+          "apps": 38.0,
+          "assists": 1.0,
+          "goals": 35.0,
+          "key_passes": 20.0,
+          "minutes": 3239.0,
+          "shots": 166.0,
+          "xg": 24.46102337911725,
+          "penalties": null,
+          "club_ids": [
+            45
+          ],
+          "observed_leagues": [
+            "Serie A"
+          ],
+          "goals_per_xg": 1.430847739178404,
+          "shots_per_90": 4.612534732942266,
+          "xg_per_shot": 0.14735556252480272,
+          "minutes_per_appearance": 85.23684210526316,
+          "full_team_season_goals": 65,
+          "goals_over_full_team_season_goals": 0.5384615384615384
+        }
+      ]
+    },
+    "Bundesliga": {
+      "seasons": 10,
+      "leading_scorer_goals": {
+        "min": 23.0,
+        "median": 34.5,
+        "max": 49.0
+      },
+      "leading_creator_assists": {
+        "min": 12.0,
+        "median": 15.0,
+        "max": 20.0
+      },
+      "highest_scorer_cases": [
+        {
+          "id": 1528,
+          "name": "Harry Kane",
+          "position": "FWD",
+          "apps": 32.0,
+          "assists": 3.0,
+          "goals": 49.0,
+          "key_passes": 24.0,
+          "minutes": 2647.0,
+          "shots": 220.0,
+          "xg": 35.78375591337681,
+          "penalties": null,
+          "club_ids": [
+            60
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "goals_per_xg": 1.3693364139476105,
+          "shots_per_90": 7.480166225916132,
+          "xg_per_shot": 0.1626534359698946,
+          "minutes_per_appearance": 82.71875,
+          "full_team_season_goals": 117,
+          "goals_over_full_team_season_goals": 0.4188034188034188
+        }
+      ]
+    },
+    "Ligue 1": {
+      "seasons": 10,
+      "leading_scorer_goals": {
+        "min": 20.0,
+        "median": 24.5,
+        "max": 28.0
+      },
+      "leading_creator_assists": {
+        "min": 11.0,
+        "median": 15.5,
+        "max": 19.0
+      },
+      "highest_scorer_cases": [
+        {
+          "id": 1993,
+          "name": "Ousmane Demb\u00e9l\u00e9",
+          "position": "FWD",
+          "apps": 30.0,
+          "assists": 2.0,
+          "goals": 28.0,
+          "key_passes": 46.0,
+          "minutes": 2210.0,
+          "shots": 145.0,
+          "xg": 19.86519391462207,
+          "penalties": null,
+          "club_ids": [
+            78
+          ],
+          "observed_leagues": [
+            "Ligue 1"
+          ],
+          "goals_per_xg": 1.4095004619809015,
+          "shots_per_90": 5.904977375565611,
+          "xg_per_shot": 0.13700133734222117,
+          "minutes_per_appearance": 73.66666666666667,
+          "full_team_season_goals": 95,
+          "goals_over_full_team_season_goals": 0.29473684210526313
+        },
+        {
+          "id": 1993,
+          "name": "Ousmane Demb\u00e9l\u00e9",
+          "position": "FWD",
+          "apps": 32.0,
+          "assists": 3.0,
+          "goals": 28.0,
+          "key_passes": 26.0,
+          "minutes": 2296.0,
+          "shots": 127.0,
+          "xg": 19.683288887143135,
+          "penalties": null,
+          "club_ids": [
+            78
+          ],
+          "observed_leagues": [
+            "Ligue 1"
+          ],
+          "goals_per_xg": 1.4225264975046539,
+          "shots_per_90": 4.9782229965156795,
+          "xg_per_shot": 0.15498652667041837,
+          "minutes_per_appearance": 71.75,
+          "full_team_season_goals": 99,
+          "goals_over_full_team_season_goals": 0.2828282828282828
+        },
+        {
+          "id": 2097,
+          "name": "Est\u00e9ban Lepaul",
+          "position": "FWD",
+          "apps": 31.0,
+          "assists": 3.0,
+          "goals": 28.0,
+          "key_passes": 13.0,
+          "minutes": 2416.0,
+          "shots": 160.0,
+          "xg": 22.336036548018456,
+          "penalties": null,
+          "club_ids": [
+            82
+          ],
+          "observed_leagues": [
+            "Ligue 1"
+          ],
+          "goals_per_xg": 1.2535796106800345,
+          "shots_per_90": 5.960264900662252,
+          "xg_per_shot": 0.13960022842511535,
+          "minutes_per_appearance": 77.93548387096774,
+          "full_team_season_goals": 68,
+          "goals_over_full_team_season_goals": 0.4117647058823529
+        }
+      ]
+    }
+  },
+  "limits": "League leader maxima are observations across ten simulated seasons, not comparable probability estimates from one reference season. Penalty counts are absent from retained aggregate exports."
+}

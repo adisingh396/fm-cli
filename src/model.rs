@@ -44,48 +44,220 @@ pub struct Attributes {
 }
 
 impl Attributes {
+    /// Attribute slots that contribute to the position-weighted overall.
+    /// Source-database card ratings do not participate in this calculation.
+    fn role_slots(pos: Position) -> &'static [(AttributeSlot, f32)] {
+        match pos {
+            Position::GK => &[
+                (AttributeSlot::Goalkeeping, 0.55),
+                (AttributeSlot::Composure, 0.15),
+                (AttributeSlot::Strength, 0.10),
+                (AttributeSlot::Passing, 0.08),
+                (AttributeSlot::Pace, 0.07),
+                (AttributeSlot::FirstTouch, 0.05),
+            ],
+            Position::DEF => &[
+                (AttributeSlot::Tackling, 0.28),
+                (AttributeSlot::Heading, 0.18),
+                (AttributeSlot::Strength, 0.16),
+                (AttributeSlot::Pace, 0.14),
+                (AttributeSlot::Composure, 0.12),
+                (AttributeSlot::Passing, 0.10),
+                (AttributeSlot::FirstTouch, 0.02),
+            ],
+            Position::MID => &[
+                (AttributeSlot::Passing, 0.24),
+                (AttributeSlot::Vision, 0.20),
+                (AttributeSlot::Stamina, 0.16),
+                (AttributeSlot::Dribbling, 0.14),
+                (AttributeSlot::Tackling, 0.12),
+                (AttributeSlot::Composure, 0.12),
+                (AttributeSlot::FirstTouch, 0.02),
+            ],
+            Position::FWD => &[
+                (AttributeSlot::Shooting, 0.32),
+                (AttributeSlot::Dribbling, 0.20),
+                (AttributeSlot::Pace, 0.18),
+                (AttributeSlot::Composure, 0.14),
+                (AttributeSlot::Heading, 0.08),
+                (AttributeSlot::Vision, 0.06),
+                (AttributeSlot::FirstTouch, 0.02),
+            ],
+        }
+    }
+
+    fn slot_value(&self, slot: AttributeSlot) -> u8 {
+        match slot {
+            AttributeSlot::Pace => self.pace,
+            AttributeSlot::Shooting => self.shooting,
+            AttributeSlot::Passing => self.passing,
+            AttributeSlot::Dribbling => self.dribbling,
+            AttributeSlot::Tackling => self.tackling,
+            AttributeSlot::Heading => self.heading,
+            AttributeSlot::Strength => self.strength,
+            AttributeSlot::Stamina => self.stamina,
+            AttributeSlot::Vision => self.vision,
+            AttributeSlot::Composure => self.composure,
+            AttributeSlot::Goalkeeping => self.goalkeeping,
+            AttributeSlot::FirstTouch => self.first_touch,
+        }
+    }
+
+    fn slot_value_mut(&mut self, slot: AttributeSlot) -> &mut u8 {
+        match slot {
+            AttributeSlot::Pace => &mut self.pace,
+            AttributeSlot::Shooting => &mut self.shooting,
+            AttributeSlot::Passing => &mut self.passing,
+            AttributeSlot::Dribbling => &mut self.dribbling,
+            AttributeSlot::Tackling => &mut self.tackling,
+            AttributeSlot::Heading => &mut self.heading,
+            AttributeSlot::Strength => &mut self.strength,
+            AttributeSlot::Stamina => &mut self.stamina,
+            AttributeSlot::Vision => &mut self.vision,
+            AttributeSlot::Composure => &mut self.composure,
+            AttributeSlot::Goalkeeping => &mut self.goalkeeping,
+            AttributeSlot::FirstTouch => &mut self.first_touch,
+        }
+    }
+
+    /// Calibrate a generated profile to its age/potential ability constraint.
+    /// Used only during generation, never to force imported attributes to an
+    /// external card. Subsequent overall changes come from development/decline.
+    pub fn reconcile_to_rating(&mut self, pos: Position, target: u8) {
+        let target = target.clamp(1, 99);
+        // Preserve the shape of a generated profile. Greedily changing only
+        // the highest-weight slot could turn an age-capped forward into a
+        // 35-shooting player surrounded by 99s.
+        let original = *self;
+        let raw: f32 = Self::role_slots(pos)
+            .iter()
+            .map(|&(slot, weight)| self.slot_value(slot) as f32 * weight)
+            .sum();
+        let ratio = target as f32 / raw.max(1.0);
+        for &(slot, _) in Self::role_slots(pos) {
+            *self.slot_value_mut(slot) = (original.slot_value(slot) as f32 * ratio)
+                .round()
+                .clamp(1.0, 99.0) as u8;
+        }
+        for _ in 0..512 {
+            let current = self.overall(pos);
+            if current == target {
+                return;
+            }
+            let increase = current < target;
+            let mut best: Option<(i16, bool, i32, AttributeSlot)> = None;
+            for &(slot, _) in Self::role_slots(pos) {
+                let value = self.slot_value(slot);
+                if (increase && value >= 99) || (!increase && value <= 1) {
+                    continue;
+                }
+                let mut candidate = *self;
+                let next = candidate.slot_value_mut(slot);
+                *next = if increase { value + 1 } else { value - 1 };
+                let projected = candidate.overall(pos);
+                let distance = (target as i16 - projected as i16).abs();
+                let made_progress = if increase {
+                    projected > current
+                } else {
+                    projected < current
+                };
+                let key = (
+                    distance,
+                    !made_progress,
+                    (((if increase { value + 1 } else { value - 1 }) as f32
+                        - original.slot_value(slot) as f32 * ratio)
+                        .abs()
+                        * 1000.0) as i32,
+                    slot,
+                );
+                if best
+                    .as_ref()
+                    .map_or(true, |(d, stalled, w, s)| key < (*d, *stalled, *w, *s))
+                {
+                    best = Some(key);
+                }
+            }
+            let Some((_, _, _, slot)) = best else {
+                break;
+            };
+            let value = self.slot_value(slot);
+            *self.slot_value_mut(slot) = if increase { value + 1 } else { value - 1 };
+        }
+        debug_assert_eq!(
+            self.overall(pos),
+            target,
+            "role attribute calibration could not reach the requested ability rating"
+        );
+    }
+
     /// Position-weighted overall ability (1..=99).
     pub fn overall(&self, pos: Position) -> u8 {
-        let a = self;
-        let v: f32 = match pos {
-            Position::GK => {
-                a.goalkeeping as f32 * 0.55
-                    + a.composure as f32 * 0.15
-                    + a.strength as f32 * 0.10
-                    + a.passing as f32 * 0.08
-                    + a.pace as f32 * 0.07
-                    + a.first_touch as f32 * 0.05
-            }
-            Position::DEF => {
-                a.tackling as f32 * 0.28
-                    + a.heading as f32 * 0.18
-                    + a.strength as f32 * 0.16
-                    + a.pace as f32 * 0.14
-                    + a.composure as f32 * 0.12
-                    + a.passing as f32 * 0.10
-                    + a.first_touch as f32 * 0.02
-            }
-            Position::MID => {
-                a.passing as f32 * 0.24
-                    + a.vision as f32 * 0.20
-                    + a.stamina as f32 * 0.16
-                    + a.dribbling as f32 * 0.14
-                    + a.tackling as f32 * 0.12
-                    + a.composure as f32 * 0.12
-                    + a.first_touch as f32 * 0.02
-            }
-            Position::FWD => {
-                a.shooting as f32 * 0.32
-                    + a.dribbling as f32 * 0.20
-                    + a.pace as f32 * 0.18
-                    + a.composure as f32 * 0.14
-                    + a.heading as f32 * 0.08
-                    + a.vision as f32 * 0.06
-                    + a.first_touch as f32 * 0.02
-            }
-        };
+        let v: f32 = Self::role_slots(pos)
+            .iter()
+            .map(|&(slot, weight)| self.slot_value(slot) as f32 * weight)
+            .sum();
         v.round().clamp(1.0, 99.0) as u8
     }
+
+    /// Share an annual OVR budget across simultaneous growth channels. Keep
+    /// declines intact and never lower an original attribute to enforce a cap.
+    pub fn limit_development(&mut self, before: &Self, pos: Position, max_gain: u8) {
+        let slots = [
+            AttributeSlot::Pace,
+            AttributeSlot::Shooting,
+            AttributeSlot::Passing,
+            AttributeSlot::Dribbling,
+            AttributeSlot::Tackling,
+            AttributeSlot::Heading,
+            AttributeSlot::Strength,
+            AttributeSlot::Stamina,
+            AttributeSlot::Vision,
+            AttributeSlot::Composure,
+            AttributeSlot::Goalkeeping,
+            AttributeSlot::FirstTouch,
+        ];
+        let desired = *self;
+        let cap = before.overall(pos).saturating_add(max_gain).min(99);
+        for slot in slots {
+            *self.slot_value_mut(slot) = before.slot_value(slot).min(desired.slot_value(slot));
+        }
+        // Interleave gains so the first (heaviest) attribute cannot consume
+        // the entire allowance before secondary strengths get considered.
+        for _ in 0..99 {
+            let mut progressed = false;
+            for slot in slots {
+                let value = self.slot_value(slot);
+                if value >= desired.slot_value(slot) {
+                    continue;
+                }
+                *self.slot_value_mut(slot) = value + 1;
+                if self.overall(pos) > cap {
+                    *self.slot_value_mut(slot) = value;
+                } else {
+                    progressed = true;
+                }
+            }
+            if !progressed {
+                break;
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum AttributeSlot {
+    Pace,
+    Shooting,
+    Passing,
+    Dribbling,
+    Tackling,
+    Heading,
+    Strength,
+    Stamina,
+    Vision,
+    Composure,
+    Goalkeeping,
+    FirstTouch,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -136,6 +308,13 @@ pub struct Player {
     pub attrs: Attributes,
     /// Latent ceiling (1..=99); attributes grow toward this while young.
     pub potential: u8,
+    /// The dataset's own card rating (overall_rating column) when loaded
+    /// from the FC dump; 0 for generated players. This is retained as source
+    /// metadata for audits and import diagnostics. It is not a second source
+    /// of truth for the live overall: `overall()` is always derived from the
+    /// position-weighted attributes.
+    #[serde(default)]
+    pub seen_ovr: u8,
     pub contract: Contract,
     /// 0..=100 morale.
     pub morale: u8,
@@ -262,6 +441,9 @@ fn default_happiness() -> u8 {
 
 impl Player {
     pub fn overall(&self) -> u8 {
+        // `seen_ovr` is source-database provenance only. Letting it floor this
+        // result makes the displayed card drift away from the visible profile
+        // after attributes change.
         self.attrs.overall(self.position)
     }
 
@@ -598,11 +780,13 @@ impl Default for TeamInstructions {
 impl TeamInstructions {
     /// Net (attack_mult, defense_mult) from the dials. Original tuning.
     pub fn modifiers(&self) -> (f32, f32) {
-        let atk = 1.0 + (self.tempo as f32 - 50.0) * 0.001
+        let atk = 1.0
+            + (self.tempo as f32 - 50.0) * 0.001
             + (self.directness as f32 - 50.0) * 0.001
             + (self.width as f32 - 50.0) * 0.0005
             - (self.time_wasting as f32 - 50.0) * 0.001;
-        let def = 1.0 + (self.pressing as f32 - 50.0) * 0.0015
+        let def = 1.0
+            + (self.pressing as f32 - 50.0) * 0.0015
             + (self.defensive_line as f32 - 50.0) * 0.001
             - (self.tempo as f32 - 50.0) * 0.0005;
         (atk.clamp(0.85, 1.20), def.clamp(0.85, 1.20))
@@ -726,6 +910,8 @@ pub struct ScoutAssignment {
     pub max_age: u8,
     pub weeks_left: u8,
     pub weeks_total: u8,
+    #[serde(default)]
+    pub country: Option<String>,
 }
 
 /// Simplified staff member. Original design: one row per hire with a role,

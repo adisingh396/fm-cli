@@ -1,0 +1,3154 @@
+{
+  "scope": "Instrumented season-start FWD sample with shooting >=88 and composure >=80; league only",
+  "completed_world_seasons": 2,
+  "checked_match_ledgers": 19629,
+  "cohort": {
+    "goals": 262,
+    "xg": 204.17138862609863,
+    "shots": 1327,
+    "apps": 266,
+    "minutes": 21289,
+    "assists": 40,
+    "player_seasons": 8,
+    "goals_per_xg": 1.2832356274943282,
+    "season_ratio_min": 1.1185791125575761,
+    "season_ratio_max": 1.3910451574119926,
+    "goals_per_90": 1.1076142608859034,
+    "goals_per_appearance": 0.9849624060150376,
+    "shots_per_90": 5.609939405326695,
+    "xg_per_shot": 0.1538593734936689,
+    "minutes_per_appearance": 80.03383458646617
+  },
+  "players": {
+    "Aditya Singh": {
+      "goals": 66,
+      "xg": 47.665842056274414,
+      "shots": 290,
+      "apps": 57,
+      "minutes": 4659,
+      "assists": 16,
+      "player_seasons": 2,
+      "goals_per_xg": 1.3846393382095346,
+      "season_ratio_min": 1.3799568854902697,
+      "season_ratio_max": 1.3910451574119926,
+      "goals_per_90": 1.2749517063747586,
+      "goals_per_appearance": 1.1578947368421053,
+      "shots_per_90": 5.602060528010303,
+      "xg_per_shot": 0.1643649726078428,
+      "minutes_per_appearance": 81.73684210526316,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 19,
+          "assists": 8,
+          "big_chances": 15,
+          "goals": 28,
+          "key_passes": 41,
+          "minutes": 1549,
+          "penalties": 3,
+          "rating": 8.8207368850708,
+          "shots": 128,
+          "xg": 20.12874984741211,
+          "season_start_club": "Kerala Blasters",
+          "season_start_league": "Indian Super League",
+          "observed_league_ids": [
+            13
+          ],
+          "observed_leagues": [
+            "Indian Super League"
+          ],
+          "observed_club_ids": [
+            235
+          ],
+          "full_team_season_goals": 44,
+          "goals_over_full_team_season_goals": 0.6363636363636364
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 38,
+          "assists": 8,
+          "big_chances": 11,
+          "goals": 38,
+          "key_passes": 51,
+          "minutes": 3110,
+          "penalties": 1,
+          "rating": 7.7634735107421875,
+          "shots": 162,
+          "xg": 27.537092208862305,
+          "season_start_club": "Lombardia FC",
+          "season_start_league": "Serie A",
+          "observed_league_ids": [
+            2
+          ],
+          "observed_leagues": [
+            "Serie A"
+          ],
+          "observed_club_ids": [
+            40
+          ],
+          "full_team_season_goals": 100,
+          "goals_over_full_team_season_goals": 0.38
+        }
+      ]
+    },
+    "Erling Haaland": {
+      "goals": 56,
+      "xg": 48.26516342163086,
+      "shots": 310,
+      "apps": 73,
+      "minutes": 5955,
+      "assists": 3,
+      "player_seasons": 2,
+      "goals_per_xg": 1.1602571301955364,
+      "season_ratio_min": 1.1185791125575761,
+      "season_ratio_max": 1.1911911020114163,
+      "goals_per_90": 0.8463476070528967,
+      "goals_per_appearance": 0.7671232876712328,
+      "shots_per_90": 4.685138539042821,
+      "xg_per_shot": 0.15569407555364792,
+      "minutes_per_appearance": 81.57534246575342,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 37,
+          "assists": 1,
+          "big_chances": 5,
+          "goals": 23,
+          "key_passes": 22,
+          "minutes": 2990,
+          "penalties": 2,
+          "rating": 7.0687031745910645,
+          "shots": 135,
+          "xg": 20.561800003051758,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 55,
+          "goals_over_full_team_season_goals": 0.41818181818181815
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 36,
+          "assists": 2,
+          "big_chances": 1,
+          "goals": 33,
+          "key_passes": 18,
+          "minutes": 2965,
+          "penalties": 1,
+          "rating": 7.3680548667907715,
+          "shots": 175,
+          "xg": 27.7033634185791,
+          "season_start_club": "Manchester City",
+          "season_start_league": "Premier League",
+          "observed_league_ids": [
+            0
+          ],
+          "observed_leagues": [
+            "Premier League"
+          ],
+          "observed_club_ids": [
+            1
+          ],
+          "full_team_season_goals": 73,
+          "goals_over_full_team_season_goals": 0.4520547945205479
+        }
+      ]
+    },
+    "Harry Kane": {
+      "goals": 83,
+      "xg": 64.67481422424316,
+      "shots": 427,
+      "apps": 66,
+      "minutes": 5297,
+      "assists": 8,
+      "player_seasons": 2,
+      "goals_per_xg": 1.2833434621430686,
+      "season_ratio_min": 1.2410322125489746,
+      "season_ratio_max": 1.343127521828599,
+      "goals_per_90": 1.4102322069095714,
+      "goals_per_appearance": 1.2575757575757576,
+      "shots_per_90": 7.255050028317916,
+      "xg_per_shot": 0.15146326516216196,
+      "minutes_per_appearance": 80.25757575757575,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 34,
+          "assists": 6,
+          "big_chances": 8,
+          "goals": 47,
+          "key_passes": 28,
+          "minutes": 2678,
+          "penalties": 2,
+          "rating": 8.027176856994629,
+          "shots": 229,
+          "xg": 37.871700286865234,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 127,
+          "goals_over_full_team_season_goals": 0.3700787401574803
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 32,
+          "assists": 2,
+          "big_chances": 4,
+          "goals": 36,
+          "key_passes": 26,
+          "minutes": 2619,
+          "penalties": 2,
+          "rating": 7.819438457489014,
+          "shots": 198,
+          "xg": 26.80311393737793,
+          "season_start_club": "FC Bayern München",
+          "season_start_league": "Bundesliga",
+          "observed_league_ids": [
+            3
+          ],
+          "observed_leagues": [
+            "Bundesliga"
+          ],
+          "observed_club_ids": [
+            60
+          ],
+          "full_team_season_goals": 117,
+          "goals_over_full_team_season_goals": 0.3076923076923077
+        }
+      ]
+    },
+    "Kylian Mbappé": {
+      "goals": 57,
+      "xg": 43.565568923950195,
+      "shots": 300,
+      "apps": 70,
+      "minutes": 5378,
+      "assists": 13,
+      "player_seasons": 2,
+      "goals_per_xg": 1.3083726761264494,
+      "season_ratio_min": 1.2856567175037086,
+      "season_ratio_max": 1.3295144595719963,
+      "goals_per_90": 0.9538862030494608,
+      "goals_per_appearance": 0.8142857142857143,
+      "shots_per_90": 5.02045370026032,
+      "xg_per_shot": 0.145218563079834,
+      "minutes_per_appearance": 76.82857142857142,
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "apps": 32,
+          "assists": 10,
+          "big_chances": 6,
+          "goals": 30,
+          "key_passes": 37,
+          "minutes": 2411,
+          "penalties": 3,
+          "rating": 7.77162504196167,
+          "shots": 140,
+          "xg": 22.56462860107422,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 107,
+          "goals_over_full_team_season_goals": 0.2803738317757009
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "apps": 38,
+          "assists": 3,
+          "big_chances": 7,
+          "goals": 27,
+          "key_passes": 40,
+          "minutes": 2967,
+          "penalties": 1,
+          "rating": 7.372684478759766,
+          "shots": 160,
+          "xg": 21.000940322875977,
+          "season_start_club": "Real Madrid",
+          "season_start_league": "La Liga",
+          "observed_league_ids": [
+            1
+          ],
+          "observed_leagues": [
+            "La Liga"
+          ],
+          "observed_club_ids": [
+            20
+          ],
+          "full_team_season_goals": 73,
+          "goals_over_full_team_season_goals": 0.3698630136986301
+        }
+      ]
+    }
+  },
+  "leagues": {
+    "Premier League": {
+      "matches": 760,
+      "goals_per_match": 2.763157894736842,
+      "team_seasons": 40,
+      "goals_per_team_season": 52.5,
+      "xg_per_match": 2.634344240866209,
+      "shots_per_match": 24.946052631578947,
+      "sot_per_match": 7.913157894736842,
+      "corners_per_match": 8.573684210526316,
+      "fouls_per_match": 17.83421052631579,
+      "reference_goals_per_match_rounded_team_rates": 2.75,
+      "reference_goals_per_match_exact_table": 2.75,
+      "reference_goals_per_team_season": 52.25,
+      "relative_goal_rate_error": 0.004784688995215225,
+      "reference_season": "2025/2026"
+    },
+    "La Liga": {
+      "matches": 760,
+      "goals_per_match": 2.6868421052631577,
+      "team_seasons": 40,
+      "goals_per_team_season": 51.05,
+      "xg_per_match": 2.6576163656617466,
+      "shots_per_match": 24.898684210526316,
+      "sot_per_match": 7.74078947368421,
+      "corners_per_match": 8.446052631578947,
+      "fouls_per_match": 19.607894736842105,
+      "reference_goals_per_match_rounded_team_rates": 2.69,
+      "reference_goals_per_match_exact_table": 2.694736842105263,
+      "reference_goals_per_team_season": 51.2,
+      "relative_goal_rate_error": -0.0029296875,
+      "reference_season": "2025/2026"
+    },
+    "Serie A": {
+      "matches": 760,
+      "goals_per_match": 2.4355263157894735,
+      "team_seasons": 40,
+      "goals_per_team_season": 46.275,
+      "xg_per_match": 2.354696127144914,
+      "shots_per_match": 22.285526315789475,
+      "sot_per_match": 6.988157894736842,
+      "corners_per_match": 7.764473684210526,
+      "fouls_per_match": 17.08421052631579,
+      "reference_goals_per_match_rounded_team_rates": 2.43,
+      "reference_goals_per_match_exact_table": 2.4263157894736844,
+      "reference_goals_per_team_season": 46.1,
+      "relative_goal_rate_error": 0.003796095444685399,
+      "reference_season": "2025/2026"
+    },
+    "Bundesliga": {
+      "matches": 612,
+      "goals_per_match": 3.44281045751634,
+      "team_seasons": 36,
+      "goals_per_team_season": 58.52777777777778,
+      "xg_per_match": 3.284268168647305,
+      "shots_per_match": 30.826797385620914,
+      "sot_per_match": 9.754901960784315,
+      "corners_per_match": 10.472222222222221,
+      "fouls_per_match": 24.179738562091504,
+      "reference_goals_per_match_rounded_team_rates": 3.2333333333333334,
+      "reference_goals_per_match_exact_table": 3.235294117647059,
+      "reference_goals_per_team_season": 55.0,
+      "relative_goal_rate_error": 0.06414141414141428,
+      "reference_season": "2025/2026"
+    },
+    "Ligue 1": {
+      "matches": 612,
+      "goals_per_match": 2.7908496732026142,
+      "team_seasons": 36,
+      "goals_per_team_season": 47.44444444444444,
+      "xg_per_match": 2.7806209370591284,
+      "shots_per_match": 26.694444444444443,
+      "sot_per_match": 8.202614379084967,
+      "corners_per_match": 9.173202614379084,
+      "fouls_per_match": 20.633986928104576,
+      "reference_goals_per_match_rounded_team_rates": 2.8333333333333335,
+      "reference_goals_per_match_exact_table": 2.820261437908497,
+      "reference_goals_per_team_season": 47.94444444444444,
+      "relative_goal_rate_error": -0.010428736964078866,
+      "reference_season": "2025/2026"
+    }
+  },
+  "opportunity_tails": {
+    "scope": "Big Five league-only goals/assists from all retained player ledgers, five leaders per season and metric",
+    "seasons": [
+      {
+        "seed": 17,
+        "year": 2026,
+        "league": "Bundesliga",
+        "observed_single_league_players": 416,
+        "top_scorers": [
+          {
+            "id": 1528,
+            "name": "Harry Kane",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 6.0,
+            "goals": 47.0,
+            "key_passes": 28.0,
+            "minutes": 2678.0,
+            "shots": 229.0,
+            "xg": 37.871698305010796,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.241032277493123,
+            "shots_per_90": 7.696041822255414,
+            "xg_per_shot": 0.16537859521838774,
+            "minutes_per_appearance": 78.76470588235294,
+            "full_team_season_goals": 127,
+            "goals_over_full_team_season_goals": 0.3700787401574803
+          },
+          {
+            "id": 1553,
+            "name": "Serhou Guirassy",
+            "position": "FWD",
+            "apps": 30.0,
+            "assists": 2.0,
+            "goals": 26.0,
+            "key_passes": 30.0,
+            "minutes": 2202.0,
+            "shots": 174.0,
+            "xg": 26.330786120146513,
+            "penalties": null,
+            "club_ids": [
+              61
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 0.9874372865801596,
+            "shots_per_90": 7.111716621253406,
+            "xg_per_shot": 0.1513263570123363,
+            "minutes_per_appearance": 73.4,
+            "full_team_season_goals": 84,
+            "goals_over_full_team_season_goals": 0.30952380952380953
+          },
+          {
+            "id": 1916,
+            "name": "Edin Džeko",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 3.0,
+            "goals": 26.0,
+            "key_passes": 37.0,
+            "minutes": 2790.0,
+            "shots": 147.0,
+            "xg": 21.094947297126055,
+            "penalties": null,
+            "club_ids": [
+              75
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.232522633680256,
+            "shots_per_90": 4.741935483870968,
+            "xg_per_shot": 0.14350304283759222,
+            "minutes_per_appearance": 84.54545454545455,
+            "full_team_season_goals": 53,
+            "goals_over_full_team_season_goals": 0.49056603773584906
+          },
+          {
+            "id": 1580,
+            "name": "Patrik Schick",
+            "position": "FWD",
+            "apps": 31.0,
+            "assists": 3.0,
+            "goals": 25.0,
+            "key_passes": 25.0,
+            "minutes": 2406.0,
+            "shots": 191.0,
+            "xg": 27.772364497184753,
+            "penalties": null,
+            "club_ids": [
+              62
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 0.9001754244776031,
+            "shots_per_90": 7.144638403990025,
+            "xg_per_shot": 0.1454050497234804,
+            "minutes_per_appearance": 77.61290322580645,
+            "full_team_season_goals": 71,
+            "goals_over_full_team_season_goals": 0.352112676056338
+          },
+          {
+            "id": 1629,
+            "name": "Jonathan Burkardt",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 4.0,
+            "goals": 23.0,
+            "key_passes": 41.0,
+            "minutes": 2811.0,
+            "shots": 154.0,
+            "xg": 19.279329866170883,
+            "penalties": null,
+            "club_ids": [
+              64
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.1929875239262187,
+            "shots_per_90": 4.930629669156883,
+            "xg_per_shot": 0.1251904536764343,
+            "minutes_per_appearance": 87.84375,
+            "full_team_season_goals": 74,
+            "goals_over_full_team_season_goals": 0.3108108108108108
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 1537,
+            "name": "Tom Bischof",
+            "position": "MID",
+            "apps": 24.0,
+            "assists": 15.0,
+            "goals": 8.0,
+            "key_passes": 63.0,
+            "minutes": 1721.0,
+            "shots": 47.0,
+            "xg": 5.6897788271307945,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.406030048453428,
+            "shots_per_90": 2.4578733294596167,
+            "xg_per_shot": 0.12105912398150627,
+            "minutes_per_appearance": 71.70833333333333,
+            "full_team_season_goals": 127,
+            "goals_over_full_team_season_goals": 0.06299212598425197
+          },
+          {
+            "id": 1557,
+            "name": "Joey Veerman",
+            "position": "MID",
+            "apps": 24.0,
+            "assists": 13.0,
+            "goals": 3.0,
+            "key_passes": 60.0,
+            "minutes": 1736.0,
+            "shots": 29.0,
+            "xg": 2.8109172377735376,
+            "penalties": null,
+            "club_ids": [
+              61
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.0672672818984277,
+            "shots_per_90": 1.5034562211981566,
+            "xg_per_shot": 0.09692818061288061,
+            "minutes_per_appearance": 72.33333333333333,
+            "full_team_season_goals": 84,
+            "goals_over_full_team_season_goals": 0.03571428571428571
+          },
+          {
+            "id": 1533,
+            "name": "Jamal Musiala",
+            "position": "MID",
+            "apps": 21.0,
+            "assists": 11.0,
+            "goals": 12.0,
+            "key_passes": 62.0,
+            "minutes": 1584.0,
+            "shots": 71.0,
+            "xg": 9.100764982402325,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.318570474372624,
+            "shots_per_90": 4.034090909090909,
+            "xg_per_shot": 0.1281797884845398,
+            "minutes_per_appearance": 75.42857142857143,
+            "full_team_season_goals": 127,
+            "goals_over_full_team_season_goals": 0.09448818897637795
+          },
+          {
+            "id": 1585,
+            "name": "Malik Tillman",
+            "position": "MID",
+            "apps": 18.0,
+            "assists": 11.0,
+            "goals": 2.0,
+            "key_passes": 48.0,
+            "minutes": 1386.0,
+            "shots": 31.0,
+            "xg": 3.3436853922903538,
+            "penalties": null,
+            "club_ids": [
+              62
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 0.5981423983881576,
+            "shots_per_90": 2.012987012987013,
+            "xg_per_shot": 0.10786081910614044,
+            "minutes_per_appearance": 77.0,
+            "full_team_season_goals": 71,
+            "goals_over_full_team_season_goals": 0.028169014084507043
+          },
+          {
+            "id": 1621,
+            "name": "Brajan Gruda",
+            "position": "MID",
+            "apps": 27.0,
+            "assists": 11.0,
+            "goals": 7.0,
+            "key_passes": 76.0,
+            "minutes": 2055.0,
+            "shots": 49.0,
+            "xg": 6.915783625096083,
+            "penalties": null,
+            "club_ids": [
+              63
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.012177416106298,
+            "shots_per_90": 2.145985401459854,
+            "xg_per_shot": 0.1411384413284915,
+            "minutes_per_appearance": 76.11111111111111,
+            "full_team_season_goals": 54,
+            "goals_over_full_team_season_goals": 0.12962962962962962
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2026,
+        "league": "La Liga",
+        "observed_single_league_players": 459,
+        "top_scorers": [
+          {
+            "id": 513,
+            "name": "Kylian Mbappé",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 10.0,
+            "goals": 30.0,
+            "key_passes": 37.0,
+            "minutes": 2411.0,
+            "shots": 140.0,
+            "xg": 22.56462822854519,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.329514481521515,
+            "shots_per_90": 5.226047283284944,
+            "xg_per_shot": 0.16117591591817992,
+            "minutes_per_appearance": 75.34375,
+            "full_team_season_goals": 107,
+            "goals_over_full_team_season_goals": 0.2803738317757009
+          },
+          {
+            "id": 771,
+            "name": "Ante Budimir",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 1.0,
+            "goals": 30.0,
+            "key_passes": 19.0,
+            "minutes": 2930.0,
+            "shots": 171.0,
+            "xg": 21.377691633999348,
+            "penalties": null,
+            "club_ids": [
+              30
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.4033320581857223,
+            "shots_per_90": 5.252559726962457,
+            "xg_per_shot": 0.1250157405497038,
+            "minutes_per_appearance": 79.1891891891892,
+            "full_team_season_goals": 57,
+            "goals_over_full_team_season_goals": 0.5263157894736842
+          },
+          {
+            "id": 666,
+            "name": "Oyarzabal",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 3.0,
+            "goals": 21.0,
+            "key_passes": 26.0,
+            "minutes": 3033.0,
+            "shots": 144.0,
+            "xg": 21.01812059432268,
+            "penalties": null,
+            "club_ids": [
+              26
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 0.9991378584854264,
+            "shots_per_90": 4.27299703264095,
+            "xg_per_shot": 0.14595917079390752,
+            "minutes_per_appearance": 81.97297297297297,
+            "full_team_season_goals": 62,
+            "goals_over_full_team_season_goals": 0.3387096774193548
+          },
+          {
+            "id": 540,
+            "name": "Raphinha",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 6.0,
+            "goals": 20.0,
+            "key_passes": 49.0,
+            "minutes": 3032.0,
+            "shots": 133.0,
+            "xg": 19.49666204303503,
+            "penalties": null,
+            "club_ids": [
+              21
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.025816622140444,
+            "shots_per_90": 3.9478891820580473,
+            "xg_per_shot": 0.1465914439325942,
+            "minutes_per_appearance": 86.62857142857143,
+            "full_team_season_goals": 85,
+            "goals_over_full_team_season_goals": 0.23529411764705882
+          },
+          {
+            "id": 619,
+            "name": "Antony",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 6.0,
+            "goals": 20.0,
+            "key_passes": 56.0,
+            "minutes": 3132.0,
+            "shots": 111.0,
+            "xg": 16.090547047555447,
+            "penalties": null,
+            "club_ids": [
+              24
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.242965819676,
+            "shots_per_90": 3.189655172413793,
+            "xg_per_shot": 0.14495988331131032,
+            "minutes_per_appearance": 87.0,
+            "full_team_season_goals": 55,
+            "goals_over_full_team_season_goals": 0.36363636363636365
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 550,
+            "name": "Dani Olmo",
+            "position": "MID",
+            "apps": 38.0,
+            "assists": 14.0,
+            "goals": 12.0,
+            "key_passes": 67.0,
+            "minutes": 2483.0,
+            "shots": 84.0,
+            "xg": 10.816780844703317,
+            "penalties": null,
+            "club_ids": [
+              21
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.109387365084324,
+            "shots_per_90": 3.044703987112364,
+            "xg_per_shot": 0.12877120053218233,
+            "minutes_per_appearance": 65.34210526315789,
+            "full_team_season_goals": 85,
+            "goals_over_full_team_season_goals": 0.1411764705882353
+          },
+          {
+            "id": 514,
+            "name": "Jude Bellingham",
+            "position": "MID",
+            "apps": 27.0,
+            "assists": 11.0,
+            "goals": 4.0,
+            "key_passes": 51.0,
+            "minutes": 2192.0,
+            "shots": 40.0,
+            "xg": 3.7498875558376312,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.0666986517430388,
+            "shots_per_90": 1.6423357664233578,
+            "xg_per_shot": 0.09374718889594078,
+            "minutes_per_appearance": 81.18518518518519,
+            "full_team_season_goals": 107,
+            "goals_over_full_team_season_goals": 0.037383177570093455
+          },
+          {
+            "id": 534,
+            "name": "Brahim",
+            "position": "MID",
+            "apps": 27.0,
+            "assists": 11.0,
+            "goals": 9.0,
+            "key_passes": 61.0,
+            "minutes": 2240.0,
+            "shots": 40.0,
+            "xg": 5.985453613102436,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.5036454347083372,
+            "shots_per_90": 1.6071428571428572,
+            "xg_per_shot": 0.1496363403275609,
+            "minutes_per_appearance": 82.96296296296296,
+            "full_team_season_goals": 107,
+            "goals_over_full_team_season_goals": 0.08411214953271028
+          },
+          {
+            "id": 720,
+            "name": "Isi",
+            "position": "MID",
+            "apps": 25.0,
+            "assists": 11.0,
+            "goals": 4.0,
+            "key_passes": 60.0,
+            "minutes": 1970.0,
+            "shots": 38.0,
+            "xg": 4.292122878134251,
+            "penalties": null,
+            "club_ids": [
+              28
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 0.9319397681686984,
+            "shots_per_90": 1.736040609137056,
+            "xg_per_shot": 0.11295060205616449,
+            "minutes_per_appearance": 78.8,
+            "full_team_season_goals": 60,
+            "goals_over_full_team_season_goals": 0.06666666666666667
+          },
+          {
+            "id": 513,
+            "name": "Kylian Mbappé",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 10.0,
+            "goals": 30.0,
+            "key_passes": 37.0,
+            "minutes": 2411.0,
+            "shots": 140.0,
+            "xg": 22.56462822854519,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.329514481521515,
+            "shots_per_90": 5.226047283284944,
+            "xg_per_shot": 0.16117591591817992,
+            "minutes_per_appearance": 75.34375,
+            "full_team_season_goals": 107,
+            "goals_over_full_team_season_goals": 0.2803738317757009
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2026,
+        "league": "Ligue 1",
+        "observed_single_league_players": 414,
+        "top_scorers": [
+          {
+            "id": 2097,
+            "name": "Estéban Lepaul",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 3.0,
+            "goals": 24.0,
+            "key_passes": 15.0,
+            "minutes": 2524.0,
+            "shots": 160.0,
+            "xg": 21.02388460934162,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.141558776884458,
+            "shots_per_90": 5.705229793977813,
+            "xg_per_shot": 0.13139927880838514,
+            "minutes_per_appearance": 78.875,
+            "full_team_season_goals": 72,
+            "goals_over_full_team_season_goals": 0.3333333333333333
+          },
+          {
+            "id": 1993,
+            "name": "Ousmane Dembélé",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 3.0,
+            "goals": 23.0,
+            "key_passes": 48.0,
+            "minutes": 2511.0,
+            "shots": 140.0,
+            "xg": 19.886189192533493,
+            "penalties": null,
+            "club_ids": [
+              78
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.1565815741427032,
+            "shots_per_90": 5.017921146953405,
+            "xg_per_shot": 0.14204420851809638,
+            "minutes_per_appearance": 78.46875,
+            "full_team_season_goals": 67,
+            "goals_over_full_team_season_goals": 0.34328358208955223
+          },
+          {
+            "id": 2071,
+            "name": "Amine Gouiri",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 4.0,
+            "goals": 19.0,
+            "key_passes": 31.0,
+            "minutes": 2748.0,
+            "shots": 139.0,
+            "xg": 21.052407175302505,
+            "penalties": null,
+            "club_ids": [
+              81
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.902509620006292,
+            "shots_per_90": 4.5524017467248905,
+            "xg_per_shot": 0.151456166728795,
+            "minutes_per_appearance": 85.875,
+            "full_team_season_goals": 69,
+            "goals_over_full_team_season_goals": 0.2753623188405797
+          },
+          {
+            "id": 2302,
+            "name": "Ludovic Ajorque",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 1.0,
+            "goals": 16.0,
+            "key_passes": 27.0,
+            "minutes": 3010.0,
+            "shots": 120.0,
+            "xg": 16.063958128914237,
+            "penalties": null,
+            "club_ids": [
+              90
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.996018532394011,
+            "shots_per_90": 3.5880398671096345,
+            "xg_per_shot": 0.13386631774095198,
+            "minutes_per_appearance": 88.52941176470588,
+            "full_team_season_goals": 41,
+            "goals_over_full_team_season_goals": 0.3902439024390244
+          },
+          {
+            "id": 2121,
+            "name": "Matias Fernandez-Pardo",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 3.0,
+            "goals": 15.0,
+            "key_passes": 45.0,
+            "minutes": 2805.0,
+            "shots": 114.0,
+            "xg": 13.571318723261356,
+            "penalties": null,
+            "club_ids": [
+              83
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.105272104050572,
+            "shots_per_90": 3.657754010695187,
+            "xg_per_shot": 0.11904665546720489,
+            "minutes_per_appearance": 85.0,
+            "full_team_season_goals": 58,
+            "goals_over_full_team_season_goals": 0.25862068965517243
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 2147,
+            "name": "Florian Thauvin",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 21.0,
+            "goals": 11.0,
+            "key_passes": 102.0,
+            "minutes": 2904.0,
+            "shots": 98.0,
+            "xg": 11.278624821454287,
+            "penalties": null,
+            "club_ids": [
+              84
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.9752962062427785,
+            "shots_per_90": 3.0371900826446283,
+            "xg_per_shot": 0.1150880083821866,
+            "minutes_per_appearance": 88.0,
+            "full_team_season_goals": 56,
+            "goals_over_full_team_season_goals": 0.19642857142857142
+          },
+          {
+            "id": 2098,
+            "name": "Valentin Rongier",
+            "position": "MID",
+            "apps": 29.0,
+            "assists": 11.0,
+            "goals": 3.0,
+            "key_passes": 65.0,
+            "minutes": 2407.0,
+            "shots": 38.0,
+            "xg": 4.20556128770113,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.7133411677469285,
+            "shots_per_90": 1.4208558371416702,
+            "xg_per_shot": 0.1106726654658192,
+            "minutes_per_appearance": 83.0,
+            "full_team_season_goals": 72,
+            "goals_over_full_team_season_goals": 0.041666666666666664
+          },
+          {
+            "id": 2104,
+            "name": "Ludovic Blas",
+            "position": "MID",
+            "apps": 33.0,
+            "assists": 11.0,
+            "goals": 5.0,
+            "key_passes": 43.0,
+            "minutes": 1944.0,
+            "shots": 57.0,
+            "xg": 4.513940067961812,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.107679748671909,
+            "shots_per_90": 2.638888888888889,
+            "xg_per_shot": 0.0791919310168739,
+            "minutes_per_appearance": 58.90909090909091,
+            "full_team_season_goals": 72,
+            "goals_over_full_team_season_goals": 0.06944444444444445
+          },
+          {
+            "id": 2079,
+            "name": "Himad Abdelli",
+            "position": "MID",
+            "apps": 23.0,
+            "assists": 9.0,
+            "goals": 1.0,
+            "key_passes": 38.0,
+            "minutes": 1571.0,
+            "shots": 17.0,
+            "xg": 1.5230483505874872,
+            "penalties": null,
+            "club_ids": [
+              81
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.6565779737815078,
+            "shots_per_90": 0.973901973265436,
+            "xg_per_shot": 0.08959107944632277,
+            "minutes_per_appearance": 68.30434782608695,
+            "full_team_season_goals": 69,
+            "goals_over_full_team_season_goals": 0.014492753623188406
+          },
+          {
+            "id": 2103,
+            "name": "Mousa Al Tamari",
+            "position": "MID",
+            "apps": 28.0,
+            "assists": 9.0,
+            "goals": 12.0,
+            "key_passes": 48.0,
+            "minutes": 2230.0,
+            "shots": 58.0,
+            "xg": 7.985572636127472,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.5027100180281232,
+            "shots_per_90": 2.3408071748878925,
+            "xg_per_shot": 0.137682286829784,
+            "minutes_per_appearance": 79.64285714285714,
+            "full_team_season_goals": 72,
+            "goals_over_full_team_season_goals": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2026,
+        "league": "Premier League",
+        "observed_single_league_players": 461,
+        "top_scorers": [
+          {
+            "id": 26,
+            "name": "Erling Haaland",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 1.0,
+            "goals": 23.0,
+            "key_passes": 22.0,
+            "minutes": 2990.0,
+            "shots": 135.0,
+            "xg": 20.5617994107306,
+            "penalties": null,
+            "club_ids": [
+              1
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.1185791447803433,
+            "shots_per_90": 4.063545150501672,
+            "xg_per_shot": 0.15230962526467112,
+            "minutes_per_appearance": 80.8108108108108,
+            "full_team_season_goals": 55,
+            "goals_over_full_team_season_goals": 0.41818181818181815
+          },
+          {
+            "id": 329,
+            "name": "Promise David",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 1.0,
+            "goals": 23.0,
+            "key_passes": 27.0,
+            "minutes": 2932.0,
+            "shots": 121.0,
+            "xg": 17.3631880171597,
+            "penalties": null,
+            "club_ids": [
+              12
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.3246415334136536,
+            "shots_per_90": 3.7141882673942703,
+            "xg_per_shot": 0.143497421629419,
+            "minutes_per_appearance": 81.44444444444444,
+            "full_team_season_goals": 80,
+            "goals_over_full_team_season_goals": 0.2875
+          },
+          {
+            "id": 338,
+            "name": "Harry Wilson",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 3.0,
+            "goals": 20.0,
+            "key_passes": 31.0,
+            "minutes": 2885.0,
+            "shots": 112.0,
+            "xg": 13.08043447509408,
+            "penalties": null,
+            "club_ids": [
+              13
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.5290011993165198,
+            "shots_per_90": 3.4939341421143846,
+            "xg_per_shot": 0.11678959352762572,
+            "minutes_per_appearance": 87.42424242424242,
+            "full_team_season_goals": 41,
+            "goals_over_full_team_season_goals": 0.4878048780487805
+          },
+          {
+            "id": 80,
+            "name": "Alexander Isak",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 2.0,
+            "goals": 19.0,
+            "key_passes": 17.0,
+            "minutes": 2858.0,
+            "shots": 123.0,
+            "xg": 16.35830231383443,
+            "penalties": null,
+            "club_ids": [
+              3
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.1614897215789595,
+            "shots_per_90": 3.87333799860042,
+            "xg_per_shot": 0.13299432775475145,
+            "minutes_per_appearance": 81.65714285714286,
+            "full_team_season_goals": 62,
+            "goals_over_full_team_season_goals": 0.3064516129032258
+          },
+          {
+            "id": 210,
+            "name": "Ollie Watkins",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 3.0,
+            "goals": 19.0,
+            "key_passes": 22.0,
+            "minutes": 3136.0,
+            "shots": 116.0,
+            "xg": 13.636001443490386,
+            "penalties": null,
+            "club_ids": [
+              8
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.3933703423792392,
+            "shots_per_90": 3.329081632653061,
+            "xg_per_shot": 0.11755173658181367,
+            "minutes_per_appearance": 87.11111111111111,
+            "full_team_season_goals": 50,
+            "goals_over_full_team_season_goals": 0.38
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 321,
+            "name": "Jack Hinshelwood",
+            "position": "MID",
+            "apps": 29.0,
+            "assists": 12.0,
+            "goals": 0.0,
+            "key_passes": 53.0,
+            "minutes": 2066.0,
+            "shots": 19.0,
+            "xg": 2.1221514232456684,
+            "penalties": null,
+            "club_ids": [
+              12
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 0.0,
+            "shots_per_90": 0.8276863504356244,
+            "xg_per_shot": 0.11169218017082465,
+            "minutes_per_appearance": 71.24137931034483,
+            "full_team_season_goals": 80,
+            "goals_over_full_team_season_goals": 0.0
+          },
+          {
+            "id": 148,
+            "name": "Archie Gray",
+            "position": "MID",
+            "apps": 38.0,
+            "assists": 10.0,
+            "goals": 3.0,
+            "key_passes": 57.0,
+            "minutes": 3095.0,
+            "shots": 31.0,
+            "xg": 1.9615352749824524,
+            "penalties": null,
+            "club_ids": [
+              5
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.5294142492680065,
+            "shots_per_90": 0.901453957996769,
+            "xg_per_shot": 0.06327533145104686,
+            "minutes_per_appearance": 81.44736842105263,
+            "full_team_season_goals": 74,
+            "goals_over_full_team_season_goals": 0.04054054054054054
+          },
+          {
+            "id": 261,
+            "name": "Granit Xhaka",
+            "position": "MID",
+            "apps": 30.0,
+            "assists": 10.0,
+            "goals": 2.0,
+            "key_passes": 62.0,
+            "minutes": 2474.0,
+            "shots": 22.0,
+            "xg": 1.7961715329438448,
+            "penalties": null,
+            "club_ids": [
+              10
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.1134793995549463,
+            "shots_per_90": 0.8003233629749393,
+            "xg_per_shot": 0.08164416058835658,
+            "minutes_per_appearance": 82.46666666666667,
+            "full_team_season_goals": 48,
+            "goals_over_full_team_season_goals": 0.041666666666666664
+          },
+          {
+            "id": 312,
+            "name": "Pascal Groß",
+            "position": "MID",
+            "apps": 28.0,
+            "assists": 10.0,
+            "goals": 3.0,
+            "key_passes": 63.0,
+            "minutes": 2169.0,
+            "shots": 29.0,
+            "xg": 3.4115941282361746,
+            "penalties": null,
+            "club_ids": [
+              12
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 0.8793543098138193,
+            "shots_per_90": 1.2033195020746887,
+            "xg_per_shot": 0.11764117683573015,
+            "minutes_per_appearance": 77.46428571428571,
+            "full_team_season_goals": 80,
+            "goals_over_full_team_season_goals": 0.0375
+          },
+          {
+            "id": 376,
+            "name": "Callum Hudson-Odoi",
+            "position": "MID",
+            "apps": 35.0,
+            "assists": 10.0,
+            "goals": 3.0,
+            "key_passes": 52.0,
+            "minutes": 1867.0,
+            "shots": 32.0,
+            "xg": 3.215723767876625,
+            "penalties": null,
+            "club_ids": [
+              14
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 0.9329159519136591,
+            "shots_per_90": 1.5425816818425282,
+            "xg_per_shot": 0.10049136774614453,
+            "minutes_per_appearance": 53.34285714285714,
+            "full_team_season_goals": 50,
+            "goals_over_full_team_season_goals": 0.06
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2026,
+        "league": "Serie A",
+        "observed_single_league_players": 454,
+        "top_scorers": [
+          {
+            "id": 1018,
+            "name": "Lautaro Martínez",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 3.0,
+            "goals": 31.0,
+            "key_passes": 28.0,
+            "minutes": 2750.0,
+            "shots": 155.0,
+            "xg": 22.0135695040226,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.4082223237051714,
+            "shots_per_90": 5.072727272727272,
+            "xg_per_shot": 0.14202302905821032,
+            "minutes_per_appearance": 83.33333333333333,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.36046511627906974
+          },
+          {
+            "id": 1047,
+            "name": "Jonathan David",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 0.0,
+            "goals": 20.0,
+            "key_passes": 19.0,
+            "minutes": 2823.0,
+            "shots": 123.0,
+            "xg": 15.7035181671381,
+            "penalties": null,
+            "club_ids": [
+              41
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.2735999530253619,
+            "shots_per_90": 3.9213602550478215,
+            "xg_per_shot": 0.12767087940762684,
+            "minutes_per_appearance": 83.02941176470588,
+            "full_team_season_goals": 79,
+            "goals_over_full_team_season_goals": 0.25316455696202533
+          },
+          {
+            "id": 1352,
+            "name": "Daniel Maldini",
+            "position": "FWD",
+            "apps": 26.0,
+            "assists": 4.0,
+            "goals": 17.0,
+            "key_passes": 25.0,
+            "minutes": 2228.0,
+            "shots": 72.0,
+            "xg": 10.37218271382153,
+            "penalties": null,
+            "club_ids": [
+              53
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.6389992800017417,
+            "shots_per_90": 2.9084380610412928,
+            "xg_per_shot": 0.14405809324752125,
+            "minutes_per_appearance": 85.6923076923077,
+            "full_team_season_goals": 46,
+            "goals_over_full_team_season_goals": 0.3695652173913043
+          },
+          {
+            "id": 1022,
+            "name": "Marcus Thuram",
+            "position": "FWD",
+            "apps": 30.0,
+            "assists": 8.0,
+            "goals": 16.0,
+            "key_passes": 27.0,
+            "minutes": 2524.0,
+            "shots": 97.0,
+            "xg": 12.959862478077412,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.2345810016939,
+            "shots_per_90": 3.458795562599049,
+            "xg_per_shot": 0.13360682967090115,
+            "minutes_per_appearance": 84.13333333333334,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.18604651162790697
+          },
+          {
+            "id": 1070,
+            "name": "Rafael Leão",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 4.0,
+            "goals": 16.0,
+            "key_passes": 42.0,
+            "minutes": 2973.0,
+            "shots": 121.0,
+            "xg": 15.84076870046556,
+            "penalties": null,
+            "club_ids": [
+              42
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.0100519932173342,
+            "shots_per_90": 3.6629667003027246,
+            "xg_per_shot": 0.1309154438055005,
+            "minutes_per_appearance": 84.94285714285714,
+            "full_team_season_goals": 74,
+            "goals_over_full_team_season_goals": 0.21621621621621623
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 1027,
+            "name": "Petar Sučić",
+            "position": "MID",
+            "apps": 28.0,
+            "assists": 13.0,
+            "goals": 3.0,
+            "key_passes": 54.0,
+            "minutes": 2109.0,
+            "shots": 20.0,
+            "xg": 2.4906158708035946,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.2045213536008077,
+            "shots_per_90": 0.8534850640113798,
+            "xg_per_shot": 0.12453079354017974,
+            "minutes_per_appearance": 75.32142857142857,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.03488372093023256
+          },
+          {
+            "id": 1176,
+            "name": "Nicolò Rovella",
+            "position": "MID",
+            "apps": 33.0,
+            "assists": 11.0,
+            "goals": 1.0,
+            "key_passes": 74.0,
+            "minutes": 2675.0,
+            "shots": 25.0,
+            "xg": 2.745259176939726,
+            "penalties": null,
+            "club_ids": [
+              46
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.3642643319071785,
+            "shots_per_90": 0.8411214953271028,
+            "xg_per_shot": 0.10981036707758904,
+            "minutes_per_appearance": 81.06060606060606,
+            "full_team_season_goals": 58,
+            "goals_over_full_team_season_goals": 0.017241379310344827
+          },
+          {
+            "id": 1050,
+            "name": "Douglas Luiz",
+            "position": "MID",
+            "apps": 32.0,
+            "assists": 10.0,
+            "goals": 3.0,
+            "key_passes": 58.0,
+            "minutes": 2435.0,
+            "shots": 26.0,
+            "xg": 3.1336803659796715,
+            "penalties": null,
+            "club_ids": [
+              41
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.957340778137122,
+            "shots_per_90": 0.9609856262833676,
+            "xg_per_shot": 0.12052616792229506,
+            "minutes_per_appearance": 76.09375,
+            "full_team_season_goals": 79,
+            "goals_over_full_team_season_goals": 0.0379746835443038
+          },
+          {
+            "id": 1022,
+            "name": "Marcus Thuram",
+            "position": "FWD",
+            "apps": 30.0,
+            "assists": 8.0,
+            "goals": 16.0,
+            "key_passes": 27.0,
+            "minutes": 2524.0,
+            "shots": 97.0,
+            "xg": 12.959862478077412,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.2345810016939,
+            "shots_per_90": 3.458795562599049,
+            "xg_per_shot": 0.13360682967090115,
+            "minutes_per_appearance": 84.13333333333334,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.18604651162790697
+          },
+          {
+            "id": 1044,
+            "name": "Manuel Locatelli",
+            "position": "MID",
+            "apps": 30.0,
+            "assists": 8.0,
+            "goals": 5.0,
+            "key_passes": 64.0,
+            "minutes": 2162.0,
+            "shots": 25.0,
+            "xg": 2.036614151671529,
+            "penalties": null,
+            "club_ids": [
+              41
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 2.4550551197419033,
+            "shots_per_90": 1.0407030527289547,
+            "xg_per_shot": 0.08146456606686116,
+            "minutes_per_appearance": 72.06666666666666,
+            "full_team_season_goals": 79,
+            "goals_over_full_team_season_goals": 0.06329113924050633
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2027,
+        "league": "Bundesliga",
+        "observed_single_league_players": 360,
+        "top_scorers": [
+          {
+            "id": 1528,
+            "name": "Harry Kane",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 2.0,
+            "goals": 36.0,
+            "key_passes": 26.0,
+            "minutes": 2619.0,
+            "shots": 198.0,
+            "xg": 26.803117781877518,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.343127329177384,
+            "shots_per_90": 6.804123711340206,
+            "xg_per_shot": 0.13536928172665413,
+            "minutes_per_appearance": 81.84375,
+            "full_team_season_goals": 117,
+            "goals_over_full_team_season_goals": 0.3076923076923077
+          },
+          {
+            "id": 1553,
+            "name": "Serhou Guirassy",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 3.0,
+            "goals": 26.0,
+            "key_passes": 33.0,
+            "minutes": 2710.0,
+            "shots": 137.0,
+            "xg": 18.670339012518525,
+            "penalties": null,
+            "club_ids": [
+              61
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.3925831760508962,
+            "shots_per_90": 4.549815498154982,
+            "xg_per_shot": 0.13627984680670457,
+            "minutes_per_appearance": 79.70588235294117,
+            "full_team_season_goals": 85,
+            "goals_over_full_team_season_goals": 0.3058823529411765
+          },
+          {
+            "id": 11824,
+            "name": "Danilo Diego Ribeiro",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 1.0,
+            "goals": 25.0,
+            "key_passes": 11.0,
+            "minutes": 2815.0,
+            "shots": 132.0,
+            "xg": 18.036018066108227,
+            "penalties": null,
+            "club_ids": [
+              61
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.3861152671485677,
+            "shots_per_90": 4.220248667850799,
+            "xg_per_shot": 0.1366365005008199,
+            "minutes_per_appearance": 82.79411764705883,
+            "full_team_season_goals": 85,
+            "goals_over_full_team_season_goals": 0.29411764705882354
+          },
+          {
+            "id": 83,
+            "name": "Hugo Ekitiké",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 3.0,
+            "goals": 24.0,
+            "key_passes": 19.0,
+            "minutes": 2663.0,
+            "shots": 137.0,
+            "xg": 20.95217151194811,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.1454659955563007,
+            "shots_per_90": 4.630116410063838,
+            "xg_per_shot": 0.15293555848137305,
+            "minutes_per_appearance": 80.6969696969697,
+            "full_team_season_goals": 117,
+            "goals_over_full_team_season_goals": 0.20512820512820512
+          },
+          {
+            "id": 1610,
+            "name": "Rômulo",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 5.0,
+            "goals": 23.0,
+            "key_passes": 37.0,
+            "minutes": 2715.0,
+            "shots": 143.0,
+            "xg": 21.193711491301656,
+            "penalties": null,
+            "club_ids": [
+              63
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.085227569009783,
+            "shots_per_90": 4.740331491712707,
+            "xg_per_shot": 0.14820777266644514,
+            "minutes_per_appearance": 79.8529411764706,
+            "full_team_season_goals": 87,
+            "goals_over_full_team_season_goals": 0.26436781609195403
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 106,
+            "name": "Marcus Rashford",
+            "position": "FWD",
+            "apps": 31.0,
+            "assists": 15.0,
+            "goals": 14.0,
+            "key_passes": 54.0,
+            "minutes": 2564.0,
+            "shots": 72.0,
+            "xg": 9.13973705843091,
+            "penalties": null,
+            "club_ids": [
+              61
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.5317727315892269,
+            "shots_per_90": 2.5273010920436816,
+            "xg_per_shot": 0.12694079247820708,
+            "minutes_per_appearance": 82.70967741935483,
+            "full_team_season_goals": 85,
+            "goals_over_full_team_season_goals": 0.16470588235294117
+          },
+          {
+            "id": 1537,
+            "name": "Tom Bischof",
+            "position": "MID",
+            "apps": 23.0,
+            "assists": 14.0,
+            "goals": 4.0,
+            "key_passes": 70.0,
+            "minutes": 1700.0,
+            "shots": 35.0,
+            "xg": 3.920344339683652,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.0203185366933294,
+            "shots_per_90": 1.8529411764705883,
+            "xg_per_shot": 0.11200983827667577,
+            "minutes_per_appearance": 73.91304347826087,
+            "full_team_season_goals": 117,
+            "goals_over_full_team_season_goals": 0.03418803418803419
+          },
+          {
+            "id": 1615,
+            "name": "Assan Ouédraogo",
+            "position": "MID",
+            "apps": 32.0,
+            "assists": 13.0,
+            "goals": 5.0,
+            "key_passes": 108.0,
+            "minutes": 2751.0,
+            "shots": 68.0,
+            "xg": 7.234683897346258,
+            "penalties": null,
+            "club_ids": [
+              63
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 0.6911151988041995,
+            "shots_per_90": 2.2246455834242096,
+            "xg_per_shot": 0.10639241025509204,
+            "minutes_per_appearance": 85.96875,
+            "full_team_season_goals": 87,
+            "goals_over_full_team_season_goals": 0.05747126436781609
+          },
+          {
+            "id": 1545,
+            "name": "Lennart Karl",
+            "position": "MID",
+            "apps": 31.0,
+            "assists": 12.0,
+            "goals": 4.0,
+            "key_passes": 78.0,
+            "minutes": 1911.0,
+            "shots": 45.0,
+            "xg": 3.967474739998579,
+            "penalties": null,
+            "club_ids": [
+              60
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 1.0081979753200476,
+            "shots_per_90": 2.119309262166405,
+            "xg_per_shot": 0.08816610533330176,
+            "minutes_per_appearance": 61.645161290322584,
+            "full_team_season_goals": 117,
+            "goals_over_full_team_season_goals": 0.03418803418803419
+          },
+          {
+            "id": 1609,
+            "name": "Arthur Vermeeren",
+            "position": "MID",
+            "apps": 30.0,
+            "assists": 12.0,
+            "goals": 5.0,
+            "key_passes": 96.0,
+            "minutes": 2525.0,
+            "shots": 43.0,
+            "xg": 5.1093316571787,
+            "penalties": null,
+            "club_ids": [
+              63
+            ],
+            "observed_leagues": [
+              "Bundesliga"
+            ],
+            "goals_per_xg": 0.9786015736470959,
+            "shots_per_90": 1.5326732673267327,
+            "xg_per_shot": 0.11882166644601627,
+            "minutes_per_appearance": 84.16666666666667,
+            "full_team_season_goals": 87,
+            "goals_over_full_team_season_goals": 0.05747126436781609
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2027,
+        "league": "La Liga",
+        "observed_single_league_players": 405,
+        "top_scorers": [
+          {
+            "id": 513,
+            "name": "Kylian Mbappé",
+            "position": "FWD",
+            "apps": 38.0,
+            "assists": 3.0,
+            "goals": 27.0,
+            "key_passes": 40.0,
+            "minutes": 2967.0,
+            "shots": 160.0,
+            "xg": 21.000938422977924,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.2856568338135916,
+            "shots_per_90": 4.853387259858443,
+            "xg_per_shot": 0.13125586514361204,
+            "minutes_per_appearance": 78.07894736842105,
+            "full_team_season_goals": 73,
+            "goals_over_full_team_season_goals": 0.3698630136986301
+          },
+          {
+            "id": 666,
+            "name": "Oyarzabal",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 3.0,
+            "goals": 27.0,
+            "key_passes": 24.0,
+            "minutes": 3033.0,
+            "shots": 149.0,
+            "xg": 20.063452139496803,
+            "penalties": null,
+            "club_ids": [
+              26
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.3457305259471248,
+            "shots_per_90": 4.421364985163205,
+            "xg_per_shot": 0.13465404120467653,
+            "minutes_per_appearance": 81.97297297297297,
+            "full_team_season_goals": 63,
+            "goals_over_full_team_season_goals": 0.42857142857142855
+          },
+          {
+            "id": 540,
+            "name": "Raphinha",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 11.0,
+            "goals": 21.0,
+            "key_passes": 96.0,
+            "minutes": 3116.0,
+            "shots": 152.0,
+            "xg": 19.914549976587296,
+            "penalties": null,
+            "club_ids": [
+              21
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.0545053754510558,
+            "shots_per_90": 4.390243902439025,
+            "xg_per_shot": 0.13101677616175852,
+            "minutes_per_appearance": 86.55555555555556,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.2441860465116279
+          },
+          {
+            "id": 894,
+            "name": "Lucas Boyé",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 2.0,
+            "goals": 19.0,
+            "key_passes": 21.0,
+            "minutes": 3311.0,
+            "shots": 157.0,
+            "xg": 18.09206423908472,
+            "penalties": null,
+            "club_ids": [
+              35
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.0501841994875214,
+            "shots_per_90": 4.267592872244035,
+            "xg_per_shot": 0.11523607795595363,
+            "minutes_per_appearance": 89.48648648648648,
+            "full_team_season_goals": 36,
+            "goals_over_full_team_season_goals": 0.5277777777777778
+          },
+          {
+            "id": 645,
+            "name": "Gerard Moreno",
+            "position": "FWD",
+            "apps": 29.0,
+            "assists": 2.0,
+            "goals": 18.0,
+            "key_passes": 14.0,
+            "minutes": 2464.0,
+            "shots": 102.0,
+            "xg": 14.768022684380412,
+            "penalties": null,
+            "club_ids": [
+              25
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.2188496987506614,
+            "shots_per_90": 3.7256493506493507,
+            "xg_per_shot": 0.1447845361213766,
+            "minutes_per_appearance": 84.96551724137932,
+            "full_team_season_goals": 55,
+            "goals_over_full_team_season_goals": 0.32727272727272727
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 647,
+            "name": "Moleiro",
+            "position": "MID",
+            "apps": 27.0,
+            "assists": 13.0,
+            "goals": 3.0,
+            "key_passes": 71.0,
+            "minutes": 2375.0,
+            "shots": 36.0,
+            "xg": 3.9871145375072956,
+            "penalties": null,
+            "club_ids": [
+              25
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 0.7524238322673243,
+            "shots_per_90": 1.3642105263157895,
+            "xg_per_shot": 0.11075318159742488,
+            "minutes_per_appearance": 87.96296296296296,
+            "full_team_season_goals": 55,
+            "goals_over_full_team_season_goals": 0.05454545454545454
+          },
+          {
+            "id": 518,
+            "name": "Yan Diomande",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 11.0,
+            "goals": 12.0,
+            "key_passes": 50.0,
+            "minutes": 2699.0,
+            "shots": 98.0,
+            "xg": 10.253686785697937,
+            "penalties": null,
+            "club_ids": [
+              20
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.1703107624408675,
+            "shots_per_90": 3.2678769914783254,
+            "xg_per_shot": 0.10462945699691772,
+            "minutes_per_appearance": 84.34375,
+            "full_team_season_goals": 73,
+            "goals_over_full_team_season_goals": 0.1643835616438356
+          },
+          {
+            "id": 540,
+            "name": "Raphinha",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 11.0,
+            "goals": 21.0,
+            "key_passes": 96.0,
+            "minutes": 3116.0,
+            "shots": 152.0,
+            "xg": 19.914549976587296,
+            "penalties": null,
+            "club_ids": [
+              21
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.0545053754510558,
+            "shots_per_90": 4.390243902439025,
+            "xg_per_shot": 0.13101677616175852,
+            "minutes_per_appearance": 86.55555555555556,
+            "full_team_season_goals": 86,
+            "goals_over_full_team_season_goals": 0.2441860465116279
+          },
+          {
+            "id": 690,
+            "name": "Iago Aspas",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 11.0,
+            "goals": 16.0,
+            "key_passes": 99.0,
+            "minutes": 2944.0,
+            "shots": 98.0,
+            "xg": 13.65421872958541,
+            "penalties": null,
+            "club_ids": [
+              27
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 1.1717990107578873,
+            "shots_per_90": 2.995923913043478,
+            "xg_per_shot": 0.13932876254678989,
+            "minutes_per_appearance": 84.11428571428571,
+            "full_team_season_goals": 60,
+            "goals_over_full_team_season_goals": 0.26666666666666666
+          },
+          {
+            "id": 572,
+            "name": "Álex Baena",
+            "position": "MID",
+            "apps": 29.0,
+            "assists": 10.0,
+            "goals": 6.0,
+            "key_passes": 86.0,
+            "minutes": 2446.0,
+            "shots": 45.0,
+            "xg": 6.008799396455288,
+            "penalties": null,
+            "club_ids": [
+              22
+            ],
+            "observed_leagues": [
+              "La Liga"
+            ],
+            "goals_per_xg": 0.998535581590479,
+            "shots_per_90": 1.6557645134914145,
+            "xg_per_shot": 0.1335288754767842,
+            "minutes_per_appearance": 84.34482758620689,
+            "full_team_season_goals": 68,
+            "goals_over_full_team_season_goals": 0.08823529411764706
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2027,
+        "league": "Ligue 1",
+        "observed_single_league_players": 372,
+        "top_scorers": [
+          {
+            "id": 1993,
+            "name": "Ousmane Dembélé",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 9.0,
+            "goals": 35.0,
+            "key_passes": 48.0,
+            "minutes": 2433.0,
+            "shots": 161.0,
+            "xg": 28.020905762910843,
+            "penalties": null,
+            "club_ids": [
+              78
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.2490674033216604,
+            "shots_per_90": 5.955610357583231,
+            "xg_per_shot": 0.17404289293733444,
+            "minutes_per_appearance": 71.55882352941177,
+            "full_team_season_goals": 109,
+            "goals_over_full_team_season_goals": 0.3211009174311927
+          },
+          {
+            "id": 2097,
+            "name": "Estéban Lepaul",
+            "position": "FWD",
+            "apps": 33.0,
+            "assists": 1.0,
+            "goals": 20.0,
+            "key_passes": 16.0,
+            "minutes": 2481.0,
+            "shots": 143.0,
+            "xg": 19.97714778035879,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.0011439180353703,
+            "shots_per_90": 5.187424425634824,
+            "xg_per_shot": 0.13970033412838315,
+            "minutes_per_appearance": 75.18181818181819,
+            "full_team_season_goals": 69,
+            "goals_over_full_team_season_goals": 0.2898550724637681
+          },
+          {
+            "id": 2226,
+            "name": "Joaquín Panichelli",
+            "position": "FWD",
+            "apps": 31.0,
+            "assists": 0.0,
+            "goals": 19.0,
+            "key_passes": 28.0,
+            "minutes": 2600.0,
+            "shots": 138.0,
+            "xg": 17.63890963792801,
+            "penalties": null,
+            "club_ids": [
+              87
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.0771640872373036,
+            "shots_per_90": 4.776923076923077,
+            "xg_per_shot": 0.12781818578208703,
+            "minutes_per_appearance": 83.87096774193549,
+            "full_team_season_goals": 49,
+            "goals_over_full_team_season_goals": 0.3877551020408163
+          },
+          {
+            "id": 2026,
+            "name": "Mika Biereth",
+            "position": "FWD",
+            "apps": 31.0,
+            "assists": 0.0,
+            "goals": 18.0,
+            "key_passes": 17.0,
+            "minutes": 2541.0,
+            "shots": 119.0,
+            "xg": 16.483115274459124,
+            "penalties": null,
+            "club_ids": [
+              85
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.0920265799445883,
+            "shots_per_90": 4.214876033057851,
+            "xg_per_shot": 0.13851357373495063,
+            "minutes_per_appearance": 81.96774193548387,
+            "full_team_season_goals": 50,
+            "goals_over_full_team_season_goals": 0.36
+          },
+          {
+            "id": 2071,
+            "name": "Amine Gouiri",
+            "position": "FWD",
+            "apps": 32.0,
+            "assists": 4.0,
+            "goals": 18.0,
+            "key_passes": 42.0,
+            "minutes": 2734.0,
+            "shots": 134.0,
+            "xg": 17.94370800256729,
+            "penalties": null,
+            "club_ids": [
+              81
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.0031371440855288,
+            "shots_per_90": 4.411119239209949,
+            "xg_per_shot": 0.1339082686758753,
+            "minutes_per_appearance": 85.4375,
+            "full_team_season_goals": 49,
+            "goals_over_full_team_season_goals": 0.3673469387755102
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 1995,
+            "name": "João Neves",
+            "position": "MID",
+            "apps": 23.0,
+            "assists": 13.0,
+            "goals": 11.0,
+            "key_passes": 55.0,
+            "minutes": 1698.0,
+            "shots": 52.0,
+            "xg": 6.0763154104352,
+            "penalties": null,
+            "club_ids": [
+              78
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.810307605347326,
+            "shots_per_90": 2.756183745583039,
+            "xg_per_shot": 0.11685221943144615,
+            "minutes_per_appearance": 73.82608695652173,
+            "full_team_season_goals": 109,
+            "goals_over_full_team_season_goals": 0.10091743119266056
+          },
+          {
+            "id": 2147,
+            "name": "Florian Thauvin",
+            "position": "FWD",
+            "apps": 31.0,
+            "assists": 12.0,
+            "goals": 18.0,
+            "key_passes": 90.0,
+            "minutes": 2664.0,
+            "shots": 109.0,
+            "xg": 12.377765893936157,
+            "penalties": null,
+            "club_ids": [
+              84
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.454220426710297,
+            "shots_per_90": 3.6824324324324325,
+            "xg_per_shot": 0.11355748526546933,
+            "minutes_per_appearance": 85.93548387096774,
+            "full_team_season_goals": 60,
+            "goals_over_full_team_season_goals": 0.3
+          },
+          {
+            "id": 2260,
+            "name": "Amine Sbaï",
+            "position": "MID",
+            "apps": 26.0,
+            "assists": 11.0,
+            "goals": 4.0,
+            "key_passes": 68.0,
+            "minutes": 2137.0,
+            "shots": 44.0,
+            "xg": 4.235119022428989,
+            "penalties": null,
+            "club_ids": [
+              88
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.9444834912115078,
+            "shots_per_90": 1.8530650444548433,
+            "xg_per_shot": 0.09625270505520431,
+            "minutes_per_appearance": 82.1923076923077,
+            "full_team_season_goals": 45,
+            "goals_over_full_team_season_goals": 0.08888888888888889
+          },
+          {
+            "id": 1273,
+            "name": "Domenico Berardi",
+            "position": "FWD",
+            "apps": 29.0,
+            "assists": 10.0,
+            "goals": 15.0,
+            "key_passes": 41.0,
+            "minutes": 2237.0,
+            "shots": 91.0,
+            "xg": 12.995983012020588,
+            "penalties": null,
+            "club_ids": [
+              82
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 1.1542028014445544,
+            "shots_per_90": 3.6611533303531516,
+            "xg_per_shot": 0.1428130001320944,
+            "minutes_per_appearance": 77.13793103448276,
+            "full_team_season_goals": 69,
+            "goals_over_full_team_season_goals": 0.21739130434782608
+          },
+          {
+            "id": 2178,
+            "name": "Sofiane Diop",
+            "position": "FWD",
+            "apps": 25.0,
+            "assists": 10.0,
+            "goals": 7.0,
+            "key_passes": 75.0,
+            "minutes": 2144.0,
+            "shots": 71.0,
+            "xg": 8.12469420209527,
+            "penalties": null,
+            "club_ids": [
+              85
+            ],
+            "observed_leagues": [
+              "Ligue 1"
+            ],
+            "goals_per_xg": 0.8615708881935245,
+            "shots_per_90": 2.980410447761194,
+            "xg_per_shot": 0.11443231270556718,
+            "minutes_per_appearance": 85.76,
+            "full_team_season_goals": 50,
+            "goals_over_full_team_season_goals": 0.14
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2027,
+        "league": "Premier League",
+        "observed_single_league_players": 427,
+        "top_scorers": [
+          {
+            "id": 26,
+            "name": "Erling Haaland",
+            "position": "FWD",
+            "apps": 36.0,
+            "assists": 2.0,
+            "goals": 33.0,
+            "key_passes": 18.0,
+            "minutes": 2965.0,
+            "shots": 175.0,
+            "xg": 27.703366205096245,
+            "penalties": null,
+            "club_ids": [
+              1
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.1911909821965752,
+            "shots_per_90": 5.311973018549747,
+            "xg_per_shot": 0.15830494974340711,
+            "minutes_per_appearance": 82.36111111111111,
+            "full_team_season_goals": 73,
+            "goals_over_full_team_season_goals": 0.4520547945205479
+          },
+          {
+            "id": 7,
+            "name": "Bukayo Saka",
+            "position": "FWD",
+            "apps": 38.0,
+            "assists": 12.0,
+            "goals": 29.0,
+            "key_passes": 80.0,
+            "minutes": 3247.0,
+            "shots": 146.0,
+            "xg": 20.661589063704014,
+            "penalties": null,
+            "club_ids": [
+              0
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.403570650378677,
+            "shots_per_90": 4.046812442254389,
+            "xg_per_shot": 0.14151773331304118,
+            "minutes_per_appearance": 85.44736842105263,
+            "full_team_season_goals": 88,
+            "goals_over_full_team_season_goals": 0.32954545454545453
+          },
+          {
+            "id": 235,
+            "name": "Ismaïla Sarr",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 0.0,
+            "goals": 29.0,
+            "key_passes": 23.0,
+            "minutes": 2927.0,
+            "shots": 170.0,
+            "xg": 20.158632582053542,
+            "penalties": null,
+            "club_ids": [
+              9
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.438589640540281,
+            "shots_per_90": 5.227195080286983,
+            "xg_per_shot": 0.11858019165913848,
+            "minutes_per_appearance": 83.62857142857143,
+            "full_team_season_goals": 58,
+            "goals_over_full_team_season_goals": 0.5
+          },
+          {
+            "id": 80,
+            "name": "Alexander Isak",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 3.0,
+            "goals": 24.0,
+            "key_passes": 27.0,
+            "minutes": 3054.0,
+            "shots": 142.0,
+            "xg": 18.501950070261955,
+            "penalties": null,
+            "club_ids": [
+              3
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.2971605646355635,
+            "shots_per_90": 4.18467583497053,
+            "xg_per_shot": 0.13029542303001376,
+            "minutes_per_appearance": 82.54054054054055,
+            "full_team_season_goals": 68,
+            "goals_over_full_team_season_goals": 0.35294117647058826
+          },
+          {
+            "id": 9799,
+            "name": "Victor Osimhen",
+            "position": "FWD",
+            "apps": 38.0,
+            "assists": 2.0,
+            "goals": 19.0,
+            "key_passes": 16.0,
+            "minutes": 3335.0,
+            "shots": 152.0,
+            "xg": 21.74305237084627,
+            "penalties": null,
+            "club_ids": [
+              3
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 0.873842350923818,
+            "shots_per_90": 4.101949025487256,
+            "xg_per_shot": 0.1430463971766202,
+            "minutes_per_appearance": 87.76315789473684,
+            "full_team_season_goals": 68,
+            "goals_over_full_team_season_goals": 0.27941176470588236
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 81,
+            "name": "Florian Wirtz",
+            "position": "MID",
+            "apps": 29.0,
+            "assists": 17.0,
+            "goals": 13.0,
+            "key_passes": 82.0,
+            "minutes": 2399.0,
+            "shots": 61.0,
+            "xg": 8.817616276443005,
+            "penalties": null,
+            "club_ids": [
+              3
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.4743213576588245,
+            "shots_per_90": 2.2884535223009586,
+            "xg_per_shot": 0.14455108649906565,
+            "minutes_per_appearance": 82.72413793103448,
+            "full_team_season_goals": 68,
+            "goals_over_full_team_season_goals": 0.19117647058823528
+          },
+          {
+            "id": 34,
+            "name": "Phil Foden",
+            "position": "MID",
+            "apps": 35.0,
+            "assists": 16.0,
+            "goals": 10.0,
+            "key_passes": 78.0,
+            "minutes": 2730.0,
+            "shots": 66.0,
+            "xg": 10.154131583869457,
+            "penalties": null,
+            "club_ids": [
+              1
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 0.9848208010112548,
+            "shots_per_90": 2.1758241758241756,
+            "xg_per_shot": 0.15385047854347664,
+            "minutes_per_appearance": 78.0,
+            "full_team_season_goals": 73,
+            "goals_over_full_team_season_goals": 0.136986301369863
+          },
+          {
+            "id": 522,
+            "name": "Rodrygo",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 13.0,
+            "goals": 11.0,
+            "key_passes": 76.0,
+            "minutes": 2690.0,
+            "shots": 89.0,
+            "xg": 9.5920488871634,
+            "penalties": null,
+            "club_ids": [
+              0
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.1467831460618174,
+            "shots_per_90": 2.9776951672862455,
+            "xg_per_shot": 0.1077758301928472,
+            "minutes_per_appearance": 79.11764705882354,
+            "full_team_season_goals": 88,
+            "goals_over_full_team_season_goals": 0.125
+          },
+          {
+            "id": 7,
+            "name": "Bukayo Saka",
+            "position": "FWD",
+            "apps": 38.0,
+            "assists": 12.0,
+            "goals": 29.0,
+            "key_passes": 80.0,
+            "minutes": 3247.0,
+            "shots": 146.0,
+            "xg": 20.661589063704014,
+            "penalties": null,
+            "club_ids": [
+              0
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 1.403570650378677,
+            "shots_per_90": 4.046812442254389,
+            "xg_per_shot": 0.14151773331304118,
+            "minutes_per_appearance": 85.44736842105263,
+            "full_team_season_goals": 88,
+            "goals_over_full_team_season_goals": 0.32954545454545453
+          },
+          {
+            "id": 208,
+            "name": "John McGinn",
+            "position": "MID",
+            "apps": 32.0,
+            "assists": 12.0,
+            "goals": 6.0,
+            "key_passes": 71.0,
+            "minutes": 2648.0,
+            "shots": 36.0,
+            "xg": 2.816928170621395,
+            "penalties": null,
+            "club_ids": [
+              8
+            ],
+            "observed_leagues": [
+              "Premier League"
+            ],
+            "goals_per_xg": 2.129979763976886,
+            "shots_per_90": 1.2235649546827794,
+            "xg_per_shot": 0.07824800473948319,
+            "minutes_per_appearance": 82.75,
+            "full_team_season_goals": 61,
+            "goals_over_full_team_season_goals": 0.09836065573770492
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "year": 2027,
+        "league": "Serie A",
+        "observed_single_league_players": 413,
+        "top_scorers": [
+          {
+            "id": 5872,
+            "name": "Aditya Singh",
+            "position": "FWD",
+            "apps": 38.0,
+            "assists": 8.0,
+            "goals": 38.0,
+            "key_passes": 51.0,
+            "minutes": 3110.0,
+            "shots": 162.0,
+            "xg": 27.537093866616488,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.3799568024158062,
+            "shots_per_90": 4.688102893890675,
+            "xg_per_shot": 0.16998206090504003,
+            "minutes_per_appearance": 81.84210526315789,
+            "full_team_season_goals": 100,
+            "goals_over_full_team_season_goals": 0.38
+          },
+          {
+            "id": 1018,
+            "name": "Lautaro Martínez",
+            "position": "FWD",
+            "apps": 34.0,
+            "assists": 3.0,
+            "goals": 35.0,
+            "key_passes": 22.0,
+            "minutes": 2926.0,
+            "shots": 162.0,
+            "xg": 22.692370334640145,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.5423686236325929,
+            "shots_per_90": 4.982911825017088,
+            "xg_per_shot": 0.14007636009037128,
+            "minutes_per_appearance": 86.05882352941177,
+            "full_team_season_goals": 100,
+            "goals_over_full_team_season_goals": 0.35
+          },
+          {
+            "id": 1123,
+            "name": "Paulo Dybala",
+            "position": "MID",
+            "apps": 30.0,
+            "assists": 2.0,
+            "goals": 23.0,
+            "key_passes": 56.0,
+            "minutes": 2537.0,
+            "shots": 119.0,
+            "xg": 17.38828106969595,
+            "penalties": null,
+            "club_ids": [
+              44
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.3227299413789713,
+            "shots_per_90": 4.221521482065431,
+            "xg_per_shot": 0.1461200089890416,
+            "minutes_per_appearance": 84.56666666666666,
+            "full_team_season_goals": 66,
+            "goals_over_full_team_season_goals": 0.3484848484848485
+          },
+          {
+            "id": 1223,
+            "name": "Artem Dovbyk",
+            "position": "FWD",
+            "apps": 35.0,
+            "assists": 2.0,
+            "goals": 22.0,
+            "key_passes": 24.0,
+            "minutes": 2869.0,
+            "shots": 100.0,
+            "xg": 12.790854878723621,
+            "penalties": null,
+            "club_ids": [
+              48
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.71997886056818,
+            "shots_per_90": 3.136981526664343,
+            "xg_per_shot": 0.1279085487872362,
+            "minutes_per_appearance": 81.97142857142858,
+            "full_team_season_goals": 59,
+            "goals_over_full_team_season_goals": 0.3728813559322034
+          },
+          {
+            "id": 1120,
+            "name": "Donyell Malen",
+            "position": "FWD",
+            "apps": 37.0,
+            "assists": 8.0,
+            "goals": 19.0,
+            "key_passes": 55.0,
+            "minutes": 3082.0,
+            "shots": 142.0,
+            "xg": 20.336882431060076,
+            "penalties": null,
+            "club_ids": [
+              44
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.934263157807399,
+            "shots_per_90": 4.1466580142764435,
+            "xg_per_shot": 0.14321748190887376,
+            "minutes_per_appearance": 83.29729729729729,
+            "full_team_season_goals": 66,
+            "goals_over_full_team_season_goals": 0.2878787878787879
+          }
+        ],
+        "top_creators": [
+          {
+            "id": 1135,
+            "name": "Rodrigo Mora",
+            "position": "MID",
+            "apps": 31.0,
+            "assists": 15.0,
+            "goals": 6.0,
+            "key_passes": 82.0,
+            "minutes": 2593.0,
+            "shots": 52.0,
+            "xg": 6.01046902872622,
+            "penalties": null,
+            "club_ids": [
+              44
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.9982582010361946,
+            "shots_per_90": 1.8048592364057077,
+            "xg_per_shot": 0.11558594286011961,
+            "minutes_per_appearance": 83.64516129032258,
+            "full_team_season_goals": 66,
+            "goals_over_full_team_season_goals": 0.09090909090909091
+          },
+          {
+            "id": 1021,
+            "name": "Piotr Zieliński",
+            "position": "MID",
+            "apps": 26.0,
+            "assists": 12.0,
+            "goals": 1.0,
+            "key_passes": 46.0,
+            "minutes": 2084.0,
+            "shots": 22.0,
+            "xg": 1.566831711679697,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.6382306360955421,
+            "shots_per_90": 0.9500959692898272,
+            "xg_per_shot": 0.07121962325816805,
+            "minutes_per_appearance": 80.15384615384616,
+            "full_team_season_goals": 100,
+            "goals_over_full_team_season_goals": 0.01
+          },
+          {
+            "id": 1026,
+            "name": "Curtis Jones",
+            "position": "MID",
+            "apps": 29.0,
+            "assists": 12.0,
+            "goals": 1.0,
+            "key_passes": 57.0,
+            "minutes": 2317.0,
+            "shots": 18.0,
+            "xg": 1.65444066375494,
+            "penalties": null,
+            "club_ids": [
+              40
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.6044338862721054,
+            "shots_per_90": 0.6991799741044454,
+            "xg_per_shot": 0.09191337020860778,
+            "minutes_per_appearance": 79.89655172413794,
+            "full_team_season_goals": 100,
+            "goals_over_full_team_season_goals": 0.01
+          },
+          {
+            "id": 1232,
+            "name": "Federico Bernardeschi",
+            "position": "MID",
+            "apps": 33.0,
+            "assists": 12.0,
+            "goals": 4.0,
+            "key_passes": 80.0,
+            "minutes": 2866.0,
+            "shots": 39.0,
+            "xg": 4.5802521631121635,
+            "penalties": null,
+            "club_ids": [
+              48
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 0.8733143629546595,
+            "shots_per_90": 1.2247034193998605,
+            "xg_per_shot": 0.11744236315672214,
+            "minutes_per_appearance": 86.84848484848484,
+            "full_team_season_goals": 59,
+            "goals_over_full_team_season_goals": 0.06779661016949153
+          },
+          {
+            "id": 1565,
+            "name": "Giannis Konstantelias",
+            "position": "MID",
+            "apps": 28.0,
+            "assists": 12.0,
+            "goals": 6.0,
+            "key_passes": 50.0,
+            "minutes": 2406.0,
+            "shots": 41.0,
+            "xg": 4.621908538043499,
+            "penalties": null,
+            "club_ids": [
+              50
+            ],
+            "observed_leagues": [
+              "Serie A"
+            ],
+            "goals_per_xg": 1.2981650222225862,
+            "shots_per_90": 1.5336658354114714,
+            "xg_per_shot": 0.11272947653764631,
+            "minutes_per_appearance": 85.92857142857143,
+            "full_team_season_goals": 44,
+            "goals_over_full_team_season_goals": 0.13636363636363635
+          }
+        ]
+      }
+    ],
+    "missing_ledger_seasons": [],
+    "unsplit_multi_league_cases": [],
+    "references": {
+      "Premier League": {
+        "season": "2025/2026",
+        "goals": {
+          "leader": {
+            "rank": 1,
+            "id": 737066,
+            "team_id": 8456,
+            "name": "Erling Haaland",
+            "value": 27,
+            "substat": 3
+          },
+          "title": "Top scorer",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        },
+        "goal_assist": {
+          "leader": {
+            "rank": 1,
+            "id": 422685,
+            "team_id": 10260,
+            "name": "Bruno Fernandes",
+            "value": 21,
+            "substat": 12.3
+          },
+          "title": "Assists",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        }
+      },
+      "LaLiga": {
+        "season": "2025/2026",
+        "goals": {
+          "leader": {
+            "rank": 1,
+            "id": 701154,
+            "team_id": 8633,
+            "name": "Kylian Mbappé",
+            "value": 25,
+            "substat": 8
+          },
+          "title": "Top scorer",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        },
+        "goal_assist": {
+          "leader": {
+            "rank": 1,
+            "id": 1467236,
+            "team_id": 8634,
+            "name": "Lamine Yamal",
+            "value": 11,
+            "substat": 10.1
+          },
+          "title": "Assists",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        }
+      },
+      "Serie A": {
+        "season": "2025/2026",
+        "goals": {
+          "leader": {
+            "rank": 1,
+            "id": 690230,
+            "team_id": 8636,
+            "name": "Lautaro Martínez",
+            "value": 17,
+            "substat": 0
+          },
+          "title": "Top scorer",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        },
+        "goal_assist": {
+          "leader": {
+            "rank": 1,
+            "id": 605224,
+            "team_id": 8636,
+            "name": "Federico Dimarco",
+            "value": 17,
+            "substat": 11.3
+          },
+          "title": "Assists",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        }
+      },
+      "Bundesliga": {
+        "season": "2025/2026",
+        "goals": {
+          "leader": {
+            "rank": 1,
+            "id": 194165,
+            "team_id": 9823,
+            "name": "Harry Kane",
+            "value": 36,
+            "substat": 10
+          },
+          "title": "Top scorer",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        },
+        "goal_assist": {
+          "leader": {
+            "rank": 1,
+            "id": 1029063,
+            "team_id": 9823,
+            "name": "Michael Olise",
+            "value": 19,
+            "substat": 17.2
+          },
+          "title": "Assists",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        }
+      },
+      "Ligue 1": {
+        "season": "2025/2026",
+        "goals": {
+          "leader": {
+            "rank": 1,
+            "id": 1280225,
+            "team_id": 9851,
+            "name": "Estéban Lepaul",
+            "value": 21,
+            "substat": 3
+          },
+          "title": "Top scorer",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        },
+        "goal_assist": {
+          "leader": {
+            "rank": 1,
+            "id": 317062,
+            "team_id": 8588,
+            "name": "Adrien Thomasson",
+            "value": 9,
+            "substat": 7.5
+          },
+          "title": "Assists",
+          "format": "number",
+          "scope": "Saved provider metric; preserve its units and coverage, not an inferred all-competition total"
+        }
+      }
+    },
+    "limits": "Absent penalties are null. Multi-league totals are not assigned to either league. Goals/team goals uses the represented club's full season, not time on pitch. Leader tails are descriptive, not record ceilings or a population-wide distribution."
+  },
+  "caveat": "Ratios use summed goals / summed xG, not mean season ratios. No season is forced into a band. Rounded provider team rates are a reference, not exact league totals. Observed leagues come from match ledgers; multi-league totals are not split. Team-goal denominator, when available, covers the represented club's full season, not only the player's minutes or tenure."
+}

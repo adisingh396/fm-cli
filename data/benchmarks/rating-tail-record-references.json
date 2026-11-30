@@ -1,0 +1,57 @@
+{
+  "retrieved": "2026-11-28",
+  "scope_note": "Comparison landmarks, not enforced simulation caps. Face-card PAS and the simulator's attribute aggregate are not identical formulas.",
+  "research_note": "The initial Google AI Mode attempt failed to launch its Chrome profile. A later follow-up successfully found the Mueller source; its numerical claim was verified by reading Bundesliga.com directly. Other numerical landmarks were read directly from the primary sources below. No exhaustive all-time EA card maximum is claimed.",
+  "references": [
+    {
+      "url": "https://www.bundesliga.com/en/bundesliga/news/thomas-muller-career-stats-numbers-records-bayern-munich-germany-28984",
+      "publisher": "Bundesliga / DFL",
+      "published": "2025-08-07",
+      "source_stats_as_of": "2025-08-08",
+      "season": "2019/20",
+      "competition": "Bundesliga",
+      "player": "Thomas Mueller",
+      "scope": "Single league season, not all competitions. The source describes this as a new league best; no claim here about later seasons or other providers' assist definitions.",
+      "assists": 21
+    },
+    {
+      "url": "https://www.mancity.com/news/club/ea-sports-fc-24-ratings-revealed-63830104",
+      "publisher": "Manchester City FC",
+      "published": "2023-09-12",
+      "edition": "EA SPORTS FC 24",
+      "scope": "Kevin De Bruyne base card",
+      "overall": 91,
+      "passing": 94
+    },
+    {
+      "url": "https://www.fcbarcelona.com/en/news/1138992/barcas-outstanding-league-stats",
+      "publisher": "FC Barcelona, statistics credited to GECAsports",
+      "published": "2013-06-07",
+      "season": "2011/12",
+      "competition": "La Liga",
+      "player": "Lionel Messi",
+      "scope": "League only, not club all-competitions or calendar year",
+      "appearances": 37,
+      "goals": 50,
+      "shots": 201,
+      "shot_definition_note": "The club page labels this Shots; do not assume the provider counts it identically to every modern attempt metric."
+    },
+    {
+      "url": "https://www.uefa.com/uefachampionsleague/news/0252-0cdc68c5ee7f-854c7d82fcc8-1000--record-breaking-ronaldo-takes-scoring-honours/",
+      "publisher": "UEFA",
+      "published": "2014-05-24",
+      "season": "2013/14",
+      "competition": "UEFA Champions League",
+      "player": "Cristiano Ronaldo",
+      "scope": "Single competition season, historical group-stage format",
+      "goals": 17,
+      "opportunity_note": "The current simulated league-phase format allows more matches; report appearances and minutes alongside raw goals."
+    }
+  ],
+  "not_verified_as_records": [
+    "Caller-supplied all-time base-card passing maximum across every edition",
+    "Universal current top-five-league 21-assist and 23-international-goal all-time records",
+    "Hypothetical prime Messi ISL scoring projection",
+    "Typical winner ranges without a defined historical sample"
+  ]
+}

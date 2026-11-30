@@ -18,8 +18,8 @@
 //! ~30±5, UCL winners almost always elite clubs, Ballon winners score 20+
 //! for contending teams, 4-10 big-fee deals per window, record fees €100-300m.
 
-use serde::{Deserialize, Serialize};
 use rand::Rng;
+use serde::{Deserialize, Serialize};
 
 use crate::data::Database;
 use crate::net;
@@ -82,6 +82,14 @@ pub struct Params {
     pub q_regress: f32,
     pub rot_dip: f32,
     pub policy: Vec<f32>,
+    #[serde(default)]
+    pub player_policy: Vec<f32>,
+    #[serde(default)]
+    pub manager_policy: Vec<f32>,
+    #[serde(default)]
+    pub scout_policy: Vec<f32>,
+    #[serde(default)]
+    pub finance_policy: Vec<f32>,
 }
 
 impl Default for Params {
@@ -133,6 +141,10 @@ impl Default for Params {
             q_regress: 0.92,
             rot_dip: 0.30,
             policy: net::default_weights(),
+            player_policy: net::default_player_weights(),
+            manager_policy: net::default_manager_weights(),
+            scout_policy: net::default_scout_weights(),
+            finance_policy: net::default_finance_weights(),
         }
     }
 }
@@ -143,10 +155,31 @@ impl Params {
             .ok()
             .and_then(|s| serde_json::from_str(&s).ok())
             .filter(|p: &Self| p.policy.len() == net::NET_WEIGHTS)
+            .map(|p| p.with_small_nets())
+    }
+
+    /// Fill optional small-net weights for legacy tuned_params.json files.
+    pub fn with_small_nets(mut self) -> Self {
+        if self.player_policy.len() != net::PLAYER_WEIGHTS {
+            self.player_policy = net::default_player_weights();
+        }
+        if self.manager_policy.len() != net::MANAGER_WEIGHTS {
+            self.manager_policy = net::default_manager_weights();
+        }
+        if self.scout_policy.len() != net::SCOUT_WEIGHTS {
+            self.scout_policy = net::default_scout_weights();
+        }
+        if self.finance_policy.len() != net::FINANCE_WEIGHTS {
+            self.finance_policy = net::default_finance_weights();
+        }
+        self
     }
 
     pub fn save(&self) -> std::io::Result<()> {
-        std::fs::write("tuned_params.json", serde_json::to_string_pretty(self).unwrap())
+        std::fs::write(
+            "tuned_params.json",
+            serde_json::to_string_pretty(self).unwrap(),
+        )
     }
 
     /// Clamp every field to sane ranges (keeps mutants realistic).
@@ -196,6 +229,18 @@ impl Params {
         c(&mut self.q_regress, 0.8, 0.99);
         c(&mut self.rot_dip, 0.0, 0.5);
         for x in &mut self.policy {
+            *x = x.clamp(-3.0, 3.0);
+        }
+        for x in &mut self.player_policy {
+            *x = x.clamp(-3.0, 3.0);
+        }
+        for x in &mut self.manager_policy {
+            *x = x.clamp(-3.0, 3.0);
+        }
+        for x in &mut self.scout_policy {
+            *x = x.clamp(-3.0, 3.0);
+        }
+        for x in &mut self.finance_policy {
             *x = x.clamp(-3.0, 3.0);
         }
     }
@@ -254,6 +299,18 @@ impl Params {
         for x in &mut p.policy {
             *x += gauss(rng) * 0.15;
         }
+        for x in &mut p.player_policy {
+            *x += gauss(rng) * 0.15;
+        }
+        for x in &mut p.manager_policy {
+            *x += gauss(rng) * 0.15;
+        }
+        for x in &mut p.scout_policy {
+            *x += gauss(rng) * 0.15;
+        }
+        for x in &mut p.finance_policy {
+            *x += gauss(rng) * 0.15;
+        }
         p.clamp_all();
         // keep ranges ordered
         if p.swing_league_lo > p.swing_league_hi {
@@ -307,7 +364,10 @@ pub fn loss(samples: &[SeasonSample]) -> f32 {
     if samples.is_empty() {
         return 1e9;
     }
-    let pts: Vec<f32> = samples.iter().flat_map(|s| s.champ_pts.iter().map(|&p| p as f32)).collect();
+    let pts: Vec<f32> = samples
+        .iter()
+        .flat_map(|s| s.champ_pts.iter().map(|&p| p as f32))
+        .collect();
     let pm = mean(&pts);
     let psd = sd(&pts, pm);
     let boots: Vec<f32> = samples.iter().map(|s| s.boot as f32).collect();
@@ -318,7 +378,8 @@ pub fn loss(samples: &[SeasonSample]) -> f32 {
     l += ((bm - 30.0) / 5.0).powi(2); // golden boot ~30±5
     let over52 = samples.iter().filter(|s| s.boot > 52).count() as f32;
     l += over52 * 4.0; // freak boots heavily penalized
-    let ucl_elite = samples.iter().filter(|s| s.ucl_rep >= 80).count() as f32 / samples.len() as f32;
+    let ucl_elite =
+        samples.iter().filter(|s| s.ucl_rep >= 80).count() as f32 / samples.len() as f32;
     l += 2.0 * (1.0 - ucl_elite).powi(2); // UCL winners almost always elite
     let belite = samples.iter().filter(|s| s.ballon_elite).count() as f32 / samples.len() as f32;
     l += 1.5 * (0.9 - belite).powi(2); // Ballon winners score 20+ for contenders
@@ -354,7 +415,10 @@ pub fn loss(samples: &[SeasonSample]) -> f32 {
         if total == 0 {
             continue;
         }
-        let hhi: f32 = counts.values().map(|&c| (c as f32 / total as f32).powi(2)).sum();
+        let hhi: f32 = counts
+            .values()
+            .map(|&c| (c as f32 / total as f32).powi(2))
+            .sum();
         l += if hhi > 0.6 {
             (hhi - 0.6).powi(2) * 4.0
         } else if hhi < 0.2 {
@@ -364,6 +428,74 @@ pub fn loss(samples: &[SeasonSample]) -> f32 {
         };
     }
     l
+}
+
+/// A small aggregate validation report for a candidate parameter vector.
+/// Loss alone is not enough: this keeps the dimensional metrics visible so a
+/// candidate that hides a broken golden-boot or market regime cannot pass just
+/// because the weighted sum happened to improve.
+#[derive(Clone, Debug, Default)]
+pub struct ValidationResult {
+    pub loss: f32,
+    pub mean_champ_pts: f32,
+    pub champ_pts_sd: f32,
+    pub mean_boot: f32,
+    pub ucl_elite_rate: f32,
+    pub ballon_elite_rate: f32,
+    pub mean_deals: f32,
+    pub mean_max_fee: f32,
+    pub samples: usize,
+}
+
+pub fn summarize(samples: &[SeasonSample]) -> ValidationResult {
+    if samples.is_empty() {
+        return ValidationResult::default();
+    }
+    let pts: Vec<f32> = samples
+        .iter()
+        .flat_map(|s| s.champ_pts.iter().map(|&p| p as f32))
+        .collect();
+    let boots: Vec<f32> = samples.iter().map(|s| s.boot as f32).collect();
+    ValidationResult {
+        loss: loss(samples),
+        mean_champ_pts: mean(&pts),
+        champ_pts_sd: sd(&pts, mean(&pts)),
+        mean_boot: mean(&boots),
+        ucl_elite_rate: samples.iter().filter(|s| s.ucl_rep >= 80).count() as f32
+            / samples.len() as f32,
+        ballon_elite_rate: samples.iter().filter(|s| s.ballon_elite).count() as f32
+            / samples.len() as f32,
+        mean_deals: mean(&samples.iter().map(|s| s.deals as f32).collect::<Vec<_>>()),
+        mean_max_fee: mean(&samples.iter().map(|s| s.max_fee as f32).collect::<Vec<_>>()),
+        samples: samples.len(),
+    }
+}
+
+pub fn validate_candidate(
+    db: &Database,
+    params: &Params,
+    eval_seasons: u32,
+    seeds: &[u64],
+) -> ValidationResult {
+    let mut all = Vec::new();
+    for &seed in seeds {
+        all.extend(crate::season::eval_seasons(db, params, eval_seasons, seed));
+    }
+    summarize(&all)
+}
+
+pub fn validate_best(
+    db: &Database,
+    params: &Params,
+    eval_seasons: u32,
+    seed: u64,
+) -> ValidationResult {
+    validate_candidate(
+        db,
+        params,
+        eval_seasons,
+        &[seed + 501, seed + 1001, seed + 1501],
+    )
 }
 
 /// Evolution-strategies calibration: population of parameter vectors, each
@@ -388,7 +520,8 @@ pub fn calibrate(
     for g in 0..generations {
         let mut scored: Vec<(f32, usize)> = Vec::new();
         for (i, p) in pop.iter().enumerate() {
-            let samples = crate::season::eval_seasons(db, p, eval_seasons, seed + g as u64 * 100 + i as u64);
+            let samples =
+                crate::season::eval_seasons(db, p, eval_seasons, seed + g as u64 * 100 + i as u64);
             let l = loss(&samples);
             scored.push((l, i));
             if l < best_loss {
@@ -404,7 +537,11 @@ pub fn calibrate(
             scored[scored.len() / 2].0
         );
         let elite_n = (pop_size / 3).max(1);
-        let elites: Vec<Params> = scored.iter().take(elite_n).map(|&(_, i)| pop[i].clone()).collect();
+        let elites: Vec<Params> = scored
+            .iter()
+            .take(elite_n)
+            .map(|&(_, i)| pop[i].clone())
+            .collect();
         let mut next: Vec<Params> = vec![best.clone()];
         while next.len() < pop_size {
             let parent = &elites[(rng.gen::<usize>()) % elites.len()];
@@ -462,6 +599,28 @@ mod tests {
             max_fee: 20,
         };
         assert!(loss(&[good]) < loss(&[bad]));
+    }
+
+    #[test]
+    fn summarize_outputs_expected_metrics() {
+        let s = SeasonSample {
+            champ_pts: vec![88, 90],
+            champs: vec![],
+            boot: 30,
+            ucl_rep: 90,
+            ballon_g: 28,
+            ballon_elite: true,
+            deals: 6,
+            max_fee: 150,
+        };
+        let v = summarize(&[s]);
+        assert_eq!(v.samples, 1);
+        assert!((v.mean_champ_pts - 89.0).abs() < 0.001);
+        assert_eq!(v.mean_boot, 30.0);
+        assert_eq!(v.ucl_elite_rate, 1.0);
+        assert_eq!(v.ballon_elite_rate, 1.0);
+        assert_eq!(v.mean_deals, 6.0);
+        assert_eq!(v.mean_max_fee, 150.0);
     }
 
     #[test]

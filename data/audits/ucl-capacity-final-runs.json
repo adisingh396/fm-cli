@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "scope": "Completed interactive/web world-season tests; normal and prodigy cohorts are separate",
+  "test": "season::web_api::validation_tests::complete_world_records_and_award_contenders",
+  "binary_sha256": "53ec5ec510c72497063f66bb08cfdec4a8c667a67baa275261385d245ea61f1d",
+  "raw_directory": "%LOCALAPPDATA%/Temp/opencode/fm-validation",
+  "runs": [
+    {
+      "name": "ucl-capacity-final-normal",
+      "prodigy": false,
+      "seed_years": [[17, 2026], [17, 2027], [42, 2026], [42, 2027], [91, 2026], [91, 2027]],
+      "expected_seasons": 6,
+      "verified_seasons": 6,
+      "exit_code": 0,
+      "test_result": "1 passed; 0 failed",
+      "test_seconds": 496.04,
+      "wrapper_seconds": 512.09,
+      "checked_match_ledgers": 58473,
+      "report_sha256": "96fea5c06650a681585a6be444eec2b6aad0b39118b56efdec83107f86d7790a"
+    },
+    {
+      "name": "ucl-capacity-final-holdout",
+      "prodigy": false,
+      "seed_years": [[31337, 2026], [31337, 2027], [8675309, 2026], [8675309, 2027]],
+      "expected_seasons": 4,
+      "verified_seasons": 4,
+      "exit_code": 0,
+      "test_result": "1 passed; 0 failed",
+      "test_seconds": 380.84,
+      "wrapper_seconds": 403.67,
+      "checked_match_ledgers": 39002,
+      "report_sha256": "e85e84463104cd472ef7b459e2af495adc82e069aa9cc99b37d23d38087298bc"
+    },
+    {
+      "name": "ucl-capacity-final-prodigy",
+      "prodigy": true,
+      "seed_years": [[17, 2026], [17, 2027], [42, 2026], [42, 2027]],
+      "expected_seasons": 4,
+      "verified_seasons": 4,
+      "exit_code": 0,
+      "test_result": "1 passed; 0 failed",
+      "test_seconds": 378.36,
+      "wrapper_seconds": 402.16,
+      "checked_match_ledgers": 38988,
+      "report_sha256": "97c14766e55116cff142bb365f6b632d3af57df8d7bcbd49b85e032f56783121"
+    }
+  ],
+  "counting_note": "The original PowerShell wrapper incorrectly recorded Seasons=1 because ConvertFrom-Json emitted a nested array. The counts here were independently read with Python len(json.load(...)), checked against exact seed/year pairs and successful final test summaries. Original run manifests and logs remain unchanged.",
+  "coverage": {
+    "normal_world_seasons": 10,
+    "normal_checked_match_ledgers": 97475,
+    "normal_ucl_matches": 1890,
+    "prodigy_world_seasons": 4,
+    "prodigy_checked_match_ledgers": 38988,
+    "prodigy_ucl_matches": 756
+  },
+  "limits": [
+    "Large raw world reports remain in the stated local directory; repository audit summaries are not a replacement for those inputs.",
+    "The source-reference field has two disclosed rated-squad gaps and provisional real-roster substitutes.",
+    "Field/provenance changes alter RNG consumption, so paired seeds are not identical-match counterfactuals.",
+    "Passing reconciliation and rollover tests does not establish full UEFA access-list, coefficient, extra-time or shootout compliance."
+  ]
+}

@@ -58,6 +58,11 @@ same-schema dump at `data/players.csv` to upgrade ratings.
 - **Medical Centre** — Injuries, suspensions, condition; rest and physio recovery
 - **Youth Intake** — Annual newgen intake scaled by youth facilities, plus season awards and rollover (aging, contracts, retirements)
 - **News & Events** — Dynamic match reports (with xG) and transfer news
+- **Newspaper** — A real club paper, not a log. Typed stories compiled by an editor
+  with desk balance, dedup and caps: match reports and routs, injuries and bans,
+  unbeaten/winless milestones, board and terrace mood, transfers, loans, youth
+  intake, Golden Boot. Paged editions with a masthead, mood and results strip.
+  Also served to the web app at `/api/newspaper?team=<club>`.
 - **Advance Day** — Daily parallel world lap: every club recovers, youths grow,
   veterans decline, AI clubs sign/release with a digest, deadline-day surge
 - **Observe / Spectate** — Watch any match unfold minute by minute (goals with
@@ -160,6 +165,20 @@ same-schema dump at `data/players.csv` to upgrade ratings.
 - **Save/Load** — Persistent JSON game state (`savegame.json`)
 
 ## Data Model
+
+Simulation correctness checks and the live API audit are documented in
+[`docs/simulation-validation.md`](docs/simulation-validation.md). Run
+`python scripts/simulation-audit.py --weeks 40` against a separate, seeded
+`fm serve` instance to audit league-wide match/player ledgers and print
+competition averages. Omit `--weeks` to inspect an existing world without
+advancing it.
+
+The web dashboard uses real-player profiles but **simulated** results, not a
+FotMob live feed. Its connection indicator shows the running engine's build ID
+(also in `/api/status`). JavaScript updates do not replace an already-running
+Rust engine: stop and rebuild/restart `fm serve` to install engine changes.
+Unlike the CLI savegame, the web world is currently in memory and restarting
+it starts a new world. See the validation notes before replacing an active run.
 
 The starting world is loaded from a single **2026 players database** (an EA FC-style
 dump, men's football only) at `data/players.csv`. Each row's current ratings, position

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "method": "reference table goals/match divided by frozen baseline goals/match; scales possession opportunities, never finishing or scores",
+  "baseline_seeds": [
+    17,
+    42,
+    91,
+    509,
+    1234,
+    2026
+  ],
+  "baseline_seasons": 12,
+  "default_possession_rate": 1.0,
+  "profiles": [
+    {
+      "name": "Premier League",
+      "source_file": "league-premier-league.json",
+      "reference_season": "2025/2026",
+      "reference_matches": 380,
+      "reference_goals_per_match": 2.75,
+      "baseline_matches": 4560,
+      "baseline_goals_per_match": 3.1526315789473682,
+      "possession_rate": 0.8722871452420702
+    },
+    {
+      "name": "La Liga",
+      "source_file": "league-laliga.json",
+      "reference_season": "2025/2026",
+      "reference_matches": 380,
+      "reference_goals_per_match": 2.694736842105263,
+      "baseline_matches": 4560,
+      "baseline_goals_per_match": 3.052412280701754,
+      "possession_rate": 0.8828220418133487
+    },
+    {
+      "name": "Serie A",
+      "source_file": "league-serie-a.json",
+      "reference_season": "2025/2026",
+      "reference_matches": 380,
+      "reference_goals_per_match": 2.4263157894736844,
+      "baseline_matches": 4560,
+      "baseline_goals_per_match": 3.0357456140350876,
+      "possession_rate": 0.7992487177634907
+    },
+    {
+      "name": "Bundesliga",
+      "source_file": "league-bundesliga.json",
+      "reference_season": "2025/2026",
+      "reference_matches": 306,
+      "reference_goals_per_match": 3.235294117647059,
+      "baseline_matches": 3672,
+      "baseline_goals_per_match": 2.9166666666666665,
+      "possession_rate": 1.1092436974789917
+    },
+    {
+      "name": "Ligue 1",
+      "source_file": "league-ligue-1.json",
+      "reference_season": "2025/2026",
+      "reference_matches": 306,
+      "reference_goals_per_match": 2.820261437908497,
+      "baseline_matches": 3672,
+      "baseline_goals_per_match": 2.957244008714597,
+      "possession_rate": 0.9536789759646377
+    }
+  ],
+  "baseline_inputs": [
+    {
+      "file": "selection-after-normal-3seeds-2years.json",
+      "sha256": "fea8fda378b48010c55d0f3f5abc67dd5a65b05d908cfc80ccf5b894fbe93b5f"
+    },
+    {
+      "file": "selection-after-normal-extra3seeds-2years.json",
+      "sha256": "d51b8597cbd8d5aa4150fc9e55a561cb806c6acd2153e224e81dfc15e44c19d1"
+    }
+  ]
+}

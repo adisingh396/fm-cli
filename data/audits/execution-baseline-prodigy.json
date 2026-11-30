@@ -1,0 +1,712 @@
+{
+  "scope": "Instrumented season-start FWD, shooting>=88 and composure>=80; league only",
+  "simulation_world_seasons": 2,
+  "player_seasons": 8,
+  "cohort": {
+    "attempts": 1327,
+    "goals": 262,
+    "xg": 204.17139324359596,
+    "conditional_goals": 231.49194087460637,
+    "conditional_variance": 154.57297605488017,
+    "expected_execution_over_xg": 1.133811829350718,
+    "realized_goals_over_xg": 1.2832355984729409,
+    "outcome_residual": 30.50805912539363,
+    "conditional_residual_scale": 2.4538487773200037
+  },
+  "kinds": {
+    "open_play": {
+      "attempts": 1113,
+      "goals": 233,
+      "xg": 179.27414480783045,
+      "conditional_goals": 205.2178059220314,
+      "conditional_variance": 138.8120959696626,
+      "expected_execution_over_xg": 1.1447150181193768,
+      "realized_goals_over_xg": 1.2996854635662045,
+      "outcome_residual": 27.782194077968597,
+      "conditional_residual_scale": 2.3580493229553126
+    },
+    "penalty": {
+      "attempts": 15,
+      "goals": 12,
+      "xg": 11.399999856948853,
+      "conditional_goals": 11.902837932109833,
+      "conditional_variance": 2.451504773357801,
+      "expected_execution_over_xg": 1.0441086036377865,
+      "realized_goals_over_xg": 1.0526315921561542,
+      "outcome_residual": 0.09716206789016724,
+      "conditional_residual_scale": 0.062055514069631015
+    },
+    "delivered_set_piece": {
+      "attempts": 97,
+      "goals": 13,
+      "xg": 6.576015781611204,
+      "conditional_goals": 6.830464873462915,
+      "conditional_variance": 6.339738114968286,
+      "expected_execution_over_xg": 1.0386935038330105,
+      "realized_goals_over_xg": 1.9768809004918235,
+      "outcome_residual": 6.169535126537085,
+      "conditional_residual_scale": 2.450286019792439
+    },
+    "direct_free_kick": {
+      "attempts": 102,
+      "goals": 4,
+      "xg": 6.921232797205448,
+      "conditional_goals": 7.54083214700222,
+      "conditional_variance": 6.969637196891465,
+      "expected_execution_over_xg": 1.0895215300440326,
+      "realized_goals_over_xg": 0.5779317236107215,
+      "outcome_residual": -3.54083214700222,
+      "conditional_residual_scale": -1.3412207190510768
+    }
+  },
+  "players": {
+    "Erling Haaland": {
+      "total": {
+        "attempts": 310,
+        "goals": 56,
+        "xg": 48.265165250748396,
+        "conditional_goals": 52.82454543560743,
+        "conditional_variance": 36.1292148499879,
+        "expected_execution_over_xg": 1.094465235147793,
+        "realized_goals_over_xg": 1.16025708622497,
+        "outcome_residual": 3.1754545643925667,
+        "conditional_residual_scale": 0.5282951713382514
+      },
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "id": 26,
+          "name": "Erling Haaland",
+          "minutes": 2990.0,
+          "apps": 37.0,
+          "attempts": 135,
+          "goals": 23,
+          "xg": 20.561799068003893,
+          "conditional_goals": 22.411159666255116,
+          "conditional_variance": 15.049478889224952,
+          "expected_execution_over_xg": 1.0899415752549106,
+          "realized_goals_over_xg": 1.118579163424964,
+          "outcome_residual": 0.5888403337448835,
+          "conditional_residual_scale": 0.15178778348558028,
+          "kinds": {
+            "open_play": {
+              "attempts": 114,
+              "goals": 21,
+              "xg": 17.84521147608757,
+              "conditional_goals": 19.573869651183486,
+              "conditional_variance": 13.553091176217253,
+              "expected_execution_over_xg": 1.0968695819274712,
+              "realized_goals_over_xg": 1.1767862783884528,
+              "outcome_residual": 1.426130348816514,
+              "conditional_residual_scale": 0.38738253963011726
+            },
+            "penalty": {
+              "attempts": 2,
+              "goals": 1,
+              "xg": 1.5199999809265137,
+              "conditional_goals": 1.5858960151672363,
+              "conditional_variance": 0.32834889773197773,
+              "expected_execution_over_xg": 1.0433526546497427,
+              "realized_goals_over_xg": 0.6578947450975964,
+              "outcome_residual": -0.5858960151672363,
+              "conditional_residual_scale": -1.0224751525959397
+            },
+            "delivered_set_piece": {
+              "attempts": 9,
+              "goals": 1,
+              "xg": 0.6125045605003834,
+              "conditional_goals": 0.6393809281289577,
+              "conditional_variance": 0.5935195826071347,
+              "expected_execution_over_xg": 1.043879457169458,
+              "realized_goals_over_xg": 1.6326409050457578,
+              "outcome_residual": 0.36061907187104225,
+              "conditional_residual_scale": 0.46809194196699827
+            },
+            "direct_free_kick": {
+              "attempts": 10,
+              "goals": 0,
+              "xg": 0.5840830504894257,
+              "conditional_goals": 0.6120130717754364,
+              "conditional_variance": 0.5745192326685864,
+              "expected_execution_over_xg": 1.0478185786466618,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.6120130717754364,
+              "conditional_residual_scale": -0.8074365643304807
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "id": 26,
+          "name": "Erling Haaland",
+          "minutes": 2965.0,
+          "apps": 36.0,
+          "attempts": 175,
+          "goals": 33,
+          "xg": 27.703366182744503,
+          "conditional_goals": 30.413385769352317,
+          "conditional_variance": 21.079735960762953,
+          "expected_execution_over_xg": 1.0978227544166022,
+          "realized_goals_over_xg": 1.1911909831576566,
+          "outcome_residual": 2.586614230647683,
+          "conditional_residual_scale": 0.5633769563957264,
+          "kinds": {
+            "open_play": {
+              "attempts": 150,
+              "goals": 32,
+              "xg": 25.42929468303919,
+              "conditional_goals": 28.07696787081659,
+              "conditional_variance": 19.440262912923895,
+              "expected_execution_over_xg": 1.1041190178799314,
+              "realized_goals_over_xg": 1.2583911743861043,
+              "outcome_residual": 3.9230321291834116,
+              "conditional_residual_scale": 0.8897557389985868
+            },
+            "penalty": {
+              "attempts": 1,
+              "goals": 0,
+              "xg": 0.7599999904632568,
+              "conditional_goals": 0.7702232003211975,
+              "conditional_variance": 0.17697942200816996,
+              "expected_execution_over_xg": 1.0134515920871383,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.7702232003211975,
+              "conditional_residual_scale": -1.8308603095863571
+            },
+            "delivered_set_piece": {
+              "attempts": 12,
+              "goals": 1,
+              "xg": 0.813171848654747,
+              "conditional_goals": 0.846245750784874,
+              "conditional_variance": 0.7857740684302517,
+              "expected_execution_over_xg": 1.0406727092002042,
+              "realized_goals_over_xg": 1.2297523600384446,
+              "outcome_residual": 0.15375424921512604,
+              "conditional_residual_scale": 0.17345158817959175
+            },
+            "direct_free_kick": {
+              "attempts": 12,
+              "goals": 0,
+              "xg": 0.7008996605873108,
+              "conditional_goals": 0.719948947429657,
+              "conditional_variance": 0.6767195574006389,
+              "expected_execution_over_xg": 1.0271783365202147,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.719948947429657,
+              "conditional_residual_scale": -0.8751799047565866
+            }
+          }
+        }
+      ]
+    },
+    "Kylian Mbappé": {
+      "total": {
+        "attempts": 300,
+        "goals": 57,
+        "xg": 43.565566930919886,
+        "conditional_goals": 49.09413832426071,
+        "conditional_variance": 32.66306637286282,
+        "expected_execution_over_xg": 1.1269023171925492,
+        "realized_goals_over_xg": 1.308372735981665,
+        "outcome_residual": 7.905861675739288,
+        "conditional_residual_scale": 1.3833138804952996
+      },
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "id": 513,
+          "name": "Kylian Mbappé",
+          "minutes": 2411.0,
+          "apps": 32.0,
+          "attempts": 140,
+          "goals": 30,
+          "xg": 22.56462851166725,
+          "conditional_goals": 25.3147777505219,
+          "conditional_variance": 16.241044523021266,
+          "expected_execution_over_xg": 1.1218787731175213,
+          "realized_goals_over_xg": 1.3295144648398807,
+          "outcome_residual": 4.685222249478102,
+          "conditional_residual_scale": 1.1625809934009093,
+          "kinds": {
+            "open_play": {
+              "attempts": 115,
+              "goals": 28,
+              "xg": 18.886995870620012,
+              "conditional_goals": 21.507189571857452,
+              "conditional_variance": 14.374410895776045,
+              "expected_execution_over_xg": 1.1387300404567424,
+              "realized_goals_over_xg": 1.4825015154239471,
+              "outcome_residual": 6.492810428142548,
+              "conditional_residual_scale": 1.7125280565666774
+            },
+            "penalty": {
+              "attempts": 3,
+              "goals": 2,
+              "xg": 2.2799999713897705,
+              "conditional_goals": 2.352072060108185,
+              "conditional_variance": 0.5076257331196778,
+              "expected_execution_over_xg": 1.031610565624035,
+              "realized_goals_over_xg": 0.8771929934634618,
+              "outcome_residual": -0.3520720601081848,
+              "conditional_residual_scale": -0.4941510774565351
+            },
+            "delivered_set_piece": {
+              "attempts": 10,
+              "goals": 0,
+              "xg": 0.6383246891200542,
+              "conditional_goals": 0.6475435011088848,
+              "conditional_variance": 0.605471532333641,
+              "expected_execution_over_xg": 1.0144421986897278,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.6475435011088848,
+              "conditional_residual_scale": -0.8321892181401335
+            },
+            "direct_free_kick": {
+              "attempts": 12,
+              "goals": 0,
+              "xg": 0.7593079805374146,
+              "conditional_goals": 0.8079726174473763,
+              "conditional_variance": 0.7535363617919006,
+              "expected_execution_over_xg": 1.0640907749652762,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.8079726174473763,
+              "conditional_residual_scale": -0.9307746264273073
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "id": 513,
+          "name": "Kylian Mbappé",
+          "minutes": 2967.0,
+          "apps": 38.0,
+          "attempts": 160,
+          "goals": 27,
+          "xg": 21.000938419252634,
+          "conditional_goals": 23.779360573738813,
+          "conditional_variance": 16.422021849841556,
+          "expected_execution_over_xg": 1.132299904843255,
+          "realized_goals_over_xg": 1.2856568340416503,
+          "outcome_residual": 3.2206394262611866,
+          "conditional_residual_scale": 0.7947468080625608,
+          "kinds": {
+            "open_play": {
+              "attempts": 137,
+              "goals": 26,
+              "xg": 18.830577321350574,
+              "conditional_goals": 21.490275528281927,
+              "conditional_variance": 14.89348806157107,
+              "expected_execution_over_xg": 1.141243582793169,
+              "realized_goals_over_xg": 1.3807330256688708,
+              "outcome_residual": 4.509724471718073,
+              "conditional_residual_scale": 1.1685621034754563
+            },
+            "penalty": {
+              "attempts": 1,
+              "goals": 1,
+              "xg": 0.7599999904632568,
+              "conditional_goals": 0.8131305575370789,
+              "conditional_variance": 0.15194925393651815,
+              "expected_execution_over_xg": 1.0699086417638457,
+              "realized_goals_over_xg": 1.3157894901951928,
+              "outcome_residual": 0.18686944246292114,
+              "conditional_residual_scale": 0.479390036806696
+            },
+            "delivered_set_piece": {
+              "attempts": 11,
+              "goals": 0,
+              "xg": 0.7143287919461727,
+              "conditional_goals": 0.7351842373609543,
+              "conditional_variance": 0.6857514729539937,
+              "expected_execution_over_xg": 1.029195862815443,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.7351842373609543,
+              "conditional_residual_scale": -0.8877952405956503
+            },
+            "direct_free_kick": {
+              "attempts": 11,
+              "goals": 0,
+              "xg": 0.69603231549263,
+              "conditional_goals": 0.7407702505588531,
+              "conditional_variance": 0.6908330613799736,
+              "expected_execution_over_xg": 1.0642756579980903,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.7407702505588531,
+              "conditional_residual_scale": -0.8912447322063254
+            }
+          }
+        }
+      ]
+    },
+    "Harry Kane": {
+      "total": {
+        "attempts": 427,
+        "goals": 83,
+        "xg": 64.67481661774218,
+        "conditional_goals": 73.15883513912559,
+        "conditional_variance": 49.71682758859725,
+        "expected_execution_over_xg": 1.1311796301105552,
+        "realized_goals_over_xg": 1.2833434146488278,
+        "outcome_residual": 9.841164860874414,
+        "conditional_residual_scale": 1.395708755479103
+      },
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "id": 1528,
+          "name": "Harry Kane",
+          "minutes": 2678.0,
+          "apps": 34.0,
+          "attempts": 229,
+          "goals": 47,
+          "xg": 37.871698489412665,
+          "conditional_goals": 43.0666041020304,
+          "conditional_variance": 28.512361573652793,
+          "expected_execution_over_xg": 1.1371711811148373,
+          "realized_goals_over_xg": 1.2410322714503872,
+          "outcome_residual": 3.9333958979696035,
+          "conditional_residual_scale": 0.7366328218446568,
+          "kinds": {
+            "open_play": {
+              "attempts": 193,
+              "goals": 40,
+              "xg": 34.089656261727214,
+              "conditional_goals": 39.109060572460294,
+              "conditional_variance": 25.939967222577014,
+              "expected_execution_over_xg": 1.1472412708475566,
+              "realized_goals_over_xg": 1.1733764545143972,
+              "outcome_residual": 0.8909394275397062,
+              "conditional_residual_scale": 0.1749296660673026
+            },
+            "penalty": {
+              "attempts": 2,
+              "goals": 2,
+              "xg": 1.5199999809265137,
+              "conditional_goals": 1.5584582686424255,
+              "conditional_variance": 0.34406215007008356,
+              "expected_execution_over_xg": 1.0253015053937498,
+              "realized_goals_over_xg": 1.3157894901951928,
+              "outcome_residual": 0.44154173135757446,
+              "conditional_residual_scale": 0.7527544070148608
+            },
+            "delivered_set_piece": {
+              "attempts": 17,
+              "goals": 5,
+              "xg": 1.0958532840013504,
+              "conditional_goals": 1.1317813694477081,
+              "conditional_variance": 1.055548093073105,
+              "expected_execution_over_xg": 1.0327854886880217,
+              "realized_goals_over_xg": 4.562654575203005,
+              "outcome_residual": 3.868218630552292,
+              "conditional_residual_scale": 3.7650608499430356
+            },
+            "direct_free_kick": {
+              "attempts": 17,
+              "goals": 0,
+              "xg": 1.1661889627575874,
+              "conditional_goals": 1.267303891479969,
+              "conditional_variance": 1.1727841079325887,
+              "expected_execution_over_xg": 1.0867054413577057,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -1.267303891479969,
+              "conditional_residual_scale": -1.1702313602040821
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "id": 1528,
+          "name": "Harry Kane",
+          "minutes": 2619.0,
+          "apps": 32.0,
+          "attempts": 198,
+          "goals": 36,
+          "xg": 26.803118128329515,
+          "conditional_goals": 30.09223103709519,
+          "conditional_variance": 21.204466014944455,
+          "expected_execution_over_xg": 1.1227138160947494,
+          "realized_goals_over_xg": 1.343127311816376,
+          "outcome_residual": 5.907768962904811,
+          "conditional_residual_scale": 1.2829503003382248,
+          "kinds": {
+            "open_play": {
+              "attempts": 157,
+              "goals": 29,
+              "xg": 22.65794551745057,
+              "conditional_goals": 25.75529864989221,
+              "conditional_variance": 18.258578510293944,
+              "expected_execution_over_xg": 1.1367005287419434,
+              "realized_goals_over_xg": 1.2799042162787857,
+              "outcome_residual": 3.244701350107789,
+              "conditional_residual_scale": 0.7593486896581269
+            },
+            "penalty": {
+              "attempts": 2,
+              "goals": 2,
+              "xg": 1.5199999809265137,
+              "conditional_goals": 1.5419342517852783,
+              "conditional_variance": 0.3531508850564009,
+              "expected_execution_over_xg": 1.0144304415355285,
+              "realized_goals_over_xg": 1.3157894901951928,
+              "outcome_residual": 0.4580657482147217,
+              "conditional_residual_scale": 0.7708105837745295
+            },
+            "delivered_set_piece": {
+              "attempts": 19,
+              "goals": 4,
+              "xg": 1.2531856149435043,
+              "conditional_goals": 1.2835398502647877,
+              "conditional_variance": 1.195644091100505,
+              "expected_execution_over_xg": 1.024221659552525,
+              "realized_goals_over_xg": 3.191865556308932,
+              "outcome_residual": 2.7164601497352123,
+              "conditional_residual_scale": 2.484290493079291
+            },
+            "direct_free_kick": {
+              "attempts": 20,
+              "goals": 1,
+              "xg": 1.3719870150089264,
+              "conditional_goals": 1.5114582851529121,
+              "conditional_variance": 1.3970925284936055,
+              "expected_execution_over_xg": 1.1016564068159773,
+              "realized_goals_over_xg": 0.7288698719889078,
+              "outcome_residual": -0.5114582851529121,
+              "conditional_residual_scale": -0.4327106986336553
+            }
+          }
+        }
+      ]
+    },
+    "Aditya Singh": {
+      "total": {
+        "attempts": 290,
+        "goals": 66,
+        "xg": 47.665844444185495,
+        "conditional_goals": 56.41442197561264,
+        "conditional_variance": 36.06386724343219,
+        "expected_execution_over_xg": 1.183539757523258,
+        "realized_goals_over_xg": 1.3846392688433948,
+        "outcome_residual": 9.58557802438736,
+        "conditional_residual_scale": 1.5961810802956835
+      },
+      "seasons": [
+        {
+          "seed": 17,
+          "year": 2026,
+          "id": 5872,
+          "name": "Aditya Singh",
+          "minutes": 1549.0,
+          "apps": 19.0,
+          "attempts": 128,
+          "goals": 28,
+          "xg": 20.128750441595912,
+          "conditional_goals": 24.636902829632163,
+          "conditional_variance": 15.130413154816877,
+          "expected_execution_over_xg": 1.223965834397757,
+          "realized_goals_over_xg": 1.3910451163495081,
+          "outcome_residual": 3.363097170367837,
+          "conditional_residual_scale": 0.8645975928124199,
+          "kinds": {
+            "open_play": {
+              "attempts": 104,
+              "goals": 24,
+              "xg": 16.112446745857596,
+              "conditional_goals": 20.198559930548072,
+              "conditional_variance": 12.911240843777584,
+              "expected_execution_over_xg": 1.2535997945650923,
+              "realized_goals_over_xg": 1.489531688051676,
+              "outcome_residual": 3.801440069451928,
+              "conditional_residual_scale": 1.0579475980986022
+            },
+            "penalty": {
+              "attempts": 3,
+              "goals": 3,
+              "xg": 2.2799999713897705,
+              "conditional_goals": 2.4701133370399475,
+              "conditional_variance": 0.43611580175813813,
+              "expected_execution_over_xg": 1.0833830561560462,
+              "realized_goals_over_xg": 1.3157894901951928,
+              "outcome_residual": 0.5298866629600525,
+              "conditional_residual_scale": 0.8023836623611392
+            },
+            "delivered_set_piece": {
+              "attempts": 11,
+              "goals": 1,
+              "xg": 0.9149368181824684,
+              "conditional_goals": 0.9964856207370758,
+              "conditional_variance": 0.90575341377036,
+              "expected_execution_over_xg": 1.0891305289436324,
+              "realized_goals_over_xg": 1.092971645830704,
+              "outcome_residual": 0.0035143792629241943,
+              "conditional_residual_scale": 0.003692696696384868
+            },
+            "direct_free_kick": {
+              "attempts": 10,
+              "goals": 0,
+              "xg": 0.8213669061660767,
+              "conditional_goals": 0.9717439413070679,
+              "conditional_variance": 0.8773030955107952,
+              "expected_execution_over_xg": 1.183081439015983,
+              "realized_goals_over_xg": 0.0,
+              "outcome_residual": -0.9717439413070679,
+              "conditional_residual_scale": -1.037473495826482
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "year": 2027,
+          "id": 5872,
+          "name": "Aditya Singh",
+          "minutes": 3110.0,
+          "apps": 38.0,
+          "attempts": 162,
+          "goals": 38,
+          "xg": 27.537094002589583,
+          "conditional_goals": 31.777519145980477,
+          "conditional_variance": 20.933454088615317,
+          "expected_execution_over_xg": 1.1539895656016617,
+          "realized_goals_over_xg": 1.379956795601834,
+          "outcome_residual": 6.222480854019523,
+          "conditional_residual_scale": 1.3600131946953145,
+          "kinds": {
+            "open_play": {
+              "attempts": 143,
+              "goals": 33,
+              "xg": 25.422016931697726,
+              "conditional_goals": 29.506584146991372,
+              "conditional_variance": 19.441056346525812,
+              "expected_execution_over_xg": 1.1606704623896602,
+              "realized_goals_over_xg": 1.2980874054431764,
+              "outcome_residual": 3.493415853008628,
+              "conditional_residual_scale": 0.7923012794202735
+            },
+            "penalty": {
+              "attempts": 1,
+              "goals": 1,
+              "xg": 0.7599999904632568,
+              "conditional_goals": 0.8110102415084839,
+              "conditional_variance": 0.15327262967683453,
+              "expected_execution_over_xg": 1.067118752217528,
+              "realized_goals_over_xg": 1.3157894901951928,
+              "outcome_residual": 0.1889897584915161,
+              "conditional_residual_scale": 0.4827318631287298
+            },
+            "delivered_set_piece": {
+              "attempts": 8,
+              "goals": 1,
+              "xg": 0.5337101742625237,
+              "conditional_goals": 0.550303615629673,
+              "conditional_variance": 0.5122758606992952,
+              "expected_execution_over_xg": 1.0310907345734566,
+              "realized_goals_over_xg": 1.8736761040424081,
+              "outcome_residual": 0.449696384370327,
+              "conditional_residual_scale": 0.6283005645577442
+            },
+            "direct_free_kick": {
+              "attempts": 10,
+              "goals": 3,
+              "xg": 0.8213669061660767,
+              "conditional_goals": 0.9096211418509483,
+              "conditional_variance": 0.826849251713377,
+              "expected_execution_over_xg": 1.1074480052974365,
+              "realized_goals_over_xg": 3.6524481050779194,
+              "outcome_residual": 2.0903788581490517,
+              "conditional_residual_scale": 2.2988563573238205
+            }
+          }
+        }
+      ]
+    }
+  },
+  "team_shot_shares": [
+    {
+      "seed": 17,
+      "year": 2026,
+      "id": 26,
+      "name": "Erling Haaland",
+      "club_id": 1,
+      "shots": 135.0,
+      "observed_team_shots": 540.0,
+      "share": 0.25
+    },
+    {
+      "seed": 17,
+      "year": 2026,
+      "id": 513,
+      "name": "Kylian Mbappé",
+      "club_id": 20,
+      "shots": 140.0,
+      "observed_team_shots": 686.0,
+      "share": 0.20408163265306123
+    },
+    {
+      "seed": 17,
+      "year": 2026,
+      "id": 1528,
+      "name": "Harry Kane",
+      "club_id": 60,
+      "shots": 229.0,
+      "observed_team_shots": 751.0,
+      "share": 0.30492676431424764
+    },
+    {
+      "seed": 17,
+      "year": 2026,
+      "id": 5872,
+      "name": "Aditya Singh",
+      "club_id": 235,
+      "shots": 128.0,
+      "observed_team_shots": 305.0,
+      "share": 0.419672131147541
+    },
+    {
+      "seed": 17,
+      "year": 2027,
+      "id": 26,
+      "name": "Erling Haaland",
+      "club_id": 1,
+      "shots": 175.0,
+      "observed_team_shots": 518.0,
+      "share": 0.33783783783783783
+    },
+    {
+      "seed": 17,
+      "year": 2027,
+      "id": 513,
+      "name": "Kylian Mbappé",
+      "club_id": 20,
+      "shots": 160.0,
+      "observed_team_shots": 629.0,
+      "share": 0.2543720190779014
+    },
+    {
+      "seed": 17,
+      "year": 2027,
+      "id": 1528,
+      "name": "Harry Kane",
+      "club_id": 60,
+      "shots": 198.0,
+      "observed_team_shots": 803.0,
+      "share": 0.2465753424657534
+    },
+    {
+      "seed": 17,
+      "year": 2027,
+      "id": 5872,
+      "name": "Aditya Singh",
+      "club_id": 40,
+      "shots": 162.0,
+      "observed_team_shots": 584.0,
+      "share": 0.2773972602739726
+    }
+  ],
+  "missing": [],
+  "limits": "Conditional probabilities are internal diagnostics, not provider xG/xGOT. Residual scale uses sum(p*(1-p)); adaptive match state means this is not an exact fixed-binomial p-value. Team shots use uniquely assigned club ledgers only; multi-club contributions cannot be split here."
+}

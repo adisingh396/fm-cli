@@ -22,6 +22,8 @@ pub struct Database {
     players: Vec<Player>,
     clubs: Vec<Club>,
     club_index: HashMap<String, usize>,
+    source_positions: HashMap<PlayerId, String>,
+    estimated_names: std::collections::HashSet<String>,
 }
 
 /// The world runs on a FIFA-style 0-100 attribute scale (elite ~88-95, 99 a
@@ -40,9 +42,11 @@ impl Database {
             .get_or_init(|| {
                 // Single source of truth: the 2026 players database (EA FC-style
                 // dump). Its stats, position, age (from birthdate) and a derived
-                // potential cap are the starting world; nothing else is merged.
+                // potential cap are the starting world. A separate, explicitly
+                // labelled FotMob-identity supplement closes two roster gaps.
                 match Self::from_fc27("data/players.csv") {
-                    Some(db) => {
+                    Some(mut db) => {
+                        db.merge_verified_squads();
                         eprintln!(
                             "  Loaded {} players / {} clubs from the 2026 players database.",
                             db.players.len(),
@@ -51,12 +55,95 @@ impl Database {
                         db
                     }
                     None => {
-                        eprintln!("  data/players.csv missing or unparsable — using procedural fallback.");
+                        eprintln!(
+                            "  data/players.csv missing or unparsable — using procedural fallback."
+                        );
                         Self::procedural()
                     }
                 }
             })
             .clone()
+    }
+
+    /// FotMob supplies the real identities; attribute estimates are a separate,
+    /// user-approved model file. Preserve existing rated profiles on a unique
+    /// full-name/country/age match, rather than cloning or overwriting them.
+    fn merge_verified_squads(&mut self) {
+        let supplemental =
+            Self::from_fc27_content(include_str!("../data/fotmob-squad-estimates.csv"))
+                .expect("validated FotMob engine-estimate CSV");
+        for club in supplemental.clubs {
+            let target = if let Some(i) = self.clubs.iter().position(|c| c.name == club.name) {
+                i
+            } else {
+                let mut c = club.clone();
+                c.id = self.clubs.iter().map(|c| c.id).max().unwrap_or(0) + 1;
+                c.squad.clear();
+                self.clubs.push(c);
+                self.clubs.len() - 1
+            };
+            for source_id in club.squad {
+                let mut incoming = supplemental
+                    .players
+                    .iter()
+                    .find(|p| p.id == source_id)
+                    .unwrap()
+                    .clone();
+                let listed_position = supplemental.source_positions.get(&source_id).cloned();
+                let matches: Vec<_> = self
+                    .players
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, p)| {
+                        p.name == incoming.name
+                            && p.name.chars().count() >= 8
+                            && p.nation == incoming.nation
+                            && p.age.abs_diff(incoming.age) <= 1
+                    })
+                    .map(|(i, _)| i)
+                    .collect();
+                let id = if matches.len() == 1 {
+                    let id = self.players[matches[0]].id;
+                    for c in &mut self.clubs {
+                        c.squad.retain(|p| *p != id);
+                    }
+                    id
+                } else {
+                    incoming.id = self.players.iter().map(|p| p.id).max().unwrap_or(0) + 1;
+                    let id = incoming.id;
+                    self.estimated_names.insert(incoming.name.clone());
+                    self.players.push(incoming);
+                    if let Some(position) = listed_position {
+                        self.source_positions.insert(id, position);
+                    }
+                    id
+                };
+                self.clubs[target].squad.push(id);
+            }
+        }
+        self.clubs.sort_by(|a, b| a.name.cmp(&b.name));
+        self.club_index = self
+            .clubs
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.name.clone(), i))
+            .collect();
+    }
+
+    pub fn fotmob_profile(name: &str) -> Option<&'static serde_json::Value> {
+        if !DB_CACHE.get()?.estimated_names.contains(name) {
+            return None;
+        }
+        static DATA: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            serde_json::from_str(include_str!(
+                "../data/benchmarks/fotmob-squad-estimates.json"
+            ))
+            .unwrap()
+        })["players"]
+            .as_array()?
+            .iter()
+            .find(|p| p["name"].as_str() == Some(name))
     }
 
     /// Normalise an FC-dump league label to the Big-5 names the sim builds its
@@ -92,6 +179,10 @@ impl Database {
     /// biggest clubs — so no per-club constant is hardcoded.
     fn from_fc27(path: &str) -> Option<Self> {
         let content = fs::read_to_string(path).ok()?;
+        Self::from_fc27_content(&content)
+    }
+
+    fn from_fc27_content(content: &str) -> Option<Self> {
         let content = content.trim_start_matches('\u{feff}');
         let mut lines = content.lines();
         let headers: Vec<&str> = parse_csv_line(lines.next()?);
@@ -107,6 +198,7 @@ impl Database {
         let i_league = col("league")?;
         let i_nat = col("nationality");
         let i_gender = col("gender");
+        let i_edition = col("edition");
         let i_birth = col("birthdate");
         let i_preferred_foot = col("preferred_foot");
         let i_skill_moves = col("skill_moves");
@@ -166,18 +258,26 @@ impl Database {
             if vals.is_empty() {
                 return 1;
             }
-            (vals.iter().sum::<f32>() / vals.len() as f32).round().clamp(1.0, 99.0) as u8
+            (vals.iter().sum::<f32>() / vals.len() as f32)
+                .round()
+                .clamp(1.0, 99.0) as u8
         };
 
         let mut players: Vec<Player> = Vec::new();
+        let mut source_positions = HashMap::new();
         // Club squads accumulate by lowercased name → (display name, league,
         // player indices). Reputation is derived afterwards from squad quality.
         let mut squads: HashMap<String, (String, String, Vec<usize>)> = HashMap::new();
 
         for line in lines {
-            let fields: Vec<String> =
-                parse_csv_line(line).iter().map(|s| s.to_string()).collect();
+            let fields: Vec<String> = parse_csv_line(line).iter().map(|s| s.to_string()).collect();
             if fields.len() < headers.len() / 2 {
+                continue;
+            }
+            // Appended procedural rows are simulation material, not rated real
+            // players. The world has an explicit generated-player pipeline;
+            // importing these again hid missing squads behind false source IDs.
+            if get(&fields, i_edition).eq_ignore_ascii_case("simregen") {
                 continue;
             }
             // Men's football only — the dump also lists women's players.
@@ -188,8 +288,10 @@ impl Database {
                     }
                 }
             }
-            let ovr_raw: f32 =
-                fields.get(i_ovr).and_then(|s| s.trim().parse().ok()).unwrap_or(0.0);
+            let ovr_raw: f32 = fields
+                .get(i_ovr)
+                .and_then(|s| s.trim().parse().ok())
+                .unwrap_or(0.0);
             if ovr_raw < 40.0 {
                 continue; // filler reserve records
             }
@@ -207,7 +309,14 @@ impl Database {
             // as forwards through fc_position.
             let _ = i_alt;
             let pos = fc_position(&get(&fields, Some(i_pos)));
+            let listed_position = get(&fields, Some(i_pos)).trim().to_uppercase();
             let age = Self::age_from_birthdate(&get(&fields, i_birth));
+            let nation = get(&fields, i_nat)
+                .split(',')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_string();
             let attrs = Attributes {
                 pace: avg(&fields, &[c_acc, c_spr]),
                 shooting: avg(&fields, &[c_fin, c_pow, c_ls, c_vol]),
@@ -222,6 +331,17 @@ impl Database {
                 goalkeeping: avg(&fields, &[c_gkd, c_gkh, c_gkk, c_gkp, c_gkr]),
                 first_touch: scaled(&fields, c_con),
             };
+            // National rankings are team results, not an attribute conversion
+            // table. All nationalities use the same source-preserving mapping.
+            let seen_ovr: u8 = fields
+                .get(i_ovr)
+                .and_then(|s| s.trim().parse().ok())
+                .unwrap_or(0.0f32)
+                .round()
+                .clamp(0.0, 99.0) as u8;
+            // Preserve the imported attribute profile. The source card is
+            // metadata, not a target to force the attributes to match: live
+            // overall is calculated from these attributes and the position.
 
             let foot = if get(&fields, i_preferred_foot)
                 .trim()
@@ -249,10 +369,14 @@ impl Database {
                 name,
                 age,
                 position: pos,
-                nation: get(&fields, i_nat).split(',').next().unwrap_or("").trim().to_string(),
+                nation,
                 attrs,
                 potential: 0,
-                contract: Contract { wage: 1000, years: 3 },
+                seen_ovr,
+                contract: Contract {
+                    wage: 1000,
+                    years: 3,
+                },
                 morale: 75,
                 fitness: 90,
                 form: 0,
@@ -290,6 +414,7 @@ impl Database {
 
             let idx = players.len();
             let club_name = get(&fields, Some(i_club));
+            source_positions.insert(player.id, listed_position);
             players.push(player);
 
             if club_name.trim().len() < 2 || club_name.chars().all(|c| c.is_ascii_digit()) {
@@ -313,8 +438,11 @@ impl Database {
                 continue;
             }
             let topn = idxs.len().min(15);
-            let avg_ovr: f32 =
-                idxs[..topn].iter().map(|&i| players[i].overall() as f32).sum::<f32>() / topn as f32;
+            let avg_ovr: f32 = idxs[..topn]
+                .iter()
+                .map(|&i| players[i].overall() as f32)
+                .sum::<f32>()
+                / topn as f32;
             let reputation = (2.24 * avg_ovr - 95.0).round().clamp(35.0, 99.0) as u8;
             let new_id = clubs.len() as ClubId + 1;
             let squad: Vec<PlayerId> = idxs.iter().map(|&i| players[i].id).collect();
@@ -341,8 +469,25 @@ impl Database {
                 lineup: Vec::new(),
             });
         }
-        let club_index = clubs.iter().enumerate().map(|(i, c)| (c.name.clone(), i)).collect();
-        Some(Database { players, clubs, club_index })
+        // Deterministic club order: the HashMap above iterates in
+        // per-process random order, so without this the whole world
+        // (and every seed) would shift between runs.
+        clubs.sort_by(|a, b| a.name.cmp(&b.name));
+        for (i, c) in clubs.iter_mut().enumerate() {
+            c.id = i as ClubId + 1;
+        }
+        let club_index = clubs
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.name.clone(), i))
+            .collect();
+        Some(Database {
+            players,
+            clubs,
+            club_index,
+            source_positions,
+            estimated_names: Default::default(),
+        })
     }
 
     fn procedural() -> Self {
@@ -351,10 +496,26 @@ impl Database {
         let mut clubs = Vec::new();
 
         let club_names = [
-            "Manchester City", "Liverpool", "Arsenal", "Chelsea", "Tottenham Hotspur",
-            "Manchester United", "Leicester City", "West Ham United", "Wolverhampton", "Crystal Palace",
-            "Everton", "Aston Villa", "Newcastle United", "Brighton", "Southampton",
-            "Leeds United", "Fulham", "Brentford", "Nottingham Forest", "Bournemouth",
+            "Manchester City",
+            "Liverpool",
+            "Arsenal",
+            "Chelsea",
+            "Tottenham Hotspur",
+            "Manchester United",
+            "Leicester City",
+            "West Ham United",
+            "Wolverhampton",
+            "Crystal Palace",
+            "Everton",
+            "Aston Villa",
+            "Newcastle United",
+            "Brighton",
+            "Southampton",
+            "Leeds United",
+            "Fulham",
+            "Brentford",
+            "Nottingham Forest",
+            "Bournemouth",
         ];
 
         for (i, name) in club_names.iter().enumerate() {
@@ -381,7 +542,12 @@ impl Database {
                 league: "Premier League".to_string(),
                 lineup: Vec::new(),
             };
-            let plan = [(Position::GK, 3), (Position::DEF, 8), (Position::MID, 8), (Position::FWD, 5)];
+            let plan = [
+                (Position::GK, 3),
+                (Position::DEF, 8),
+                (Position::MID, 8),
+                (Position::FWD, 5),
+            ];
             let mut squad_ids = Vec::new();
             for (pos, count) in plan {
                 for _ in 0..count {
@@ -398,12 +564,26 @@ impl Database {
             clubs.push(club);
         }
 
-        let club_index = clubs.iter().enumerate().map(|(i, c)| (c.name.clone(), i)).collect();
-        Database { players, clubs, club_index }
+        let club_index = clubs
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.name.clone(), i))
+            .collect();
+        Database {
+            players,
+            clubs,
+            club_index,
+            source_positions: HashMap::new(),
+            estimated_names: Default::default(),
+        }
     }
 
     pub fn players(&self) -> &[Player] {
         &self.players
+    }
+
+    pub fn source_position(&self, id: PlayerId) -> Option<&str> {
+        self.source_positions.get(&id).map(String::as_str)
     }
 
     pub fn clubs(&self) -> &[Club] {
@@ -426,8 +606,7 @@ impl Database {
 pub(crate) fn clean_name(raw: &str) -> String {
     let mut out = String::new();
     for c in raw.chars() {
-        if c == ' ' || c == '-' || c == '\'' || c == '.' || c == ',' || c.is_ascii_alphanumeric()
-        {
+        if c == ' ' || c == '-' || c == '\'' || c == '.' || c == ',' || c.is_ascii_alphanumeric() {
             out.push(c);
         } else if c.is_alphabetic() {
             // Latin and Latin-1/Extended accents sit below U+0250; anything at
@@ -452,7 +631,7 @@ pub(crate) fn clean_name(raw: &str) -> String {
 }
 
 /// Split a CSV line honoring double-quoted fields (which may contain commas).
-fn parse_csv_line(line: &str) -> Vec<&str> {
+pub(crate) fn parse_csv_line(line: &str) -> Vec<&str> {
     // We return owned-free slices where possible, but quoted fields with
     // commas need reconstruction; for the FM dataset quoted fields are the
     // nationality/foot lists, which we don't index by column offset issues
@@ -505,7 +684,114 @@ fn fc_position(pos_str: &str) -> Position {
 
 #[cfg(test)]
 mod tests {
-    use super::clean_name;
+    use super::{clean_name, Database};
+
+    #[test]
+    fn completion_reference_clubs_have_real_identity_squads() {
+        let db = Database::load();
+        for name in ["Slovan Bratislava", "Sabah"] {
+            let club = db
+                .clubs
+                .iter()
+                .find(|c| c.name == name)
+                .expect("verified reference club missing");
+            assert!(
+                club.squad.len() >= 18,
+                "reference squad remains incomplete: {name}"
+            );
+        }
+    }
+
+    #[test]
+    fn generated_csv_rows_are_not_imported_as_real_source_players() {
+        let content = "common_name,overall_rating,position,club,league,gender,edition\nReal Player,70,CM,Real Club,Eredivisie,Men's Football,fc27\nGenerated Player,90,ST,Generated Club,Slovak Superliga,Men's Football,simregen\n";
+        let db = Database::from_fc27_content(content).unwrap();
+        assert_eq!(
+            db.players.len(),
+            1,
+            "simregen is not sourced player evidence"
+        );
+        assert_eq!(db.players[0].name, "Real Player");
+    }
+
+    #[test]
+    fn japan_import_uses_the_same_source_mapping_as_every_nation() {
+        // A team ranking cannot imply an arbitrary 80+ attribute OVR. Test
+        // actual source fidelity, including GK/DEF/MID/FWD, not a desired rank.
+        let source = std::fs::read_to_string("data/players.csv").unwrap();
+        let header = source.lines().next().unwrap();
+        let columns = super::parse_csv_line(header);
+        let nationality = columns.iter().position(|c| *c == "nationality").unwrap();
+        let gender = columns.iter().position(|c| *c == "gender").unwrap();
+        let rows: Vec<_> = source
+            .lines()
+            .skip(1)
+            .filter(|row| {
+                let fields = super::parse_csv_line(row);
+                fields.get(nationality) == Some(&"Japan")
+                    && fields.get(gender) == Some(&"Men's Football")
+            })
+            .collect();
+        let original = format!("{}\n{}", header, rows.join("\n"));
+        let neutral = format!(
+            "{}\n{}",
+            header,
+            rows.iter()
+                .map(|row| {
+                    let mut fields = super::parse_csv_line(row);
+                    fields[nationality] = "Test Nation";
+                    fields
+                        .iter()
+                        .map(|v| format!("\"{}\"", v.replace('"', "\"\"")))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        );
+        let japanese = Database::from_fc27_content(&original).unwrap();
+        let other = Database::from_fc27_content(&neutral).unwrap();
+        assert!(japanese.players.len() >= 11);
+        assert_eq!(japanese.players.len(), other.players.len());
+        for (a, b) in japanese.players.iter().zip(&other.players) {
+            assert_eq!(a.seen_ovr, b.seen_ovr, "{} source card", a.name);
+            assert_eq!(
+                format!("{:?}", a.attrs),
+                format!("{:?}", b.attrs),
+                "{} attributes",
+                a.name
+            );
+            assert_eq!(a.overall(), b.overall(), "{} live overall", a.name);
+        }
+        for pos in [
+            crate::model::Position::GK,
+            crate::model::Position::DEF,
+            crate::model::Position::MID,
+            crate::model::Position::FWD,
+        ] {
+            assert!(japanese.players.iter().any(|p| p.position == pos));
+        }
+    }
+
+    #[test]
+    fn imported_overalls_are_derived_from_role_attributes() {
+        let db = Database::load();
+        let imported: Vec<_> = db.players().iter().filter(|p| p.seen_ovr > 0).collect();
+        assert!(
+            !imported.is_empty(),
+            "the source player database did not load"
+        );
+        for p in imported {
+            assert_eq!(
+                p.overall(),
+                p.attrs.overall(p.position),
+                "{} {:?}: source card {} must not override attribute OVR",
+                p.name,
+                p.position,
+                p.seen_ovr
+            );
+        }
+    }
 
     #[test]
     fn clean_name_strips_native_script_tail() {
@@ -522,7 +808,10 @@ mod tests {
     fn clean_name_keeps_latin_accents_and_punctuation() {
         // Accented Latin, hyphens and apostrophes are all legitimate.
         assert_eq!(clean_name("Kylian Mbappé"), "Kylian Mbappé");
-        assert_eq!(clean_name("Pierre-Emerick Aubameyang"), "Pierre-Emerick Aubameyang");
+        assert_eq!(
+            clean_name("Pierre-Emerick Aubameyang"),
+            "Pierre-Emerick Aubameyang"
+        );
         assert_eq!(clean_name("N'Golo Kanté"), "N'Golo Kanté");
         assert_eq!(clean_name("Erling Braut Håland"), "Erling Braut Håland");
     }
@@ -533,4 +822,3 @@ mod tests {
         assert_eq!(clean_name("Χαράλαμπος"), "Χαράλαμπος");
     }
 }
-

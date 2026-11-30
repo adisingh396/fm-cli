@@ -1,0 +1,1416 @@
+{
+  "retrieved_at": "2026-11-29",
+  "team_id": 951893,
+  "source": "https://www.fotmob.com/api/data/matchDetails?matchId=6106421",
+  "team_route_status": "squad unavailable; roster recovered from verified team side of match",
+  "players": [
+    {
+      "id": 489507,
+      "name": "Stas Pokatilov",
+      "birthdate": "1992-12-08T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Keeper",
+        "key": "keeper_long"
+      },
+      "country": "Kazakhstan",
+      "market_value": 168697,
+      "preferred_foot": "Right",
+      "height": 190,
+      "age": 33,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=489507"
+    },
+    {
+      "id": 542777,
+      "name": "Akim Zedadka",
+      "birthdate": "1995-05-30T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Back",
+        "key": "rightback"
+      },
+      "country": "Algeria",
+      "market_value": 325872,
+      "preferred_foot": "Right",
+      "height": 173,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.52
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.71
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.45
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.92
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.52
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=542777"
+    },
+    {
+      "id": 764834,
+      "name": "Steve Solvet",
+      "birthdate": "1996-03-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Guadeloupe",
+      "market_value": 551496,
+      "preferred_foot": "Right",
+      "height": 191,
+      "age": 30,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 5
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.35
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.51
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.99
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.85
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.81
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.25
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=764834"
+    },
+    {
+      "id": 1489096,
+      "name": "Almeida",
+      "birthdate": "2000-01-15T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Brazil",
+      "market_value": 481784,
+      "preferred_foot": "Left",
+      "height": 189,
+      "age": 26,
+      "league": {
+        "leagueId": 185,
+        "leagueName": "Liga Portugal 2",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 5
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 9
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 520
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 2
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_center_backs",
+        "title": "Stats compared to other center-backs",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.32
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.34
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.31
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.05
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.18
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1489096"
+    },
+    {
+      "id": 823121,
+      "name": "Tymoteusz Puchacz",
+      "birthdate": "1999-01-23T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Back",
+        "key": "leftback"
+      },
+      "country": "Poland",
+      "market_value": 1572631,
+      "preferred_foot": "Left",
+      "height": 176,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_fullbacks",
+        "title": "Stats compared to other fullbacks",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.87
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.3
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.71
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.32
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.38
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=823121"
+    },
+    {
+      "id": 1429286,
+      "name": "Umarali Rakhmonaliev",
+      "birthdate": "2003-08-18T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Uzbekistan",
+      "market_value": 1015360,
+      "preferred_foot": "Left",
+      "height": 170,
+      "age": 23,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.83
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.05
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.13
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.17
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1429286"
+    },
+    {
+      "id": 906920,
+      "name": "Ivan Lepinjica",
+      "birthdate": "1999-07-09T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Croatia",
+      "market_value": 1083696,
+      "preferred_foot": "Left",
+      "height": 190,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=906920"
+    },
+    {
+      "id": 1271367,
+      "name": "Du Queiroz",
+      "birthdate": "2000-01-07T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Defensive Midfielder",
+        "key": "centerdefensivemidfielder"
+      },
+      "country": "Brazil",
+      "market_value": 1125546,
+      "preferred_foot": "Right",
+      "height": 171,
+      "age": 26,
+      "league": {
+        "leagueId": 63,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 19
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 24
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 1710
+          },
+          {
+            "title": "Rating",
+            "localizedTitleId": "rating",
+            "value": 6.9
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 1
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.47
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.3
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.39
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.65
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.73
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.35
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1271367"
+    },
+    {
+      "id": 1239800,
+      "name": "Xander Severina",
+      "birthdate": "2001-04-12T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Curacao",
+      "market_value": 459431,
+      "preferred_foot": "Left",
+      "height": 185,
+      "age": 25,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 4
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1239800"
+    },
+    {
+      "id": 1661503,
+      "name": "Xayal Əliyev",
+      "birthdate": "2004-02-18T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "forward",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 528412,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 22,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1661503"
+    },
+    {
+      "id": 1624072,
+      "name": "Christian Nwachukwu",
+      "birthdate": "2005-12-27T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Nigeria",
+      "market_value": 741202,
+      "preferred_foot": null,
+      "height": 169,
+      "age": 20,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_midfielders",
+        "title": "Stats compared to other midfielders",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.42
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.03
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.42
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.74
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.95
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.28
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=1624072"
+    },
+    {
+      "id": 617465,
+      "name": "Joy-Lance Mickels",
+      "birthdate": "1994-03-29T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Rwanda",
+      "market_value": 351607,
+      "preferred_foot": "Both",
+      "height": 181,
+      "age": 32,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 8
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=617465"
+    },
+    {
+      "id": 688887,
+      "name": "Aleksey Isaev",
+      "birthdate": "1995-11-09T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Attacking Midfielder",
+        "key": "centerattackingmidfielder"
+      },
+      "country": "Azerbaijan",
+      "market_value": 554698,
+      "preferred_foot": "Right",
+      "height": 177,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=688887"
+    },
+    {
+      "id": 876149,
+      "name": "Kaheem Parris",
+      "birthdate": "2000-01-06T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Winger",
+        "key": "rightwinger"
+      },
+      "country": "Jamaica",
+      "market_value": 896379,
+      "preferred_foot": "Left",
+      "height": 184,
+      "age": 26,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=876149"
+    },
+    {
+      "id": 1441450,
+      "name": "Rəhman Daşdəmirov",
+      "birthdate": "1999-10-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Center Back",
+        "key": "centerback"
+      },
+      "country": "Azerbaijan",
+      "market_value": 212454,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 27,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 1
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1441450"
+    },
+    {
+      "id": 763300,
+      "name": "Tellur Mütallimov",
+      "birthdate": "1995-04-08T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Right Wing-Back",
+        "key": "right_wing_back"
+      },
+      "country": "Azerbaijan",
+      "market_value": 153512,
+      "preferred_foot": null,
+      "height": null,
+      "age": 31,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=763300"
+    },
+    {
+      "id": 1297104,
+      "name": "Amin Ramazanov",
+      "birthdate": "2003-01-20T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 521008,
+      "preferred_foot": null,
+      "height": null,
+      "age": 23,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1297104"
+    },
+    {
+      "id": 1667434,
+      "name": "Rəvan Mirzəmmədov",
+      "birthdate": "2005-08-02T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "keeper",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": null,
+      "preferred_foot": null,
+      "height": null,
+      "age": 21,
+      "league": {
+        "stats": null
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1667434"
+    },
+    {
+      "id": 1351085,
+      "name": "Abdulakh Khaybulaev",
+      "birthdate": "2001-08-19T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Central Midfielder",
+        "key": "centermidfielder"
+      },
+      "country": "Azerbaijan",
+      "market_value": 201543,
+      "preferred_foot": null,
+      "height": 178,
+      "age": 25,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1351085"
+    },
+    {
+      "id": 1384982,
+      "name": "Rauf Rüstamli",
+      "birthdate": "2003-11-01T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "midfielder",
+        "key": null
+      },
+      "country": "Azerbaijan",
+      "market_value": 177485,
+      "preferred_foot": "Right",
+      "height": null,
+      "age": 23,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 3
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1384982"
+    },
+    {
+      "id": 1106946,
+      "name": "Rodrigo Fernandes",
+      "birthdate": "2001-03-23T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "midfielder",
+        "key": null
+      },
+      "country": "Portugal",
+      "market_value": 339683,
+      "preferred_foot": "Left",
+      "height": 181,
+      "age": 25,
+      "league": {
+        "leagueId": 185,
+        "leagueName": "Liga Portugal 2",
+        "season": "2025/2026",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 0
+          },
+          {
+            "title": "Assists",
+            "localizedTitleId": "assists",
+            "value": 0
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 1
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 11
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1106946"
+    },
+    {
+      "id": 1197093,
+      "name": "Orphé Mbina",
+      "birthdate": "2000-11-02T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Striker",
+        "key": "striker"
+      },
+      "country": "Gabon",
+      "market_value": 202405,
+      "preferred_foot": "Right",
+      "height": 188,
+      "age": 26,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": null,
+      "source": "https://www.fotmob.com/api/data/playerData?id=1197093"
+    },
+    {
+      "id": 458807,
+      "name": "Veljko Simić",
+      "birthdate": "1995-02-17T00:00:00.000Z",
+      "team_id": 951893,
+      "position": {
+        "label": "Left Winger",
+        "key": "leftwinger"
+      },
+      "country": "Serbia",
+      "market_value": 577965,
+      "preferred_foot": "Right",
+      "height": 178,
+      "age": 31,
+      "league": {
+        "leagueId": 262,
+        "leagueName": "Premier League",
+        "season": "2026/2027",
+        "stats": [
+          {
+            "title": "Goals",
+            "localizedTitleId": "goals",
+            "value": 2
+          },
+          {
+            "title": "Started",
+            "localizedTitleId": "player_started_matches",
+            "value": 0
+          },
+          {
+            "title": "Matches",
+            "localizedTitleId": "matches_uppercase",
+            "value": 0
+          },
+          {
+            "title": "Minutes played",
+            "localizedTitleId": "minutes_played",
+            "value": 0
+          },
+          {
+            "title": "Yellow cards",
+            "localizedTitleId": "yellow_cards",
+            "value": 0
+          },
+          {
+            "title": "Red cards",
+            "localizedTitleId": "red_cards",
+            "value": 0
+          }
+        ]
+      },
+      "percentiles": {
+        "key": "stats_comparison_att_mid_wingers",
+        "title": "Stats compared to other attacking midfielders/wingers",
+        "items": [
+          {
+            "key": "chances_created",
+            "title": "Chances created",
+            "value": 0.17
+          },
+          {
+            "key": "aerials_won",
+            "title": "Aerial duels",
+            "value": 0.28
+          },
+          {
+            "key": "defensive_actions",
+            "title": "Defensive actions",
+            "value": 0.27
+          },
+          {
+            "key": "goals",
+            "title": "Goals",
+            "value": 0.06
+          },
+          {
+            "key": "shot_attempts",
+            "title": "Shot attempts",
+            "value": 0.07
+          },
+          {
+            "key": "touches",
+            "title": "Touches",
+            "value": 0.07
+          }
+        ]
+      },
+      "source": "https://www.fotmob.com/api/data/playerData?id=458807"
+    }
+  ],
+  "club": "Sabah",
+  "league_name": "Azerbaijan Premier League"
+}
