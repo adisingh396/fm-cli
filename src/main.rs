@@ -3637,57 +3637,7 @@ fn league_table(state: &GameState) {
     print_header("LEAGUE TABLE");
     let n = state.league.len();
 
-    // Build standings
-    let mut rows: HashMap<ClubId, TableRow> = HashMap::new();
-    for club in &state.league {
-        rows.insert(
-            club.id,
-            TableRow {
-                club: club.id,
-                played: 0,
-                won: 0,
-                drawn: 0,
-                lost: 0,
-                gf: 0,
-                ga: 0,
-            },
-        );
-    }
-
-    for f in &state.fixtures {
-        if f.played {
-            let row = rows.get_mut(&f.home).unwrap();
-            row.played += 1;
-            row.gf += f.home_goals as u16;
-            row.ga += f.away_goals as u16;
-            if f.home_goals > f.away_goals {
-                row.won += 1;
-            } else if f.home_goals == f.away_goals {
-                row.drawn += 1;
-            } else {
-                row.lost += 1;
-            }
-            let row = rows.get_mut(&f.away).unwrap();
-            row.played += 1;
-            row.gf += f.away_goals as u16;
-            row.ga += f.home_goals as u16;
-            if f.away_goals > f.home_goals {
-                row.won += 1;
-            } else if f.away_goals == f.home_goals {
-                row.drawn += 1;
-            } else {
-                row.lost += 1;
-            }
-        }
-    }
-
-    let mut standings: Vec<_> = rows.values().cloned().collect();
-    standings.sort_by(|a, b| {
-        b.points()
-            .cmp(&a.points())
-            .then(b.gd().cmp(&a.gd()))
-            .then(b.gf.cmp(&a.gf))
-    });
+    let standings = career_standings(&state.league, &state.fixtures);
 
     println!("\n  ┌──────┬──────────────────┬────┬────┬────┬────┬────┬────┬────┐");
     println!("  │ Rank │ Club             │ P  │ W  │ D  │ L  │ GF │ GA │ PTS│");
@@ -4435,9 +4385,9 @@ fn format_currency(amount: i64) -> String {
     }
 }
 
-fn get_league_position(state: &GameState) -> usize {
+fn career_standings(clubs: &[Club], fixtures: &[Fixture]) -> Vec<TableRow> {
     let mut rows: HashMap<ClubId, TableRow> = HashMap::new();
-    for club in &state.league {
+    for club in clubs {
         rows.insert(
             club.id,
             TableRow {
@@ -4451,7 +4401,7 @@ fn get_league_position(state: &GameState) -> usize {
             },
         );
     }
-    for f in &state.fixtures {
+    for f in fixtures {
         if f.played {
             if let Some(row) = rows.get_mut(&f.home) {
                 row.played += 1;
@@ -4479,9 +4429,19 @@ fn get_league_position(state: &GameState) -> usize {
             }
         }
     }
-    let mut standings: Vec<_> = rows.values().cloned().collect();
-    standings.sort_by(|a, b| b.points().cmp(&a.points()).then(b.gd().cmp(&a.gd())));
+    let mut standings: Vec<_> = rows.into_values().collect();
+    standings.sort_by(|a, b| {
+        b.points()
+            .cmp(&a.points())
+            .then(b.gd().cmp(&a.gd()))
+            .then(b.gf.cmp(&a.gf))
+            .then(a.club.cmp(&b.club))
+    });
     standings
+}
+
+fn get_league_position(state: &GameState) -> usize {
+    career_standings(&state.league, &state.fixtures)
         .iter()
         .position(|r| r.club == state.club.id)
         .unwrap_or(0)
@@ -4539,6 +4499,29 @@ mod tests {
             league: "Test League".to_string(),
             lineup: Vec::new(),
         }
+    }
+
+    #[test]
+    fn career_standings_break_ties_by_goals_then_club_id() {
+        let clubs = [
+            test_club(3, "Three", false),
+            test_club(2, "Two", true),
+            test_club(1, "One", false),
+            test_club(4, "Four", false),
+        ];
+        let draw = |home, away, goals| Fixture {
+            round: 1,
+            home,
+            away,
+            played: true,
+            home_goals: goals,
+            away_goals: goals,
+        };
+        let fixtures = [draw(1, 4, 0), draw(3, 2, 2)];
+        let table = career_standings(&clubs, &fixtures);
+        let ids: Vec<_> = table.iter().map(|row| row.club).collect();
+        assert_eq!(ids, [2, 3, 1, 4]);
+        assert_eq!(news::detect::table_position(&fixtures, &clubs, 2), 1);
     }
 
     #[test]

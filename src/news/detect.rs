@@ -61,47 +61,10 @@ pub fn streak(fixtures: &[Fixture], club: ClubId, want: StreakKind) -> u16 {
     run
 }
 
-/// League position, rebuilt from played fixtures the same way the rest of the
-/// career layer does it (`get_league_position`): the table lives in the fixture
-/// list, not in the `Club` counters.
 pub fn table_position(fixtures: &[Fixture], clubs: &[Club], club: ClubId) -> u8 {
-    #[derive(Clone, Copy, Default)]
-    struct Row {
-        pts: u16,
-        gf: u16,
-        ga: u16,
-    }
-    let mut rows: Vec<(ClubId, Row)> = clubs.iter().map(|c| (c.id, Row::default())).collect();
-    let idx = |rows: &Vec<(ClubId, Row)>, id: ClubId| rows.iter().position(|(cid, _)| *cid == id);
-    for f in fixtures.iter().filter(|f| f.played) {
-        if let Some(i) = idx(&rows, f.home) {
-            rows[i].1.gf += f.home_goals as u16;
-            rows[i].1.ga += f.away_goals as u16;
-            rows[i].1.pts += match f.home_goals.cmp(&f.away_goals) {
-                std::cmp::Ordering::Greater => 3,
-                std::cmp::Ordering::Equal => 1,
-                std::cmp::Ordering::Less => 0,
-            };
-        }
-        if let Some(i) = idx(&rows, f.away) {
-            rows[i].1.gf += f.away_goals as u16;
-            rows[i].1.ga += f.home_goals as u16;
-            rows[i].1.pts += match f.away_goals.cmp(&f.home_goals) {
-                std::cmp::Ordering::Greater => 3,
-                std::cmp::Ordering::Equal => 1,
-                std::cmp::Ordering::Less => 0,
-            };
-        }
-    }
-    rows.sort_by(|a, b| {
-        b.1.pts
-            .cmp(&a.1.pts)
-            .then((b.1.gf as i32 - b.1.ga as i32).cmp(&(a.1.gf as i32 - a.1.ga as i32)))
-            .then(b.1.gf.cmp(&a.1.gf))
-            .then(a.0.cmp(&b.0))
-    });
-    rows.iter()
-        .position(|(cid, _)| *cid == club)
+    crate::career_standings(clubs, fixtures)
+        .iter()
+        .position(|row| row.club == club)
         .map(|i| (i + 1) as u8)
         .unwrap_or(0)
 }
